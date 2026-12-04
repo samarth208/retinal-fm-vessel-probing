@@ -1,0 +1,13 @@
+# Never commit BRSET images, embeddings, or model weights (credentialed data / large files)
+*.jpg
+*.jpeg
+*.png
+*.npy
+*.npz
+*.pth
+*.pt
+data/
+embeddings/
+checkpoints/
+__pycache__/
+.ipynb_checkpoints/
