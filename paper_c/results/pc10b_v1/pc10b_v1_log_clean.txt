@@ -1,0 +1,51 @@
+9.7s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.7s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.7s	3	0.00s - to python to disable frozen modules.
+9.7s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.4s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.4s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.4s	7	0.00s - to python to disable frozen modules.
+10.4s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+16.7s	9	images 800 | M1 matched 800 | grades {0: 453, 1: 184, 2: 163}
+16.7s	10	M1 grade by category:
+16.7s	11	 m1          0   1   2
+16.7s	12	category             
+16.7s	13	A         132  56  12
+16.7s	14	D          96  56  48
+16.7s	15	G          67  46  87
+16.7s	16	N         158  26  16
+16.7s	17	M1 reject share by RPS tertile (descriptive): {'low': 0.097, 'mid': 0.098, 'high': 0.416}
+16.7s	18	Dice by M1 grade (mean): {0: 0.8692, 1: 0.7849, 2: 0.6135}
+20.1s	19	
+20.1s	20	===== M1 reject-graded images excluded (per SD of the full-FIVES appearance variable, as in PC10) =====
+20.1s	21	               outcome appearance   n  beta_per_SD_adj_category       lo       hi  ci_excl_0
+20.1s	22	   err_vessel_density        rps 637                  -0.00102 -0.00163 -0.00040       True
+20.1s	23	   err_vessel_density          L 637                   0.00147  0.00075  0.00212       True
+20.1s	24	   err_vessel_density     proj_E 637                   0.00099  0.00043  0.00152       True
+20.1s	25	err_fractal_dimension        rps 637                  -0.00298 -0.00531 -0.00062       True
+20.1s	26	err_fractal_dimension          L 637                   0.00156 -0.00114  0.00411      False
+20.1s	27	err_fractal_dimension     proj_E 637                  -0.00025 -0.00267  0.00203      False
+20.1s	28	       err_mean_width        rps 637                   0.27467 -0.58858  1.06914      False
+20.1s	29	       err_mean_width          L 637                   0.85206  0.12298  1.59878       True
+20.1s	30	       err_mean_width     proj_E 637                   1.89984  1.16735  2.60216       True
+20.1s	31	                 dice        rps 637                  -0.00626 -0.01218  0.00027      False
+20.1s	32	                 dice          L 637                   0.00300 -0.00435  0.00953      False
+20.1s	33	                 dice     proj_E 637                   0.00162 -0.00455  0.00716      False
+20.1s	34	                 sens        rps 637                  -0.00903 -0.01784  0.00038      False
+20.1s	35	                 sens          L 637                   0.00798 -0.00259  0.01742      False
+20.1s	36	                 sens     proj_E 637                   0.00660 -0.00192  0.01472      False
+20.1s	37	            precision        rps 637                  -0.00277 -0.00592  0.00035      False
+20.1s	38	            precision          L 637                  -0.00344 -0.00860  0.00026      False
+20.1s	39	            precision     proj_E 637                  -0.00753 -0.01002 -0.00511       True
+20.1s	40	Bland-Altman bias without rejects, vessel_density: -0.01838 (n 637), LoA [-0.02993, -0.00684]
+20.1s	41	Bland-Altman bias without rejects, fractal_dimension: -0.04003 (n 637), LoA [-0.09214, 0.01208]
+20.1s	42	Bland-Altman bias without rejects, mean_width: -12.64457 (n 637), LoA [-26.53227, 1.24313]
+20.1s	43	done
+23.1s	44	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+23.1s	45	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+23.3s	46	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+23.3s	47	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+24.0s	48	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+24.1s	49	[NbConvertApp] Writing 7996 bytes to __notebook__.ipynb
+26.7s	50	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+27.2s	51	[NbConvertApp] Writing 297099 bytes to __results__.html
