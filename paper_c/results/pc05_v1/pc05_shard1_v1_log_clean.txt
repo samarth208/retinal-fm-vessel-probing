@@ -1,0 +1,43 @@
+8.8s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.8s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.8s	3	0.00s - to python to disable frozen modules.
+8.8s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.6s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.6s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.6s	7	0.00s - to python to disable frozen modules.
+9.6s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+49.4s	9	pc04_outputs: ['/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard0-gpu/pc04_outputs', '/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard1-gpu/pc04_outputs']
+49.4s	10	all chunks 26 | this shard ['f0_chunk01', 'f0_chunk05', 'f0_chunk09', 'f1_chunk00', 'f1_chunk04', 'f1_chunk08', 'f1_chunk12']
+49.4s	11	   f0_chunk01 | skeletons 96 | resize_binary 96 | av resized 96
+49.4s	12	   f0_chunk05 | skeletons 96 | resize_binary 96 | av resized 96
+49.4s	13	   f0_chunk09 | skeletons 96 | resize_binary 96 | av resized 96
+49.4s	14	   f1_chunk00 | skeletons 96 | resize_binary 96 | av resized 96
+49.4s	15	   f1_chunk04 | skeletons 96 | resize_binary 96 | av resized 96
+49.4s	16	   f1_chunk08 | skeletons 96 | resize_binary 96 | av resized 96
+49.4s	17	   f1_chunk12 | skeletons 48 | resize_binary 48 | av resized 48
+50.7s	18	clone 0 Cloning into '/kaggle/working/AutoMorph'...
+50.7s	19	
+51.2s	20	sparse 0 
+51.2s	21	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05 | CPUs 4
+51.2s	22	loaded AutoMorph functions: ['intersection', 'optic_disc_centre']
+51.2s	23	functions ready
+144.9s	24	[ WARN:0@132.583] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+145.3s	25	[ WARN:0@132.583] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+145.3s	26	
+145.3s	27	[ WARN:0@132.583] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+1251.9s	28	{'chunk': 'f0_chunk01', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.9, 'sec_disc_centre': 42.7, 'sec_m3': 1065.5, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1200.7} | total 20.6 min
+2445.5s	29	{'chunk': 'f0_chunk05', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.5, 'sec_disc_centre': 43.8, 'sec_m3': 1050.3, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1193.6} | total 40.5 min
+3975.9s	30	{'chunk': 'f0_chunk09', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.8, 'sec_disc_centre': 64.3, 'sec_m3': 1352.9, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1530.5} | total 66.0 min
+5145.9s	31	{'chunk': 'f1_chunk00', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 12.0, 'sec_disc_centre': 40.2, 'sec_m3': 1002.0, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1170.0} | total 85.5 min
+5933.8s	32	{'chunk': 'f1_chunk04', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.6, 'sec_disc_centre': 28.5, 'sec_m3': 637.4, 'rows': 96, 'vd_nonmissing': 96, 'sec': 787.9} | total 98.7 min
+6915.8s	33	{'chunk': 'f1_chunk08', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.7, 'sec_disc_centre': 39.3, 'sec_m3': 815.4, 'rows': 96, 'vd_nonmissing': 96, 'sec': 982.0} | total 115.0 min
+7455.1s	34	{'chunk': 'f1_chunk12', 'n_skeleton': 48, 'n_macular_process': 48, 'rc': '[0, 0, 0]', 'sec_regen': 5.7, 'sec_disc_centre': 20.6, 'sec_m3': 454.5, 'rows': 48, 'vd_nonmissing': 48, 'sec': 539.3} | total 124.0 min
+7455.2s	35	M3 done, minutes 124.0
+7458.8s	36	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+7458.8s	37	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+7459.0s	38	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+7459.0s	39	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+7460.0s	40	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+7460.1s	41	[NbConvertApp] Writing 14901 bytes to __notebook__.ipynb
+7463.6s	42	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+7464.3s	43	[NbConvertApp] Writing 329007 bytes to __results__.html

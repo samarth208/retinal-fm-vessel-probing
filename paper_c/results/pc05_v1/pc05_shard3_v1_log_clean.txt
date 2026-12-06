@@ -1,0 +1,41 @@
+8.2s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.2s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.2s	3	0.00s - to python to disable frozen modules.
+8.2s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.9s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.9s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.9s	7	0.00s - to python to disable frozen modules.
+8.9s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+71.5s	9	pc04_outputs: ['/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard0-gpu/pc04_outputs', '/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard1-gpu/pc04_outputs']
+71.5s	10	all chunks 26 | this shard ['f0_chunk03', 'f0_chunk07', 'f0_chunk11', 'f1_chunk02', 'f1_chunk06', 'f1_chunk10']
+71.5s	11	   f0_chunk03 | skeletons 96 | resize_binary 96 | av resized 96
+71.5s	12	   f0_chunk07 | skeletons 96 | resize_binary 96 | av resized 96
+71.5s	13	   f0_chunk11 | skeletons 96 | resize_binary 96 | av resized 96
+71.5s	14	   f1_chunk02 | skeletons 96 | resize_binary 96 | av resized 96
+71.5s	15	   f1_chunk06 | skeletons 96 | resize_binary 96 | av resized 96
+71.5s	16	   f1_chunk10 | skeletons 96 | resize_binary 96 | av resized 96
+72.2s	17	clone 0 Cloning into '/kaggle/working/AutoMorph'...
+72.2s	18	
+72.2s	19	sparse 0 
+72.2s	20	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05 | CPUs 4
+72.2s	21	loaded AutoMorph functions: ['intersection', 'optic_disc_centre']
+72.2s	22	functions ready
+234.3s	23	[ WARN:0@222.669] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+234.5s	24	[ WARN:0@222.669] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+234.5s	25	
+234.5s	26	[ WARN:0@222.669] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+1139.4s	27	{'chunk': 'f0_chunk03', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.7, 'sec_disc_centre': 46.1, 'sec_m3': 860.0, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1067.2} | total 18.8 min
+2369.2s	28	{'chunk': 'f0_chunk07', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.2, 'sec_disc_centre': 51.5, 'sec_m3': 1001.2, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1229.7} | total 39.3 min
+2969.0s	29	{'chunk': 'f0_chunk11', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.2, 'sec_disc_centre': 23.0, 'sec_m3': 432.7, 'rows': 96, 'vd_nonmissing': 96, 'sec': 599.8} | total 49.3 min
+3816.8s	30	{'chunk': 'f1_chunk02', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.1, 'sec_disc_centre': 31.7, 'sec_m3': 610.4, 'rows': 96, 'vd_nonmissing': 96, 'sec': 847.8} | total 63.4 min
+5147.1s	31	{'chunk': 'f1_chunk06', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.1, 'sec_disc_centre': 53.8, 'sec_m3': 1046.0, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1330.3} | total 85.6 min
+6307.1s	32	{'chunk': 'f1_chunk10', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.0, 'sec_disc_centre': 48.4, 'sec_m3': 885.5, 'rows': 96, 'vd_nonmissing': 96, 'sec': 1160.0} | total 104.9 min
+6307.2s	33	M3 done, minutes 104.9
+6310.5s	34	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+6310.5s	35	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+6310.7s	36	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+6310.7s	37	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+6311.6s	38	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+6311.7s	39	[NbConvertApp] Writing 14589 bytes to __notebook__.ipynb
+6314.8s	40	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+6315.4s	41	[NbConvertApp] Writing 328612 bytes to __results__.html
