@@ -121,3 +121,12 @@ Reason: the full mock test of the pilot notebook (synthetic fundus images, AutoM
 2. **Noise only inside the field of view:** added noise is multiplied by the FOV mask (original luminance above sRGB level 15), so the black border stays black. Without this, the border becomes noisy, which changes AutoMorph's crop and the RPS background mask.
 3. **FOV restriction in colour statistics:** the RPS background mask is intersected with sRGB mean > 15 for every condition, including P0. The original RPS code relies on the 0.5th grey percentile to drop the black border, which fails as soon as any noise is present.
 4. **Manipulation check (b) replaced:** RPS is not invariant to lightness (CIELAB a* and b* shrink when an image is darkened, so gain-only darkening moved RPS by several SD in the mock test) and it is shifted by added noise. A ±25% RPS criterion therefore does not test whether the recolouring worked. New check (b): for E and M3, the median change in log mean linear background colour (P0 masks, FOV-restricted) must be within 10% of the intended log transmittance per channel (or 0.02 absolute). RPS and L* shifts are reported for every condition as descriptive results, including how much RPS moves under gain-only (G3) and hue-only (H3) changes.
+
+
+### Amendment 3 (2026-12-05 17:26 PST). Written before any AutoMorph feature (M3) of any Paper C image exists. PC01 (segmentation of P0 and the pilot recoloured copies) is still running; nothing from it has been seen.
+Analysis details that Sections 6 and 10 left open, fixed now:
+1. Feature values outside the plausibility bounds already used for the margins (median plus or minus 5 robust SD, i.e. 5 x 1.4826 x MAD, over the 2,425 Paper B originals) are set to missing in every condition before deltas are formed. An analysis without bounds is reported as a sensitivity analysis.
+2. Bootstrap p-value for "CI excludes 0": two-sided p = 2 x min(share of resampled mean deltas <= 0, share >= 0); Holm is applied to these across the 5 primary targets within each contrast.
+3. ICC(P0, c) is ICC(2,1), two-way random effects, absolute agreement, single measurement.
+4. Dose response: least-squares slope of per-image delta on the step number (1, 2, 3 for M1, M2, M3; each step = 1 SD of the chromatic melanin projection, Amendment 1), reported per target and divided by m_rep.
+5. Secondary targets are classified with the same rule but without Holm, and labelled "unadjusted".
