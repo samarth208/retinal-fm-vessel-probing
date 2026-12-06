@@ -21,8 +21,8 @@ ORIG = sorted(glob.glob('/kaggle/input/**/Original/*.png', recursive=True))
 GT = {('train' if '/train/' in p else 'test', pathlib.Path(p).name): p for p in glob.glob('/kaggle/input/**/Ground truth/*.png', recursive=True)}
 F = pd.DataFrame({'path': ORIG}); F['file'] = F.path.map(lambda p: pathlib.Path(p).name); F['split'] = F.path.map(lambda p: 'train' if '/train/' in p else 'test')
 F['uid'] = F.split.str[:2] + '_' + F.file.str.replace('.png', '', regex=False)   # unique across train/test
-F['category'] = F.file.str.extract(r'_([A-Z])\.png$')[0]; F['gt'] = [GT.get((sp, f)) for sp, f in zip(F.split, F.file)]
-print('images', len(F), F.split.value_counts().to_dict(), F.category.value_counts().to_dict(), '| with GT', int(F.gt.notna().sum()))
+F['category'] = F.file.str.extract(r'_([A-Z])\.png$')[0]; F['gt_path'] = [GT.get((sp, f)) for sp, f in zip(F['split'], F['file'])]
+print('images', len(F), F.split.value_counts().to_dict(), F.category.value_counts().to_dict(), '| with GT', int(F['gt_path'].notna().sum()))
 print('example', F.iloc[0].to_dict())
 F.to_csv(OUT/'fives_files.csv', index=False)''')
 code(src01[1])   # recolor module (only background_mask / median_lab / srgb_to_linear are used here)
@@ -38,7 +38,7 @@ def box_fd(b):
     return float(-np.polyfit(np.log(sizes[ok]), np.log(counts[ok]), 1)[0]) if ok.sum() >= 3 else np.nan
 def metrics(row, Rr):
     s = pathlib.Path(row.file).stem; uid = row.uid
-    img = FP.imread(row.path); gt = np.array(Image.open(row.gt).convert('L')) > 127
+    img = FP.imread(row.path); gt = np.array(Image.open(row.gt_path).convert('L')) > 127
     r_img, borders, fovm, lab, *_ = FP.process_without_gb(img.copy(), (gt*255).astype(np.uint8), [], [], [])
     m0 = np.array(Image.open(Rr/'M0/images'/(uid+'.png')).convert('RGB'))
     am = np.array(Image.open(Rr/'M2/binary_vessel/raw_binary'/(uid+'.png')).convert('L')) > 0

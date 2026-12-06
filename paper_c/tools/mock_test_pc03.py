@@ -28,7 +28,7 @@ am = lab > 127; drop = am & (rng.random(am.shape) < 0.10); am = am & ~drop
 Image.fromarray((am*255).astype(np.uint8)).save(Rr/'M2/binary_vessel/raw_binary/te_100_D.png')
 _, _, _, dl, *_ = FP.process_without_gb(img.copy(), (disc*255).astype(np.uint8), [], [], [])
 Image.fromarray(dl).save(Rr/'M2/optic_disc_cup/raw/te_100_D.png')
-row = types.SimpleNamespace(file='100_D.png', uid='te_100_D', path=str(tmp/'orig/100_D.png'), gt=str(tmp/'gt/100_D.png'), split='test', category='D')
+row = types.SimpleNamespace(file='100_D.png', uid='te_100_D', path=str(tmp/'orig/100_D.png'), gt_path=str(tmp/'gt/100_D.png'), split='test', category='D')
 m = ns['metrics'](row, Rr)
 print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in m.items()})
 print('box_fd full square', round(ns['box_fd'](np.ones((256, 256), bool)), 3), '| line', round(ns['box_fd'](np.eye(256, dtype=bool)), 3))
