@@ -96,7 +96,8 @@ What this changes in the design:
 | Run | Kaggle notebook | Version | Date | Status |
 |---|---|---|---|---|
 | PC01 | pc01-pilot-gpu | v1 "v1 stage1 P0x300 + pilot 50x8" | 2026-12-05 | LAUNCHED ~16:31 PST (GPU T4 x2, internet ON, pinned environment); inputs BRSET Brazilian Multilabel Ophthalmological (dataset), brset_baseline, pb02d-v3-features-cpu-shard0..3, pb02d-v3-rel-features-cpu; status at launch: Queued. Expected ~1.5 h. |
-| PC03 | pc03-fives-gpu | v1 "v1 FIVES 800 AutoMorph vs manual" | 2026-12-05 | LAUNCHED ~16:52 PST (GPU T4 x2, internet ON); input nikitamanaenkov/fundus-image-dataset-for-vessel-segmentation (FIVES, CC BY 4.0); status at launch: Queued. Expected ~1.5 h. |
+| PC03 | pc03-fives-gpu | v1 "v1 FIVES 800 AutoMorph vs manual" | 2026-12-05 | LAUNCHED ~16:52 PST (GPU T4 x2, internet ON); input nikitamanaenkov/fundus-image-dataset-for-vessel-segmentation (FIVES, CC BY 4.0); FAILED at cell 1 after ~12 s (AttributeError, see 17:15 entry); no GPU time lost. |
+| PC03 | pc03-fives-gpu | Kaggle version 3, named "v2 FIVES 800 (gt_path fix)" | 2026-12-05 | LAUNCHED ~17:14 PST (GPU T4 x2, internet ON, same FIVES input); notebook sha256 5e1cfa091b6b4cd6; status at launch: Queued. Expected ~1.5 h. |
 
 ---
 
@@ -145,3 +146,12 @@ What this changes in the design:
 - Bug caught before launch: FIVES train and test reuse file names, so the first version keyed ground-truth masks by file name only (test masks would have overwritten train). Fixed to key by (split, file); image ids are prefixed tr_/te_.
 - Launched 16:52 PST: GPU T4 x2, internet ON, Save & Run All, status Queued. Both GPU slots on the user's account are now in use (PC01 + PC03).
 - Next: PC02 (CPU, M3 features for PC01 inputs + pilot analysis), split over CPU slots.
+
+
+## 2026-12-05 17:15 PST: PC03 v1 failed at cell 1; fixed and relaunched
+
+- Failure (exact): cell 1 raised `AttributeError: 'function' object has no attribute 'notna'` on `F.gt.notna()` about 12 s into the run. Cause: a DataFrame column named `gt` is shadowed by the pandas method `DataFrame.gt`, so `F.gt` returned the method. No AutoMorph or GPU work had started.
+- Fix: column renamed `gt` -> `gt_path` in make_pc03.py (cell 1 and `metrics()` now read `row.gt_path`) and in mock_test_pc03.py. No other code changed. GT lookup still keyed on (split, file).
+- Mock tests rerun after the fix: metrics() on the synthetic image gave Dice 0.9467, sensitivity 0.8989, specificity 1.0 (expected about 0.95 / 0.90 / 1.0); file-listing test on a fake FIVES tree found 5 images, all with GT.
+- Rebuilt notebooks/pc03_fives_gpu.ipynb, sha256 prefix 5e1cfa091b6b4cd6 (verified in the browser before import).
+- Relaunched 17:14 PST in the same Kaggle notebook (Kaggle version 3, named "v2 FIVES 800 (gt_path fix)"); GPU T4 x2, internet ON, input FIVES. GPU quota at relaunch: 02:12 / 45 h used. PC01 still running in the other slot.
