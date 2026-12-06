@@ -95,7 +95,7 @@ What this changes in the design:
 ## Run index
 | Run | Kaggle notebook | Version | Date | Status |
 |---|---|---|---|---|
-| (none yet) | | | | |
+| PC01 | pc01-pilot-gpu | v1 "v1 stage1 P0x300 + pilot 50x8" | 2026-12-05 | LAUNCHED ~16:31 PST (GPU T4 x2, internet ON, pinned environment); inputs BRSET Brazilian Multilabel Ophthalmological (dataset), brset_baseline, pb02d-v3-features-cpu-shard0..3, pb02d-v3-rel-features-cpu; status at launch: Queued. Expected ~1.5 h. |
 
 ---
 
@@ -124,3 +124,12 @@ What this changes in the design:
 ### Next
 - Push code + amendments, then launch PC01 on Kaggle (GPU T4 x2, internet ON; inputs BRSET, brset-baseline, pb02d-v3-features-cpu-shard0..3, pb02d-v3-rel-features-cpu). Expected ~1.5 h session (700 inputs at Paper B's measured ~6.1 s wall per input with 2 GPUs, plus calibration).
 - While it runs: build PC02 (CPU: AutoMorph M3 features for all PC01 inputs, then the pilot analysis per the pre-registration).
+
+## 2026-12-05 16:31 PST: PC01 v1 launched on Kaggle
+- Notebook imported from paper_c/notebooks/pc01_pilot_gpu.ipynb (31,628 B, sha256 436fadc834c83fdc, same file as on GitHub), renamed pc01-pilot-gpu: https://www.kaggle.com/code/samarthmishra208/pc01-pilot-gpu (private).
+- Inputs (7): BRSET Brazilian Multilabel Ophthalmological (dataset); notebooks brset_baseline, pb02d-v3-features-cpu-shard0..3, pb02d-v3-rel-features-cpu.
+- Session: GPU T4 x2, internet ON, "Pin to original environment". Kaggle GPU quota before launch: 01:57 of 45 h used this week (43 h remaining).
+- Version "v1 stage1 P0x300 + pilot 50x8", Save & Run All. Status seen right after saving: Queued. Not polled further (user preference).
+- Known risk: if BRSET labels.csv is not found by the glob '**/labels*.csv' (needs image_id and patient_age columns), AGE is empty and the lens magnitude falls back to s = 1 (pre-registered fallback). This will be visible in cell 1 output ("age available for ...").
+- GitHub sync for this step: docs (log + preregistration with Amendments 1-2), tools (recolor.py, make_pc01.py, 4 mock tests) and notebooks/pc01_pilot_gpu.ipynb pushed 16:15 to 16:28 PST, each verified by SHA-256 in the browser. results/mock_pc01_log.txt still to push.
+- Next: build PC02 (CPU): AutoMorph M3 features for every PC01 input (reuse the PB02d-v3 feature code), then the pilot analysis (deltas vs P0, margins, decision categories, M1 grade changes, timings) exactly as pre-registered.
