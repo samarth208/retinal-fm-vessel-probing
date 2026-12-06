@@ -1,0 +1,109 @@
+8.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.5s	3	0.00s - to python to disable frozen modules.
+8.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.2s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.2s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.2s	7	0.00s - to python to disable frozen modules.
+9.2s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+37.4s	9	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | pc01 /kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs
+37.4s	10	shard 1 images 150 {'Canon CR': 84, 'NIKON NF5050': 66}
+37.4s	11	P0 masks dir for shard: ['s1_chunk01']
+38.0s	12	recolor loaded; MEL_REL [0.498 0.722 1.297] LENS_REL [0.0202 0.0822 0.217 ] JPEG {'format': 'JPEG', 'quality': 95, 'subsampling': 0}
+102.5s	13	clone rc 0 2/160)
+102.5s	14	Updating files:  96% (154/160)
+102.5s	15	Updating files:  97% (156/160)
+102.5s	16	Updating files:  98% (157/160)
+102.5s	17	Updating files:  99% (159/160)
+102.5s	18	Updating files: 100% (160/160)
+102.5s	19	Updating files: 100% (160/160), done.
+102.5s	20	
+112.2s	21	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05
+113.6s	22	gpu0: M1 patched -> 1 patch line
+118.3s	23	gpu1: M1 patched -> 1 patch line
+137.7s	24	GPUs visible: 2 ['Tesla T4', 'Tesla T4']
+137.7s	25	runner ready
+137.8s	26	E log T [-0.7324 -0.3186  0.6757] | T E05/E10/E15 {'E05': [0.6934, 0.8527, 1.4019], 'E10': [0.4808, 0.7271, 1.9654], 'E15': [0.3333, 0.62, 2.7553]} | LY [0.928, 0.7379, 0.4483]
+137.8s	27	MR d0 0.18335 T [0.6569, 0.5434, 0.3345] | target luminance factor 0.6031 | achieved 0.6031
+137.8s	28	conditions ready
+137.8s	29	tasks 13 inputs 1200
+1881.8s	30	{'stage': 'full1', 'chunk': 'f1_chunk01', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1723.9, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 0.52 h
+1922.3s	31	{'stage': 'full1', 'chunk': 'f1_chunk00', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1784.4, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 0.53 h
+3664.0s	32	{'stage': 'full1', 'chunk': 'f1_chunk03', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1741.7, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.01 h
+3700.1s	33	{'stage': 'full1', 'chunk': 'f1_chunk02', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1818.3, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.02 h
+5346.6s	34	{'stage': 'full1', 'chunk': 'f1_chunk05', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1646.5, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.48 h
+5405.5s	35	{'stage': 'full1', 'chunk': 'f1_chunk04', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1741.5, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.50 h
+7100.8s	36	{'stage': 'full1', 'chunk': 'f1_chunk06', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1754.2, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.97 h
+7231.8s	37	{'stage': 'full1', 'chunk': 'f1_chunk07', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1826.2, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 2.01 h
+8830.2s	38	{'stage': 'full1', 'chunk': 'f1_chunk08', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1729.4, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 2.45 h
+8914.2s	39	{'stage': 'full1', 'chunk': 'f1_chunk09', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1682.4, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 2.47 h
+10533.0s	40	{'stage': 'full1', 'chunk': 'f1_chunk10', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1702.7, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 2.92 h
+10708.4s	41	{'stage': 'full1', 'chunk': 'f1_chunk11', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1794.2, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 2.97 h
+11342.2s	42	{'stage': 'full1', 'chunk': 'f1_chunk12', 'gpu': 1, 'n_inputs': 48, 'rc': 0, 'sec': 809.0, 'n_quality_rows': 48, 'n_skel': 48, 'n_av_proc': 48, 'n_resize_binary': 48, 'n_raw_binary': 48, 'n_disc_raw': 48} | session 3.15 h
+11342.2s	43	run done | session h 3.15
+11342.4s	44	  cond    n  median_dpig_sd  median_dL  median_dlogR  median_dlogG  median_dlogB  clip_frac_median  clip_frac_max
+11342.4s	45	0  E05  150          1.0255    -5.7470       -0.3655       -0.1587        0.3399            0.0000         0.0032
+11342.4s	46	1  E10  150          2.0156   -10.7301       -0.7324       -0.3184        0.6771            0.0000         0.0072
+11342.4s	47	2  E15  150          2.9538   -15.0373       -1.0984       -0.4776        1.0151            0.0000         0.0114
+11342.4s	48	3   EG  150          0.7693   -10.3850       -0.5043       -0.5037       -0.4974            0.0000         0.0000
+11342.4s	49	4   EH  150          1.4656    -0.3044       -0.2277        0.1870        1.1832            0.0002         0.0190
+11342.4s	50	5   NE  150          0.0002     0.0000       -0.0000        0.0001        0.0001            0.0003         0.1353
+11342.4s	51	6   LY  150         -0.2864    -3.6262       -0.0737       -0.3035       -0.8006            0.0000         0.0000
+11342.4s	52	7   MR  150          0.3260    -9.9131       -0.4184       -0.6086       -1.0914            0.0000         0.0000
+11342.4s	53	observed high-minus-low RPS tertile: dL* about -12.1 | dRPS (SD) 2.175
+11342.4s	54	check (b) E05: achieved [-0.3655 -0.1587  0.3399] intended [-0.3662 -0.1593  0.3378] -> True
+11342.4s	55	check (b) E10: achieved [-0.7324 -0.3184  0.6771] intended [-0.7324 -0.3186  0.6757] -> True
+11342.4s	56	check (b) E15: achieved [-1.0984 -0.4776  1.0151] intended [-1.0986 -0.478   1.0135] -> True
+11342.4s	57	segmentation outputs: skeletons 1200 | A/V process 1200 of 1200
+11342.4s	58	GPU s per input per GPU 18.13
+11342.4s	59	M1 grade counts by condition:
+11342.4s	60	 Prediction    0   1  2
+11342.4s	61	cond                  
+11342.4s	62	E05         113  37  0
+11342.4s	63	E10         102  48  0
+11342.4s	64	E15          84  65  1
+11342.4s	65	EG          121  29  0
+11342.4s	66	EH          101  49  0
+11342.4s	67	LY          120  30  0
+11342.4s	68	MR          121  29  0
+11342.4s	69	NE          119  31  0
+11342.5s	70	colour_stats.csv
+11342.5s	71	conditions.json
+11342.5s	72	f1_chunk00
+11342.5s	73	f1_chunk00.log
+11342.5s	74	f1_chunk01
+11342.5s	75	f1_chunk01.log
+11342.5s	76	f1_chunk02
+11342.5s	77	f1_chunk02.log
+11342.5s	78	f1_chunk03
+11342.5s	79	f1_chunk03.log
+11342.5s	80	f1_chunk04
+11342.5s	81	f1_chunk04.log
+11342.5s	82	f1_chunk05
+11342.5s	83	f1_chunk05.log
+11342.5s	84	f1_chunk06
+11342.5s	85	f1_chunk06.log
+11342.5s	86	f1_chunk07
+11342.5s	87	f1_chunk07.log
+11342.5s	88	f1_chunk08
+11342.5s	89	f1_chunk08.log
+11342.5s	90	f1_chunk09
+11342.5s	91	f1_chunk09.log
+11342.5s	92	f1_chunk10
+11342.5s	93	f1_chunk10.log
+11342.5s	94	f1_chunk11
+11342.5s	95	f1_chunk11.log
+11342.5s	96	f1_chunk12
+11342.5s	97	f1_chunk12.log
+11342.5s	98	manipulation_checks.csv
+11342.5s	99	status.csv
+11342.6s	100	output GB 0.547
+11343.8s	101	TOTAL session h 3.15
+11347.6s	102	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+11347.6s	103	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+11347.8s	104	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+11347.8s	105	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+11348.6s	106	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+11348.7s	107	[NbConvertApp] Writing 39070 bytes to __notebook__.ipynb
+11351.6s	108	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+11352.2s	109	[NbConvertApp] Writing 403246 bytes to __results__.html
