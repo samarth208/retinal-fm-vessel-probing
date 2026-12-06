@@ -1,0 +1,225 @@
+feature rows 700 | by condition {'P0': 300, 'M1': 50, 'M2': 50, 'M3': 50, 'LY': 50, 'G3': 50, 'H3': 50, 'N3': 50, 'E': 50}
+pilot images with P0 and M3 features 50
+  bounds set to missing, vessel_density: 1
+  bounds set to missing, fractal_dimension: 0
+  bounds set to missing, mean_width: 0
+  bounds set to missing, arteriolar_width: 0
+  bounds set to missing, venular_width: 0
+
+===== PRIMARY (plausibility bounds applied): 50 pilot images, 25 patients =====
+          contrast                target  n  mean_delta      ci_lo     ci_hi  p_boot  p_holm  delta_sd_between  m_rep class_m_rep  m_bio class_m_bio  share_abs_gt_mrep  icc_p0_c
+   K1 melanin (M3)        vessel_density 49   3.665e-06 -7.483e-05 7.682e-05   0.898       1         0.0003665 0.0005      robust  0.002      robust            0.04082    0.9995
+   K1 melanin (M3)     fractal_dimension 50   0.0001588  -5.57e-05 0.0003574   0.161   0.483          0.005294 0.0015      robust  0.006      robust               0.06    0.9995
+   K1 melanin (M3)            mean_width 50    0.000665  -0.006148  0.007893   0.871       1          0.000665   0.05      robust    0.2      robust               0.08    0.9997
+   K1 melanin (M3)      arteriolar_width 50      0.1761     0.1682    0.1841       0       0            0.1468   0.06   sensitive   0.24      robust                  1     0.988
+   K1 melanin (M3)         venular_width 50       0.207     0.1977    0.2171       0       0            0.1479   0.07   sensitive   0.28      robust                  1    0.9876
+   K1 melanin (M3) arteriolar_tortuosity 50  -0.0008039    -0.0048  0.002928   0.681     NaN         -0.001608  0.025      robust    0.1      robust                0.1    0.9995
+   K1 melanin (M3)    venular_tortuosity 50   0.0001343  -0.003734  0.003866   0.978     NaN         0.0002686  0.025      robust    0.1      robust                0.1    0.9996
+   K1 melanin (M3)         arteriolar_fd 50  -2.248e-05 -0.0002577 0.0002016   0.854     NaN        -0.0007492 0.0015      robust  0.006      robust               0.04    0.9997
+   K1 melanin (M3)            venular_fd 50   1.408e-05 -0.0002101 0.0002537   0.971     NaN         0.0004692 0.0015      robust  0.006      robust               0.14    0.9992
+   K1 melanin (M3)                  crae 50     0.01418   -0.04337   0.07221    0.63     NaN          0.001772    0.4      robust    1.6      robust               0.12    0.9994
+   K1 melanin (M3)                  crve 50    0.003908   -0.07018   0.07515   0.873     NaN         0.0003908    0.5      robust      2      robust                0.1    0.9996
+ K2 gain only (G3)        vessel_density 50  -2.789e-06 -7.955e-05 7.728e-05    0.93       1        -0.0002789 0.0005      robust  0.002      robust               0.04    0.9996
+ K2 gain only (G3)     fractal_dimension 50   0.0001897  -4.53e-05 0.0004184   0.099   0.297          0.006323 0.0015      robust  0.006      robust               0.12    0.9994
+ K2 gain only (G3)            mean_width 50    0.003078  -0.006068   0.01225   0.507       1          0.003078   0.05      robust    0.2      robust                0.1    0.9996
+ K2 gain only (G3)      arteriolar_width 50      0.1776     0.1692     0.186       0       0             0.148   0.06   sensitive   0.24      robust                  1     0.988
+ K2 gain only (G3)         venular_width 50      0.2128      0.202    0.2233       0       0             0.152   0.07   sensitive   0.28      robust                  1     0.987
+ K2 gain only (G3) arteriolar_tortuosity 50    0.001347  -0.002076  0.004933   0.474     NaN          0.002695  0.025      robust    0.1      robust               0.06    0.9996
+ K2 gain only (G3)    venular_tortuosity 50   0.0006944  -0.003404  0.004945   0.764     NaN          0.001389  0.025      robust    0.1      robust               0.14    0.9995
+ K2 gain only (G3)         arteriolar_fd 50   5.688e-05 -0.0002037 0.0003061   0.662     NaN          0.001896 0.0015      robust  0.006      robust                  0    0.9997
+ K2 gain only (G3)            venular_fd 50  -3.085e-05 -0.0002251 0.0001549   0.753     NaN         -0.001028 0.0015      robust  0.006      robust               0.06    0.9993
+ K2 gain only (G3)                  crae 50    -0.01823   -0.08721   0.05697    0.65     NaN         -0.002279    0.4      robust    1.6      robust               0.16    0.9993
+ K2 gain only (G3)                  crve 50    -0.08474    -0.1266  -0.03987       0     NaN         -0.008474    0.5      robust      2      robust               0.06    0.9996
+  K3 hue only (H3)        vessel_density 50   5.877e-06 -6.064e-05 7.052e-05   0.863       1         0.0005877 0.0005      robust  0.002      robust               0.06    0.9996
+  K3 hue only (H3)     fractal_dimension 50   7.004e-05 -0.0001053 0.0002405   0.425       1          0.002335 0.0015      robust  0.006      robust               0.04    0.9996
+  K3 hue only (H3)            mean_width 50   -0.003193   -0.01058  0.004573   0.416       1         -0.003193   0.05      robust    0.2      robust               0.08    0.9997
+  K3 hue only (H3)      arteriolar_width 50   -0.009167   -0.01775 -0.000515   0.039   0.195         -0.007639   0.06      robust   0.24      robust                0.1    0.9995
+  K3 hue only (H3)         venular_width 50    0.003678  -0.003997   0.01092   0.333       1          0.002627   0.07      robust   0.28      robust               0.06    0.9996
+  K3 hue only (H3) arteriolar_tortuosity 50  -0.0003703  -0.003604  0.002621   0.862     NaN        -0.0007405  0.025      robust    0.1      robust               0.08    0.9997
+  K3 hue only (H3)    venular_tortuosity 50    0.003016 -0.0007646  0.007104   0.129     NaN          0.006032  0.025      robust    0.1      robust               0.06    0.9996
+  K3 hue only (H3)         arteriolar_fd 50  -7.801e-05 -0.0003078 0.0001913   0.545     NaN           -0.0026 0.0015      robust  0.006      robust               0.16    0.9996
+  K3 hue only (H3)            venular_fd 50  -2.289e-05 -0.0002191 0.0001729   0.826     NaN        -0.0007631 0.0015      robust  0.006      robust               0.06    0.9994
+  K3 hue only (H3)                  crae 50    -0.01278   -0.07649    0.0505   0.762     NaN         -0.001597    0.4      robust    1.6      robust               0.12    0.9995
+  K3 hue only (H3)                  crve 50    -0.08118    -0.1545 -0.008935   0.032     NaN         -0.008118    0.5      robust      2      robust               0.06    0.9996
+K4 noise only (N3)        vessel_density 50  -4.563e-05 -0.0001396 3.939e-05   0.306   0.918         -0.004563 0.0005      robust  0.002      robust               0.16    0.9994
+K4 noise only (N3)     fractal_dimension 50   0.0001991 -3.232e-06 0.0003997   0.052    0.26          0.006636 0.0015      robust  0.006      robust                0.1    0.9994
+K4 noise only (N3)            mean_width 50    0.000403  -0.008074  0.008322   0.951       1          0.000403   0.05      robust    0.2      robust               0.08    0.9996
+K4 noise only (N3)      arteriolar_width 50   -0.007119   -0.01629  0.002019   0.125     0.5         -0.005932   0.06      robust   0.24      robust               0.12    0.9995
+K4 noise only (N3)         venular_width 50   3.022e-06   -0.01082   0.01127   0.969       1         2.159e-06   0.07      robust   0.28      robust               0.04    0.9996
+K4 noise only (N3) arteriolar_tortuosity 50  -0.0004719  -0.004249  0.003204   0.829     NaN        -0.0009438  0.025      robust    0.1      robust               0.04    0.9995
+K4 noise only (N3)    venular_tortuosity 50   0.0008294  -0.002445  0.004167   0.665     NaN          0.001659  0.025      robust    0.1      robust               0.12    0.9995
+K4 noise only (N3)         arteriolar_fd 50  -2.378e-05 -0.0002837  0.000218   0.904     NaN        -0.0007927 0.0015      robust  0.006      robust               0.14    0.9996
+K4 noise only (N3)            venular_fd 50  -1.689e-05 -0.0002151  0.000174   0.848     NaN        -0.0005629 0.0015      robust  0.006      robust               0.06    0.9993
+K4 noise only (N3)                  crae 50       0.038   -0.03615    0.1126   0.318     NaN          0.004751    0.4      robust    1.6      robust               0.16    0.9993
+K4 noise only (N3)                  crve 50   -0.009243   -0.08637   0.07037   0.867     NaN        -0.0009243    0.5      robust      2      robust               0.08    0.9996
+           LY lens        vessel_density 50  -8.111e-07 -7.549e-05 7.002e-05   0.998       1        -8.111e-05 0.0005      robust  0.002      robust               0.04    0.9995
+           LY lens     fractal_dimension 50   0.0004242  0.0001593 0.0006624   0.002    0.01           0.01414 0.0015      robust  0.006      robust                0.1    0.9992
+           LY lens            mean_width 50   -0.009502   -0.01762 -0.001223   0.025     0.1         -0.009502   0.05      robust    0.2      robust               0.06    0.9996
+           LY lens      arteriolar_width 50    0.001876  -0.006393   0.01041   0.684       1          0.001563   0.06      robust   0.24      robust               0.06    0.9996
+           LY lens         venular_width 50   0.0008805  -0.007017  0.008864   0.864       1         0.0006289   0.07      robust   0.28      robust               0.08    0.9996
+           LY lens arteriolar_tortuosity 50  -0.0005938  -0.004655  0.003672   0.777     NaN         -0.001188  0.025      robust    0.1      robust               0.08    0.9996
+           LY lens    venular_tortuosity 50    0.002281  -0.001589  0.006247    0.24     NaN          0.004563  0.025      robust    0.1      robust                0.1    0.9995
+           LY lens         arteriolar_fd 50  -0.0001924 -0.0004459  9.31e-05   0.175     NaN         -0.006413 0.0015      robust  0.006      robust               0.14    0.9995
+           LY lens            venular_fd 50   9.114e-05 -0.0001959 0.0003753   0.544     NaN          0.003038 0.0015      robust  0.006      robust               0.12    0.9991
+           LY lens                  crae 50   -0.002963    -0.0688   0.07086   0.958     NaN        -0.0003704    0.4      robust    1.6      robust                0.1    0.9994
+           LY lens                  crve 50    -0.01108   -0.07864   0.05449   0.773     NaN         -0.001108    0.5      robust      2      robust               0.02    0.9997
+       E empirical        vessel_density 50  -9.121e-06 -7.382e-05 5.614e-05   0.791       1        -0.0009121 0.0005      robust  0.002      robust               0.06    0.9995
+       E empirical     fractal_dimension 50   0.0001388 -7.394e-05  0.000368    0.22       1          0.004628 0.0015      robust  0.006      robust                0.1    0.9993
+       E empirical            mean_width 50  -0.0007981  -0.007739  0.006043   0.803       1        -0.0007981   0.05      robust    0.2      robust               0.06    0.9997
+       E empirical      arteriolar_width 50   -0.002853   -0.01105  0.005314   0.515       1         -0.002377   0.06      robust   0.24      robust               0.04    0.9997
+       E empirical         venular_width 50    0.003858  -0.004734   0.01239   0.404       1          0.002756   0.07      robust   0.28      robust               0.02    0.9997
+       E empirical arteriolar_tortuosity 50    0.001646   -0.00264   0.00616   0.495     NaN          0.003293  0.025      robust    0.1      robust               0.12    0.9994
+       E empirical    venular_tortuosity 50     0.00253 -0.0002741   0.00549   0.082     NaN          0.005059  0.025      robust    0.1      robust               0.08    0.9996
+       E empirical         arteriolar_fd 50   2.853e-05 -0.0001865 0.0002632     0.8     NaN          0.000951 0.0015      robust  0.006      robust               0.04    0.9997
+       E empirical            venular_fd 50   6.155e-05 -0.0001481  0.000284   0.563     NaN          0.002052 0.0015      robust  0.006      robust               0.08    0.9994
+       E empirical                  crae 50    -0.01008   -0.07122   0.05329   0.769     NaN          -0.00126    0.4      robust    1.6      robust                0.1    0.9993
+       E empirical                  crve 50    0.004891   -0.06774   0.07547   0.911     NaN         0.0004891    0.5      robust      2      robust               0.02    0.9997
+                M1        vessel_density 50    4.04e-05 -3.708e-05 0.0001158    0.29       1           0.00404 0.0005      robust  0.002      robust                0.1    0.9995
+                M1     fractal_dimension 50   0.0002432  5.571e-06 0.0004629   0.048    0.24          0.008107 0.0015      robust  0.006      robust               0.08    0.9993
+                M1            mean_width 50   0.0003579  -0.008574  0.008613   0.925       1         0.0003579   0.05      robust    0.2      robust                0.1    0.9996
+                M1      arteriolar_width 50   -0.005381   -0.01413   0.00407   0.262       1         -0.004484   0.06      robust   0.24      robust                0.1    0.9995
+                M1         venular_width 50   0.0004382  -0.007442   0.00842   0.922       1          0.000313   0.07      robust   0.28      robust               0.04    0.9996
+                M1 arteriolar_tortuosity 50   0.0009054   -0.00183  0.004018   0.565     NaN          0.001811  0.025      robust    0.1      robust                  0    0.9997
+                M1    venular_tortuosity 50   0.0002805  -0.003948    0.0045   0.902     NaN         0.0005611  0.025      robust    0.1      robust               0.12    0.9995
+                M1         arteriolar_fd 50   1.236e-05 -0.0001605 0.0001887   0.874     NaN         0.0004121 0.0015      robust  0.006      robust               0.02    0.9997
+                M1            venular_fd 50      -6e-05 -0.0002381 0.0001177   0.516     NaN            -0.002 0.0015      robust  0.006      robust               0.06    0.9994
+                M1                  crae 50    -0.01372   -0.07496   0.04831   0.716     NaN         -0.001715    0.4      robust    1.6      robust                0.1    0.9994
+                M1                  crve 50    0.001876   -0.07593   0.08378   0.968     NaN         0.0001876    0.5      robust      2      robust               0.08    0.9997
+                M2        vessel_density 50    3.77e-05 -5.225e-05 0.0001254   0.406       1           0.00377 0.0005      robust  0.002      robust               0.06    0.9994
+                M2     fractal_dimension 50   0.0002439  3.595e-05 0.0004617   0.022    0.11          0.008129 0.0015      robust  0.006      robust               0.06    0.9994
+                M2            mean_width 50   -0.001875    -0.0086  0.004752   0.586       1         -0.001875   0.05      robust    0.2      robust               0.06    0.9997
+                M2      arteriolar_width 50   -0.006526    -0.0176  0.005577   0.263       1         -0.005438   0.06      robust   0.24      robust                0.1    0.9995
+                M2         venular_width 50   -0.003609   -0.01365  0.006075   0.482       1         -0.002578   0.07      robust   0.28      robust               0.06    0.9995
+                M2 arteriolar_tortuosity 50  -0.0005932  -0.003879  0.002415     0.7     NaN         -0.001186  0.025      robust    0.1      robust               0.04    0.9996
+                M2    venular_tortuosity 50    0.001005   -0.00237  0.004689   0.563     NaN           0.00201  0.025      robust    0.1      robust               0.06    0.9996
+                M2         arteriolar_fd 50   5.538e-06 -0.0002195 0.0002233   0.983     NaN         0.0001846 0.0015      robust  0.006      robust               0.06    0.9996
+                M2            venular_fd 50   8.974e-05 -0.0001058 0.0002769   0.333     NaN          0.002991 0.0015      robust  0.006      robust               0.02    0.9996
+                M2                  crae 50      0.0141   -0.05662   0.08935   0.708     NaN          0.001763    0.4      robust    1.6      robust               0.12    0.9994
+                M2                  crve 50    -0.05419    -0.1331   0.02649    0.18     NaN         -0.005419    0.5      robust      2      robust               0.12    0.9995
+H-bin (all 3 binary targets robust under K2 and K3): True
+H-AV (>=1 A/V target sensitive under K2): True
+H-mel (A/V minus binary mean |delta|/m_rep under K1): 2.487 [2.381, 2.592] -> supported: True
+dose response over M1-M3 (delta per +1 SD chromatic melanin step):
+            target  slope_per_SD_step  slope_over_m_rep
+   vessel_density         -1.831e-05          -0.03663
+fractal_dimension          -4.22e-05          -0.02813
+       mean_width          0.0001535          0.003071
+ arteriolar_width            0.09076             1.513
+    venular_width             0.1033             1.475
+
+===== SENSITIVITY (no bounds): 50 pilot images, 25 patients =====
+          contrast                target  n  mean_delta      ci_lo     ci_hi  p_boot  p_holm  delta_sd_between  m_rep  class_m_rep  m_bio  class_m_bio  share_abs_gt_mrep  icc_p0_c
+   K1 melanin (M3)        vessel_density 50       1.978 -4.864e-05     5.935   0.311   0.622             197.8 0.0005 inconclusive  0.002 inconclusive               0.06 8.658e-05
+   K1 melanin (M3)     fractal_dimension 50   0.0001588  -5.57e-05 0.0003574   0.161   0.483          0.005294 0.0015       robust  0.006       robust               0.06    0.9995
+   K1 melanin (M3)            mean_width 50    0.000665  -0.006148  0.007893   0.871   0.871          0.000665   0.05       robust    0.2       robust               0.08    0.9997
+   K1 melanin (M3)      arteriolar_width 50      0.1761     0.1682    0.1841       0       0            0.1468   0.06    sensitive   0.24       robust                  1     0.988
+   K1 melanin (M3)         venular_width 50       0.207     0.1977    0.2171       0       0            0.1479   0.07    sensitive   0.28       robust                  1    0.9876
+   K1 melanin (M3) arteriolar_tortuosity 50  -0.0008039    -0.0048  0.002928   0.681     NaN         -0.001608  0.025       robust    0.1       robust                0.1    0.9995
+   K1 melanin (M3)    venular_tortuosity 50   0.0001343  -0.003734  0.003866   0.978     NaN         0.0002686  0.025       robust    0.1       robust                0.1    0.9996
+   K1 melanin (M3)         arteriolar_fd 50  -2.248e-05 -0.0002577 0.0002016   0.854     NaN        -0.0007492 0.0015       robust  0.006       robust               0.04    0.9997
+   K1 melanin (M3)            venular_fd 50   1.408e-05 -0.0002101 0.0002537   0.971     NaN         0.0004692 0.0015       robust  0.006       robust               0.14    0.9992
+   K1 melanin (M3)                  crae 50     0.01418   -0.04337   0.07221    0.63     NaN          0.001772    0.4       robust    1.6       robust               0.12    0.9994
+   K1 melanin (M3)                  crve 50    0.003908   -0.07018   0.07515   0.873     NaN         0.0003908    0.5       robust      2       robust                0.1    0.9996
+ K2 gain only (G3)        vessel_density 50  -2.789e-06 -7.955e-05 7.728e-05    0.93       1        -0.0002789 0.0005       robust  0.002       robust               0.04    0.9996
+ K2 gain only (G3)     fractal_dimension 50   0.0001897  -4.53e-05 0.0004184   0.099   0.297          0.006323 0.0015       robust  0.006       robust               0.12    0.9994
+ K2 gain only (G3)            mean_width 50    0.003078  -0.006068   0.01225   0.507       1          0.003078   0.05       robust    0.2       robust                0.1    0.9996
+ K2 gain only (G3)      arteriolar_width 50      0.1776     0.1692     0.186       0       0             0.148   0.06    sensitive   0.24       robust                  1     0.988
+ K2 gain only (G3)         venular_width 50      0.2128      0.202    0.2233       0       0             0.152   0.07    sensitive   0.28       robust                  1     0.987
+ K2 gain only (G3) arteriolar_tortuosity 50    0.001347  -0.002076  0.004933   0.474     NaN          0.002695  0.025       robust    0.1       robust               0.06    0.9996
+ K2 gain only (G3)    venular_tortuosity 50   0.0006944  -0.003404  0.004945   0.764     NaN          0.001389  0.025       robust    0.1       robust               0.14    0.9995
+ K2 gain only (G3)         arteriolar_fd 50   5.688e-05 -0.0002037 0.0003061   0.662     NaN          0.001896 0.0015       robust  0.006       robust                  0    0.9997
+ K2 gain only (G3)            venular_fd 50  -3.085e-05 -0.0002251 0.0001549   0.753     NaN         -0.001028 0.0015       robust  0.006       robust               0.06    0.9993
+ K2 gain only (G3)                  crae 50    -0.01823   -0.08721   0.05697    0.65     NaN         -0.002279    0.4       robust    1.6       robust               0.16    0.9993
+ K2 gain only (G3)                  crve 50    -0.08474    -0.1266  -0.03987       0     NaN         -0.008474    0.5       robust      2       robust               0.06    0.9996
+  K3 hue only (H3)        vessel_density 50   5.877e-06 -6.064e-05 7.052e-05   0.863       1         0.0005877 0.0005       robust  0.002       robust               0.06    0.9996
+  K3 hue only (H3)     fractal_dimension 50   7.004e-05 -0.0001053 0.0002405   0.425       1          0.002335 0.0015       robust  0.006       robust               0.04    0.9996
+  K3 hue only (H3)            mean_width 50   -0.003193   -0.01058  0.004573   0.416       1         -0.003193   0.05       robust    0.2       robust               0.08    0.9997
+  K3 hue only (H3)      arteriolar_width 50   -0.009167   -0.01775 -0.000515   0.039   0.195         -0.007639   0.06       robust   0.24       robust                0.1    0.9995
+  K3 hue only (H3)         venular_width 50    0.003678  -0.003997   0.01092   0.333       1          0.002627   0.07       robust   0.28       robust               0.06    0.9996
+  K3 hue only (H3) arteriolar_tortuosity 50  -0.0003703  -0.003604  0.002621   0.862     NaN        -0.0007405  0.025       robust    0.1       robust               0.08    0.9997
+  K3 hue only (H3)    venular_tortuosity 50    0.003016 -0.0007646  0.007104   0.129     NaN          0.006032  0.025       robust    0.1       robust               0.06    0.9996
+  K3 hue only (H3)         arteriolar_fd 50  -7.801e-05 -0.0003078 0.0001913   0.545     NaN           -0.0026 0.0015       robust  0.006       robust               0.16    0.9996
+  K3 hue only (H3)            venular_fd 50  -2.289e-05 -0.0002191 0.0001729   0.826     NaN        -0.0007631 0.0015       robust  0.006       robust               0.06    0.9994
+  K3 hue only (H3)                  crae 50    -0.01278   -0.07649    0.0505   0.762     NaN         -0.001597    0.4       robust    1.6       robust               0.12    0.9995
+  K3 hue only (H3)                  crve 50    -0.08118    -0.1545 -0.008935   0.032     NaN         -0.008118    0.5       robust      2       robust               0.06    0.9996
+K4 noise only (N3)        vessel_density 50  -4.563e-05 -0.0001396 3.939e-05   0.306   0.918         -0.004563 0.0005       robust  0.002       robust               0.16    0.9994
+K4 noise only (N3)     fractal_dimension 50   0.0001991 -3.232e-06 0.0003997   0.052    0.26          0.006636 0.0015       robust  0.006       robust                0.1    0.9994
+K4 noise only (N3)            mean_width 50    0.000403  -0.008074  0.008322   0.951       1          0.000403   0.05       robust    0.2       robust               0.08    0.9996
+K4 noise only (N3)      arteriolar_width 50   -0.007119   -0.01629  0.002019   0.125     0.5         -0.005932   0.06       robust   0.24       robust               0.12    0.9995
+K4 noise only (N3)         venular_width 50   3.022e-06   -0.01082   0.01127   0.969       1         2.159e-06   0.07       robust   0.28       robust               0.04    0.9996
+K4 noise only (N3) arteriolar_tortuosity 50  -0.0004719  -0.004249  0.003204   0.829     NaN        -0.0009438  0.025       robust    0.1       robust               0.04    0.9995
+K4 noise only (N3)    venular_tortuosity 50   0.0008294  -0.002445  0.004167   0.665     NaN          0.001659  0.025       robust    0.1       robust               0.12    0.9995
+K4 noise only (N3)         arteriolar_fd 50  -2.378e-05 -0.0002837  0.000218   0.904     NaN        -0.0007927 0.0015       robust  0.006       robust               0.14    0.9996
+K4 noise only (N3)            venular_fd 50  -1.689e-05 -0.0002151  0.000174   0.848     NaN        -0.0005629 0.0015       robust  0.006       robust               0.06    0.9993
+K4 noise only (N3)                  crae 50       0.038   -0.03615    0.1126   0.318     NaN          0.004751    0.4       robust    1.6       robust               0.16    0.9993
+K4 noise only (N3)                  crve 50   -0.009243   -0.08637   0.07037   0.867     NaN        -0.0009243    0.5       robust      2       robust               0.08    0.9996
+           LY lens        vessel_density 50  -8.111e-07 -7.549e-05 7.002e-05   0.998       1        -8.111e-05 0.0005       robust  0.002       robust               0.04    0.9995
+           LY lens     fractal_dimension 50   0.0004242  0.0001593 0.0006624   0.002    0.01           0.01414 0.0015       robust  0.006       robust                0.1    0.9992
+           LY lens            mean_width 50   -0.009502   -0.01762 -0.001223   0.025     0.1         -0.009502   0.05       robust    0.2       robust               0.06    0.9996
+           LY lens      arteriolar_width 50    0.001876  -0.006393   0.01041   0.684       1          0.001563   0.06       robust   0.24       robust               0.06    0.9996
+           LY lens         venular_width 50   0.0008805  -0.007017  0.008864   0.864       1         0.0006289   0.07       robust   0.28       robust               0.08    0.9996
+           LY lens arteriolar_tortuosity 50  -0.0005938  -0.004655  0.003672   0.777     NaN         -0.001188  0.025       robust    0.1       robust               0.08    0.9996
+           LY lens    venular_tortuosity 50    0.002281  -0.001589  0.006247    0.24     NaN          0.004563  0.025       robust    0.1       robust                0.1    0.9995
+           LY lens         arteriolar_fd 50  -0.0001924 -0.0004459  9.31e-05   0.175     NaN         -0.006413 0.0015       robust  0.006       robust               0.14    0.9995
+           LY lens            venular_fd 50   9.114e-05 -0.0001959 0.0003753   0.544     NaN          0.003038 0.0015       robust  0.006       robust               0.12    0.9991
+           LY lens                  crae 50   -0.002963    -0.0688   0.07086   0.958     NaN        -0.0003704    0.4       robust    1.6       robust                0.1    0.9994
+           LY lens                  crve 50    -0.01108   -0.07864   0.05449   0.773     NaN         -0.001108    0.5       robust      2       robust               0.02    0.9997
+       E empirical        vessel_density 50  -9.121e-06 -7.382e-05 5.614e-05   0.791       1        -0.0009121 0.0005       robust  0.002       robust               0.06    0.9995
+       E empirical     fractal_dimension 50   0.0001388 -7.394e-05  0.000368    0.22       1          0.004628 0.0015       robust  0.006       robust                0.1    0.9993
+       E empirical            mean_width 50  -0.0007981  -0.007739  0.006043   0.803       1        -0.0007981   0.05       robust    0.2       robust               0.06    0.9997
+       E empirical      arteriolar_width 50   -0.002853   -0.01105  0.005314   0.515       1         -0.002377   0.06       robust   0.24       robust               0.04    0.9997
+       E empirical         venular_width 50    0.003858  -0.004734   0.01239   0.404       1          0.002756   0.07       robust   0.28       robust               0.02    0.9997
+       E empirical arteriolar_tortuosity 50    0.001646   -0.00264   0.00616   0.495     NaN          0.003293  0.025       robust    0.1       robust               0.12    0.9994
+       E empirical    venular_tortuosity 50     0.00253 -0.0002741   0.00549   0.082     NaN          0.005059  0.025       robust    0.1       robust               0.08    0.9996
+       E empirical         arteriolar_fd 50   2.853e-05 -0.0001865 0.0002632     0.8     NaN          0.000951 0.0015       robust  0.006       robust               0.04    0.9997
+       E empirical            venular_fd 50   6.155e-05 -0.0001481  0.000284   0.563     NaN          0.002052 0.0015       robust  0.006       robust               0.08    0.9994
+       E empirical                  crae 50    -0.01008   -0.07122   0.05329   0.769     NaN          -0.00126    0.4       robust    1.6       robust                0.1    0.9993
+       E empirical                  crve 50    0.004891   -0.06774   0.07547   0.911     NaN         0.0004891    0.5       robust      2       robust               0.02    0.9997
+                M1        vessel_density 50    4.04e-05 -3.708e-05 0.0001158    0.29       1           0.00404 0.0005       robust  0.002       robust                0.1    0.9995
+                M1     fractal_dimension 50   0.0002432  5.571e-06 0.0004629   0.048    0.24          0.008107 0.0015       robust  0.006       robust               0.08    0.9993
+                M1            mean_width 50   0.0003579  -0.008574  0.008613   0.925       1         0.0003579   0.05       robust    0.2       robust                0.1    0.9996
+                M1      arteriolar_width 50   -0.005381   -0.01413   0.00407   0.262       1         -0.004484   0.06       robust   0.24       robust                0.1    0.9995
+                M1         venular_width 50   0.0004382  -0.007442   0.00842   0.922       1          0.000313   0.07       robust   0.28       robust               0.04    0.9996
+                M1 arteriolar_tortuosity 50   0.0009054   -0.00183  0.004018   0.565     NaN          0.001811  0.025       robust    0.1       robust                  0    0.9997
+                M1    venular_tortuosity 50   0.0002805  -0.003948    0.0045   0.902     NaN         0.0005611  0.025       robust    0.1       robust               0.12    0.9995
+                M1         arteriolar_fd 50   1.236e-05 -0.0001605 0.0001887   0.874     NaN         0.0004121 0.0015       robust  0.006       robust               0.02    0.9997
+                M1            venular_fd 50      -6e-05 -0.0002381 0.0001177   0.516     NaN            -0.002 0.0015       robust  0.006       robust               0.06    0.9994
+                M1                  crae 50    -0.01372   -0.07496   0.04831   0.716     NaN         -0.001715    0.4       robust    1.6       robust                0.1    0.9994
+                M1                  crve 50    0.001876   -0.07593   0.08378   0.968     NaN         0.0001876    0.5       robust      2       robust               0.08    0.9997
+                M2        vessel_density 50    3.77e-05 -5.225e-05 0.0001254   0.406       1           0.00377 0.0005       robust  0.002       robust               0.06    0.9994
+                M2     fractal_dimension 50   0.0002439  3.595e-05 0.0004617   0.022    0.11          0.008129 0.0015       robust  0.006       robust               0.06    0.9994
+                M2            mean_width 50   -0.001875    -0.0086  0.004752   0.586       1         -0.001875   0.05       robust    0.2       robust               0.06    0.9997
+                M2      arteriolar_width 50   -0.006526    -0.0176  0.005577   0.263       1         -0.005438   0.06       robust   0.24       robust                0.1    0.9995
+                M2         venular_width 50   -0.003609   -0.01365  0.006075   0.482       1         -0.002578   0.07       robust   0.28       robust               0.06    0.9995
+                M2 arteriolar_tortuosity 50  -0.0005932  -0.003879  0.002415     0.7     NaN         -0.001186  0.025       robust    0.1       robust               0.04    0.9996
+                M2    venular_tortuosity 50    0.001005   -0.00237  0.004689   0.563     NaN           0.00201  0.025       robust    0.1       robust               0.06    0.9996
+                M2         arteriolar_fd 50   5.538e-06 -0.0002195 0.0002233   0.983     NaN         0.0001846 0.0015       robust  0.006       robust               0.06    0.9996
+                M2            venular_fd 50   8.974e-05 -0.0001058 0.0002769   0.333     NaN          0.002991 0.0015       robust  0.006       robust               0.02    0.9996
+                M2                  crae 50      0.0141   -0.05662   0.08935   0.708     NaN          0.001763    0.4       robust    1.6       robust               0.12    0.9994
+                M2                  crve 50    -0.05419    -0.1331   0.02649    0.18     NaN         -0.005419    0.5       robust      2       robust               0.12    0.9995<string>:84: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+
+H-bin (all 3 binary targets robust under K2 and K3): True
+H-AV (>=1 A/V target sensitive under K2): True
+H-mel (A/V minus binary mean |delta|/m_rep under K1): -1316.393 [-3954.192, 2.566] -> supported: False
+dose response over M1-M3 (delta per +1 SD chromatic melanin step):
+            target  slope_per_SD_step  slope_over_m_rep
+   vessel_density             0.9891              1978
+fractal_dimension          -4.22e-05          -0.02813
+       mean_width          0.0001535          0.003071
+ arteriolar_width            0.09076             1.513
+    venular_width             0.1033             1.475
+
+M1 grade (0 good, 1 usable, 2 reject) by condition, pilot images:
+      P0  M1  M2  M3  LY  G3  H3  N3   E
+0.0  42  43  43  43  43  43  43  42  43
+1.0   8   7   7   7   7   7   7   8   7
+grade changed vs P0 (share of pilot images): {'M1': 0.3, 'M2': 0.3, 'M3': 0.3, 'LY': 0.3, 'G3': 0.3, 'H3': 0.3, 'N3': 0.0, 'E': 0.3}
+all 300 P0 grades: {0: 257, 1: 43}
+
+PC01 GPU s per input per GPU: 12.25 | by stage {'stage1': 12.17, 'stage2': 12.5}
+TOTAL minutes 0.0
+CHECK ('K2 gain only (G3)', 'vessel_density') robust == robust -> True
+CHECK ('K3 hue only (H3)', 'mean_width') robust == robust -> True
+CHECK ('K2 gain only (G3)', 'arteriolar_width') sensitive == sensitive -> True
+CHECK ('K1 melanin (M3)', 'venular_width') sensitive == sensitive -> True
+CHECK ('K4 noise only (N3)', 'venular_width') robust == robust -> True
