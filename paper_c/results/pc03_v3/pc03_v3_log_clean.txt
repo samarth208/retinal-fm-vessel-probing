@@ -1,0 +1,76 @@
+PC03 pc03-fives-gpu Kaggle version 3 ("v2 FIVES 800 (gt_path fix)") - log read from the Kaggle /log page 2026-12-05 19:20 PST (all 75 lines, verbatim)
+7.9s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.9s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.9s	3	0.00s - to python to disable frozen modules.
+7.9s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.5s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.5s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.5s	7	0.00s - to python to disable frozen modules.
+8.5s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.2s	9	images 800 {'train': 600, 'test': 200} {'D': 200, 'G': 200, 'A': 200, 'N': 200} | with GT 800
+11.2s	10	example {'path': '/kaggle/input/datasets/nikitamanaenkov/fundus-image-dataset-for-vessel-segmentation/test/Original/100_D.png', 'file': '100_D.png', 'split': 'test', 'uid': 'te_100_D', 'category': 'D', 'gt_path': '/kaggle/input/datasets/nikitamanaenkov/fundus-image-dataset-for-vessel-segmentation/test/Ground truth/100_D.png'}
+11.7s	11	recolor loaded; MEL_REL [0.498 0.722 1.297] LENS_REL [0.0202 0.0822 0.217 ] JPEG {'format': 'JPEG', 'quality': 95, 'subsampling': 0}
+76.7s	12	clone rc 0 2/160)
+76.7s	13	Updating files:  96% (154/160)
+76.7s	14	Updating files:  97% (156/160)
+76.7s	15	Updating files:  98% (157/160)
+76.7s	16	Updating files:  99% (159/160)
+76.7s	17	Updating files: 100% (160/160)
+76.7s	18	Updating files: 100% (160/160), done.
+76.7s	19	
+85.1s	20	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05
+86.4s	21	gpu0: M1 patched -> 1 patch line
+94.2s	22	gpu1: M1 patched -> 1 patch line
+100.9s	23	GPUs visible: 2 ['Tesla T4', 'Tesla T4']
+101.4s	24	ready
+1412.9s	25	{'chunk': 'chunk01', 'gpu': 1, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1291.5} | session 0.39 h
+1471.2s	26	{'chunk': 'chunk00', 'gpu': 0, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1369.8} | session 0.41 h
+2689.5s	27	{'chunk': 'chunk02', 'gpu': 1, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1276.5} | session 0.74 h
+2838.8s	28	{'chunk': 'chunk03', 'gpu': 0, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1367.6} | session 0.79 h
+3971.5s	29	{'chunk': 'chunk04', 'gpu': 1, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1282.0} | session 1.10 h
+4184.9s	30	{'chunk': 'chunk05', 'gpu': 0, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1346.0} | session 1.16 h
+5309.9s	31	{'chunk': 'chunk06', 'gpu': 1, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1338.3} | session 1.47 h
+5526.1s	32	{'chunk': 'chunk07', 'gpu': 0, 'n': 100, 'rc': 0, 'n_metrics': 100, 'sec': 1341.2} | session 1.53 h
+5526.1s	33	metric rows 800 | errors 0 | session h 1.53
+5526.3s	34	category           A        D        G        N
+5526.3s	35	dice   mean   0.8367   0.7630   0.7278   0.8639
+5526.3s	36	       std    0.0918   0.1347   0.2100   0.0578
+5526.3s	37	sens   mean   0.7412   0.6442   0.6176   0.7786
+5526.3s	38	       std    0.1230   0.1535   0.2115   0.0819
+5526.3s	39	spec   mean   0.9981   0.9979   0.9987   0.9976
+5526.3s	40	       std    0.0024   0.0059   0.0013   0.0019
+5526.3s	41	vd_am  mean   0.0757   0.0629   0.0602   0.0920
+5526.3s	42	       std    0.0243   0.0251   0.0316   0.0146
+5526.3s	43	vd_man mean   0.0973   0.0908   0.0870   0.1148
+5526.3s	44	       std    0.0203   0.0228   0.0293   0.0088
+5526.3s	45	fd_am  mean   1.4242   1.3733   1.3530   1.4494
+5526.3s	46	       std    0.1121   0.1282   0.1833   0.0775
+5526.3s	47	fd_man mean   1.4758   1.4518   1.4565   1.4954
+5526.3s	48	       std    0.0785   0.0786   0.0816   0.0594
+5526.3s	49	L      mean  36.3446  28.8437  18.7434  23.8205
+5526.3s	50	       std    9.8893   8.8313   7.1271   6.7513
+5526.3s	51	a      mean  27.6291  25.6903  18.9955  22.3845
+5526.3s	52	       std    5.5652   5.8581   7.5333   6.9115
+5526.3s	53	b      mean  36.7250  32.7335  19.3705  24.1811
+5526.3s	54	       std    7.4797   8.6403   8.4841   8.4616
+5526.3s	55	overall            dice      sens      spec
+5526.3s	56	count  799.0000  798.0000  799.0000
+5526.3s	57	mean     0.7979    0.6956    0.9980
+5526.3s	58	std      0.1463    0.1638    0.0034
+5526.3s	59	min      0.0000    0.0000    0.9213
+5526.3s	60	25%      0.7670    0.6307    0.9976
+5526.3s	61	50%      0.8474    0.7480    0.9987
+5526.3s	62	75%      0.8851    0.8094    0.9994
+5526.3s	63	max      0.9383    0.9316    1.0000
+5526.3s	64	shape_match all: True | L* range 5.04 66.6 | a* 3.3 52.11 | b* 2.51 56.98
+5526.3s	65	M1 grades {0: 453, 1: 184, 2: 163}
+5526.3s	66	GPU s per image per GPU 13.27
+5527.4s	67	TOTAL session h 1.53
+5530.9s	68	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+5530.9s	69	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+5531.2s	70	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+5531.2s	71	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+5532.0s	72	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+5532.1s	73	[NbConvertApp] Writing 28858 bytes to __notebook__.ipynb
+5534.6s	74	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+5535.4s	75	[NbConvertApp] Writing 363460 bytes to __results__.html
