@@ -96,6 +96,7 @@ What this changes in the design:
 | Run | Kaggle notebook | Version | Date | Status |
 |---|---|---|---|---|
 | PC01 | pc01-pilot-gpu | v1 "v1 stage1 P0x300 + pilot 50x8" | 2026-12-05 | LAUNCHED ~16:31 PST (GPU T4 x2, internet ON, pinned environment); inputs BRSET Brazilian Multilabel Ophthalmological (dataset), brset_baseline, pb02d-v3-features-cpu-shard0..3, pb02d-v3-rel-features-cpu; status at launch: Queued. Expected ~1.5 h. |
+| PC03 | pc03-fives-gpu | v1 "v1 FIVES 800 AutoMorph vs manual" | 2026-12-05 | LAUNCHED ~16:52 PST (GPU T4 x2, internet ON); input nikitamanaenkov/fundus-image-dataset-for-vessel-segmentation (FIVES, CC BY 4.0); status at launch: Queued. Expected ~1.5 h. |
 
 ---
 
@@ -133,3 +134,14 @@ What this changes in the design:
 - Known risk: if BRSET labels.csv is not found by the glob '**/labels*.csv' (needs image_id and patient_age columns), AGE is empty and the lens magnitude falls back to s = 1 (pre-registered fallback). This will be visible in cell 1 output ("age available for ...").
 - GitHub sync for this step: docs (log + preregistration with Amendments 1-2), tools (recolor.py, make_pc01.py, 4 mock tests) and notebooks/pc01_pilot_gpu.ipynb pushed 16:15 to 16:28 PST, each verified by SHA-256 in the browser. results/mock_pc01_log.txt still to push.
 - Next: build PC02 (CPU): AutoMorph M3 features for every PC01 input (reuse the PB02d-v3 feature code), then the pilot analysis (deltas vs P0, margins, decision categories, M1 grade changes, timings) exactly as pre-registered.
+
+## 2026-12-05 16:54 PST: PC03 (experiment C, FIVES) built, mock-tested, launched in the second GPU slot
+- User: run in parallel (Kaggle allows 2 GPU + 5 CPU sessions per account); a friend's account can add slots. Recorded constraint: BRSET may only run on accounts of PhysioNet-credentialed users who signed the BRSET DUA; public datasets (FIVES, DR HAGIS, CHASE_DB1) can run anywhere.
+- Data found on Kaggle (API search, 16:40 PST): FIVES = nikitamanaenkov/fundus-image-dataset-for-vessel-segmentation, CC BY 4.0, train/test x Original/Ground truth, 1,602 files (800 images + 800 masks + xlsx). DR HAGIS: no clean Kaggle copy found (only small unclear uploads); not used now. Its AutoMorph-training status is still unconfirmed (OC5).
+- tools/make_pc03.py -> notebooks/pc03_fives_gpu.ipynb (7 cells; sha256 7a4f4f0521f92ab7). Reuses PC01 cells 2 and 3 verbatim (recolour module, AutoMorph 9a953e5 setup with the M1 segment-everything patch). All 800 FIVES images, chunks of 100, 2 T4s, 9 h guard.
+- Alignment of manual masks: AutoMorph's own fundus_prep.process_without_gb(img, label) applies the identical M0 crop and square padding to the manual mask (read from the code at 9a953e5: remove_back_area(label, bbox) then supplemental_black_area(label)).
+- Per image, inside the M0 FOV: Dice, sensitivity, specificity; vessel density (vessel pixels / FOV pixels) and box-counting fractal dimension for both the AutoMorph map and the manual mask, with the same code for both. Note (deviation from pre-registration Section 7 wording, which said "the same M3 code"): density and FD here use one shared in-notebook implementation for both masks rather than AutoMorph M3, because M3 cannot be run on an external mask without rebuilding its whole folder structure. This keeps the AutoMorph-vs-manual comparison like for like; it will be stated in the Methods. Background colour (median Lab, mean linear RGB) uses the RPS mask built from the MANUAL vessel mask + AutoMorph disc, so segmentation errors cannot leak into the pigment score. RPS is applied later with the PCA frozen in PC01.
+- Mock test (tools/mock_test_pc03.py, synthetic 600x700 image, AutoMorph replaced by the aligned manual mask with 10% of vessel pixels removed): shape_match 1, Dice 0.9467, sensitivity 0.8989, specificity 1.0, vd_am 0.0916 vs vd_man 0.1019, fd_am 1.4166 vs fd_man 1.4216; box_fd sanity: full square 2.0, diagonal line 1.0. All as expected.
+- Bug caught before launch: FIVES train and test reuse file names, so the first version keyed ground-truth masks by file name only (test masks would have overwritten train). Fixed to key by (split, file); image ids are prefixed tr_/te_.
+- Launched 16:52 PST: GPU T4 x2, internet ON, Save & Run All, status Queued. Both GPU slots on the user's account are now in use (PC01 + PC03).
+- Next: PC02 (CPU, M3 features for PC01 inputs + pilot analysis), split over CPU slots.
