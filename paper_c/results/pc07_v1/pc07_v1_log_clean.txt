@@ -1,0 +1,57 @@
+9.1s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.1s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.1s	3	0.00s - to python to disable frozen modules.
+9.1s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.9s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.9s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.9s	7	0.00s - to python to disable frozen modules.
+9.9s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.4s	9	python 3.13.18 | numpy 2.1.3 | pandas 2.3.3
+97.6s	10	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | index /kaggle/input/notebooks/samarthmishra208/brset-baseline/brset_index.csv | labels candidates ['/kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv']
+97.9s	11	first 5 superset ids: ['img09189', 'img13153', 'img15969', 'img12973', 'img00382']
+127.6s	12	Paper B feature shards 4
+128.8s	13	analysis images 2425 (Paper B: 2425)
+128.8s	14	experiment-B sample 300 {'Canon CR': 176, 'NIKON NF5050': 124} | pilot 50 {'Canon CR': 31, 'NIKON NF5050': 19}
+158.4s	15	                           m_rep n_diffs sd_between      m_bio
+158.4s	16	vessel_density          0.001492     435   0.012397   0.002479
+158.4s	17	fractal_dimension        0.00403     432   0.039423   0.007885
+158.4s	18	mean_width               1.52672     423  13.797003   2.759401
+158.4s	19	arteriolar_width        2.530238     425  13.686707   2.737341
+158.4s	20	venular_width           2.763266     423  14.844452    2.96889
+158.4s	21	arteriolar_tortuosity   1.230756     431   2.447984   0.489597
+158.4s	22	venular_tortuosity      0.763594     433   1.326767   0.265353
+158.4s	23	arteriolar_fd           0.006845     435   0.048309   0.009662
+158.4s	24	venular_fd              0.005749     434   0.043561   0.008712
+158.4s	25	crae                    9.462713      88  53.191736  10.638347
+158.4s	26	crve                   11.962912      90  79.029662  15.805932
+158.4s	27	labels file /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv (16266, 34)
+158.4s	28	age available for 181 of 300 | >=70: 48 | <=40: 32
+159.1s	29	recolor loaded; MEL_REL [0.498 0.722 1.297] LENS_REL [0.0202 0.0822 0.217 ] JPEG {'format': 'JPEG', 'quality': 95, 'subsampling': 0}
+221.4s	30	clone rc 0
+282.5s	31	pb02_outputs dirs ['/kaggle/input/notebooks/samarthmishra208/pb02v3-segmentation-full-save-gpu/pb02_outputs']
+282.5s	32	raw_binary masks found 2426 | analysis originals covered 2425 of 2425
+3663.0s	33	colour rows 2425 | errors 0 | minutes 56.3
+3663.2s	34	L* mean/SD 48.66 10.36 | RPS mean/SD 0.08 11.66 | proj_E mean/SD -2.5043 0.7513
+3663.2s	35	by camera:
+3663.2s	36	                    L              a              b            rps         proj_E       
+3663.2s	37	                mean    std    mean    std    mean     std   mean     std   mean    std
+3663.2s	38	camera                                                                                 
+3663.2s	39	Canon CR      44.918  8.538  34.703  9.154  47.351   9.261 -0.705  11.565 -2.728  0.737
+3663.2s	40	NIKON NF5050  56.597  9.373  28.712  7.746  49.368  10.746  1.734  11.706 -2.030  0.527
+3663.2s	41	correlations (Spearman):
+3663.2s	42	             L    rps  proj_E    age
+3663.2s	43	L       1.000 -0.468   0.105  0.400
+3663.2s	44	rps    -0.468  1.000   0.662 -0.375
+3663.2s	45	proj_E  0.105  0.662   1.000 -0.303
+3663.2s	46	age     0.400 -0.375  -0.303  1.000
+3663.2s	47	mask_resized counts {0: 2425} | bg_frac median 0.405
+3663.3s	48	validation vs PC01 P0: n 300 {'L': (0.0072, 1.0), 'a': (0.0082, 1.0), 'b': (0.0083, 1.0), 'lin_r': (0.0002, 1.0), 'lin_g': (0.0, 1.0), 'lin_b': (0.0, 1.0)} (median abs diff, Pearson r)
+3663.4s	49	TOTAL minutes 60.8
+3668.1s	50	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3668.1s	51	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+3668.4s	52	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3668.4s	53	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3669.4s	54	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+3669.5s	55	[NbConvertApp] Writing 25695 bytes to __notebook__.ipynb
+3673.0s	56	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+3673.8s	57	[NbConvertApp] Writing 361101 bytes to __results__.html
