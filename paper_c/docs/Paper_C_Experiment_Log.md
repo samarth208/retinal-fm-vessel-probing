@@ -96,3 +96,31 @@ What this changes in the design:
 | Run | Kaggle notebook | Version | Date | Status |
 |---|---|---|---|---|
 | (none yet) | | | | |
+
+---
+
+## 2026-12-05 15:49 to 16:15 PST: pre-registration, recolouring code, PC01 pilot notebook (mock-tested)
+
+### Pre-registration (paper_c/docs/preregistration.md)
+- v1 written 15:49 PST and pushed to GitHub before any recoloured image or RPS existed. Two-family hypotheses from the code reading: H-bin (binary-vessel features robust to colour/gain), H-AV (artery/vein widths sensitive to gain), H-mel (A/V family moves more under melanin). Primary targets (5): Vessel_density, Fractal_dimension, Average_width (binary family); Artery_Average_width, Vein_Average_width (A/V family). Note: this differs from the earlier draft list (vessel density, FD, mean width, arteriolar width) by adding venular width so each family has more than one target.
+- Amendment 1 (15:52 PST): magnitudes set on the chromatic part of each direction (the optical melanin model mostly darkens and RPS ignores lightness); empirical condition E always included (9 conditions per image including P0); JPEG q95 4:4:4; noise pooled over the 50 pilot images; stage 1 P0 for all 300 first.
+- Amendment 2 (16:13 PST): residual noise estimator; noise only inside the FOV; FOV restriction in colour stats; manipulation check (b) moved from RPS to log linear colour.
+
+### Code
+- tools/recolor.py: sRGB/linear conversion, melanin (lambda^-3.48, double pass, R:G:B relative density 0.498 : 0.722 : 1.297), lens (CVRL lenssmj template at 611/549/464 nm: 0.0202 / 0.0822 / 0.217, double pass), noise model, JPEG writer, RPS background mask and frozen PCA (re-implemented from the RPS repo), Amendment 1 calibration helpers, Amendment 2 pooled noise estimator.
+- tools/make_pc01.py -> notebooks/pc01_pilot_gpu.ipynb (10 cells). Stage 1 = P0 for the 300 experiment-B images (2 chunks of 150, one per T4); calibration from original-image colour only; stage 2 = 8 conditions x 50 pilot images (5 chunks of up to 96 inputs); checks; M3 features later on CPU (PC02). AutoMorph pinned to commit 9a953e5 (asserted). M1 patched so every input is segmented (anchor line checked against the real file at that commit: found exactly once).
+- Margins computed inside PC01 cell 1 from Paper B data: m_rep = SD(perturbed - original pooled over reenc/hflip/rot3)/sqrt(2); m_bio = 0.2 x between-person SD over the 2,425 originals.
+
+### Mock tests (synthetic images only; no BRSET data)
+- mock_test_recolor.py: sRGB round trip max diff 0; L* falls monotonically with melanin density; gain-only and hue-only luminance matching exact (ratio 1.000000); noise variance formula ratio 0.995 to 1.004; same seed gives the same noise field; JPEG ~0.57 s per 512 px image.
+- mock_test_amend1.py: d0 for +1/+2/+3 SD gives exactly 1.0/2.0/3.0 SD chromatic shift; lens s recovers its target shift.
+- mock_test_noise.py (residual estimator, 20 synthetic 600 px images, true a = 0.002, b = 1e-6): without JPEG a = 0.00194 / 0.00196 / 0.00198; with JPEG q95 a = 0.00148 / 0.00115 / 0.00102 (lower bound, as stated).
+- mock_test_pc01.py runs PC01 cells 2, 4, 5, 6, 7, 8 with a stub for AutoMorph (300 synthetic 320 px images). Three runs:
+  1. First run exposed (a) the old noise estimator putting variance into b (b_R = 1.7e-3), (b) noise-only N3 shifting RPS by -2.4 SD, (c) E's achieved colour change failing the RPS check.
+  2. After the new estimator: E and M3 achieved log colour ~0.37 darker than intended in every channel. Cause found by debugging one image: noise had been added to the black border, so the RPS background mask (0.5th grey percentile rule) started including border pixels (bg_frac 0.55 for P0 vs 0.78 to 0.81 for noisy copies). Fixed by FOV-only noise and FOV-restricted colour stats (Amendment 2).
+  3. Final run (results/mock_pc01_log.txt): all cells ok; check (b) E achieved dlog RGB [-0.2587 -0.3798 -0.6943] vs intended [-0.2573 -0.3782 -0.6969] (pass); M3 [-0.3897 -0.5651 -1.0068] vs [-0.3888 -0.5641 -1.0130] (pass); N3 pigment shift 0.003 SD (noise alone no longer moves RPS); M1 < M2 < M3 pigment shift 0.66 < 1.02 < 1.11 SD.
+- Observation to check on real data (synthetic only so far): RPS is strongly lightness-dependent. Gain-only darkening (G3) moved RPS by -3.8 SD toward LESS pigmented and hue-only (H3) by +5.6 SD. CIELAB a* and b* shrink when an image is darkened, so RPS partly tracks exposure. If this holds on BRSET, it matters for experiment G and for any study that uses RPS as a pigment measure.
+
+### Next
+- Push code + amendments, then launch PC01 on Kaggle (GPU T4 x2, internet ON; inputs BRSET, brset-baseline, pb02d-v3-features-cpu-shard0..3, pb02d-v3-rel-features-cpu). Expected ~1.5 h session (700 inputs at Paper B's measured ~6.1 s wall per input with 2 GPUs, plus calibration).
+- While it runs: build PC02 (CPU: AutoMorph M3 features for all PC01 inputs, then the pilot analysis per the pre-registration).
