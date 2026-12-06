@@ -1,0 +1,164 @@
+8.9s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.9s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.9s	3	0.00s - to python to disable frozen modules.
+8.9s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.7s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.7s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.7s	7	0.00s - to python to disable frozen modules.
+9.7s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.1s	9	python 3.13.18 | numpy 2.1.3 | pandas 2.3.3
+128.4s	10	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | index /kaggle/input/notebooks/samarthmishra208/brset-baseline/brset_index.csv | labels candidates ['/kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv']
+128.7s	11	first 5 superset ids: ['img09189', 'img13153', 'img15969', 'img12973', 'img00382']
+164.6s	12	Paper B feature shards 4
+165.1s	13	analysis images 2425 (Paper B: 2425)
+165.1s	14	experiment-B sample 300 {'Canon CR': 176, 'NIKON NF5050': 124} | pilot 50 {'Canon CR': 31, 'NIKON NF5050': 19}
+200.5s	15	                           m_rep n_diffs sd_between      m_bio
+200.5s	16	vessel_density          0.001492     435   0.012397   0.002479
+200.5s	17	fractal_dimension        0.00403     432   0.039423   0.007885
+200.5s	18	mean_width               1.52672     423  13.797003   2.759401
+200.5s	19	arteriolar_width        2.530238     425  13.686707   2.737341
+200.5s	20	venular_width           2.763266     423  14.844452    2.96889
+200.5s	21	arteriolar_tortuosity   1.230756     431   2.447984   0.489597
+200.5s	22	venular_tortuosity      0.763594     433   1.326767   0.265353
+200.5s	23	arteriolar_fd           0.006845     435   0.048309   0.009662
+200.5s	24	venular_fd              0.005749     434   0.043561   0.008712
+200.5s	25	crae                    9.462713      88  53.191736  10.638347
+200.5s	26	crve                   11.962912      90  79.029662  15.805932
+200.5s	27	labels file /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv (16266, 34)
+200.5s	28	age available for 181 of 300 | >=70: 48 | <=40: 32
+236.0s	29	pc01_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs']
+273.7s	30	pc04_outputs 2 ['/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard0-gpu/pc04_outputs', '/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard1-gpu/pc04_outputs']
+310.7s	31	pc06_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc06-fullb-analysis-cpu/pc06_outputs']
+346.4s	32	pc07_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc07-g-colour-cpu/pc07_outputs']
+346.6s	33	copies with colour stats 2400 | images 300
+346.6s	34	median appearance change by condition:
+346.6s	35	 cond     E05      E10      E15       EG      EH      LY      MR      NE
+346.6s	36	dL   -5.6143 -10.5282 -14.7337 -10.2343 -0.3050 -3.5869 -9.9485  0.0000
+346.6s	37	dP    0.5133   1.0244   1.5359   0.0030  1.0242 -0.5260 -0.4911  0.0001
+346.9s	38	sensitivity rows 2400 | non-missing deltas: {'vessel_density': 2400, 'fractal_dimension': 2383, 'mean_width': 2357, 'arteriolar_width': 2360, 'venular_width': 2360}
+346.9s	39	originals with colour 2425 of 2425
+346.9s	40	patient_sex codes (BRSET: 1 male, 2 female): {2: 1469, 1: 956}
+346.9s	41	diabetes raw values: {'no': 2039, 'yes': 386}
+346.9s	42	any DR from diabetic_retinopathy : {0.0: 2278, 1.0: 147}
+346.9s	43	comorbidities: top values {'nan': 1213, '0': 431, 'hypertension': 257, 'diabetes, hypertension': 152, 'diabetes': 131, 'diabetes1': 62, 'hypothyroidism': 20, 'hypertension , hypothyroidism': 7}
+346.9s	44	hypertension coded: {nan: 1213, 0.0: 732, 1.0: 480}
+346.9s	45	covariates used ['age10', 'female', 'diabetes', 'any_dr', 'hypertension', 'nikon'] | complete-case originals 1212 of 2425
+347.9s	46	camera share Nikon by RPS tertile [0.271, 0.303, 0.388] | by L* tertile [0.104, 0.214, 0.645]
+354.9s	47	
+354.9s	48	--- vessel_density: observed vs predicted mean delta by condition (sensitivity model) ---
+354.9s	49	 cond                E05      E10      E15       EG       EH       LY       MR       NE
+354.9s	50	vessel_density -0.00051 -0.00040 -0.00035 -0.00089 -0.00049 -0.00119 -0.00141 -0.00001
+354.9s	51	pred           -0.00056 -0.00048 -0.00037 -0.00093 -0.00018 -0.00097 -0.00115 -0.00063
+354.9s	52	vessel_density done 5.7 min
+361.9s	53	
+361.9s	54	--- fractal_dimension: observed vs predicted mean delta by condition (sensitivity model) ---
+361.9s	55	 cond                   E05      E10      E15       EG       EH       LY       MR       NE
+361.9s	56	fractal_dimension -0.00198 -0.00191 -0.00189 -0.00274 -0.00203 -0.00327 -0.00350 -0.00015
+361.9s	57	pred              -0.00200 -0.00203 -0.00200 -0.00271 -0.00123 -0.00256 -0.00304 -0.00191
+361.9s	58	fractal_dimension done 5.8 min
+368.8s	59	
+368.8s	60	--- mean_width: observed vs predicted mean delta by condition (sensitivity model) ---
+368.8s	61	 cond            E05      E10      E15       EG       EH       LY       MR       NE
+368.8s	62	mean_width -0.04586  0.11947  0.18836 -0.31462  0.13996 -0.52020 -0.74475  0.01048
+368.8s	63	pred       -0.06577  0.06966  0.21843 -0.37774  0.26034 -0.48885 -0.59521 -0.18786
+368.8s	64	mean_width done 5.9 min
+375.8s	65	
+375.8s	66	--- arteriolar_width: observed vs predicted mean delta by condition (sensitivity model) ---
+375.8s	67	 cond                  E05      E10      E15       EG       EH       LY       MR       NE
+375.8s	68	arteriolar_width -1.22402 -2.99214 -4.03631 -5.05779  2.99101 -2.71918 -6.02962  0.03864
+375.8s	69	pred             -1.47017 -2.73348 -3.64715 -4.87337  2.27899 -2.80393 -5.93382  0.15352
+375.8s	70	arteriolar_width done 6.1 min
+382.8s	71	
+382.8s	72	--- venular_width: observed vs predicted mean delta by condition (sensitivity model) ---
+382.8s	73	 cond               E05      E10      E15       EG       EH       LY       MR       NE
+382.8s	74	venular_width -2.15629 -4.71522 -6.89634 -5.84794  2.78552 -2.75671 -6.31268 -0.02473
+382.8s	75	pred          -2.24720 -4.54710 -6.39949 -5.92398  1.86879 -2.56867 -6.62213  0.51538
+382.8s	76	venular_width done 6.2 min
+383.0s	77	
+383.0s	78	===== G1 sensitivity model (delta on dL*, dproj_E; NE included; 95% CI patient-clustered bootstrap) =====
+383.0s	79	            target  n_rows  intercept  b_L_per_unit  b_L_lo  b_L_hi  b_P_per_unit  b_P_lo  b_P_hi      R2  b_L_per_SD_L_in_m_rep  b_P_per_SD_P_in_m_rep  bias_SD_over_sd_between  max_abs_cond_misfit_in_m_rep
+383.0s	80	   vessel_density    2400   -0.00063       0.00003 0.00002 0.00004       0.00045 0.00038 0.00053 0.08365                0.20478                0.22813                  0.03798                       0.41482
+383.0s	81	fractal_dimension    2383   -0.00191       0.00008 0.00005 0.00011       0.00069 0.00049 0.00089 0.02245                0.20145                0.12884                  0.02510                       0.43749
+383.0s	82	       mean_width    2357   -0.18787       0.01875 0.01117 0.02636       0.44437 0.38196 0.50466 0.07886                0.12727                0.21869                  0.02872                       0.12991
+383.0s	83	 arteriolar_width    2360    0.15478       0.49197 0.46403 0.51992       2.24115 1.94858 2.53597 0.39879                2.01497                0.66549                  0.39923                       0.28140
+383.0s	84	    venular_width    2360    0.51721       0.62958 0.59850 0.66212       1.53218 1.21027 1.86064 0.44256                2.36114                0.41660                  0.45082                       0.33176
+383.0s	85	range check: share of originals with |L* - median| <= max |dL| in B 0.924 | |proj_E - median| <= max |dP| 0.967 | SD L* 10.36 SD proj_E 0.7513 SD RPS 11.66
+383.0s	86	
+383.0s	87	===== G2 associations with and without the colour-bias estimate (age per 10 y; complete cases) =====
+383.0s	88	            target    covariate  beta_raw  raw_lo  raw_hi  beta_corrected  cor_lo  cor_hi  delta_beta  dbeta_lo  dbeta_hi  delta_pct_of_raw  delta_beta_in_m_rep  raw_ci_excl_0  cor_ci_excl_0
+383.0s	89	   vessel_density        age10   -0.0030 -0.0034 -0.0025         -0.0030 -0.0034 -0.0025      0.0000   -0.0000    0.0000            0.0723               0.0014           True           True
+383.0s	90	   vessel_density       female   -0.0010 -0.0024  0.0004         -0.0010 -0.0024  0.0004      0.0000   -0.0000    0.0000            0.4130               0.0027          False          False
+383.0s	91	   vessel_density     diabetes    0.0008 -0.0006  0.0023          0.0009 -0.0006  0.0023      0.0000   -0.0000    0.0001            2.4005               0.0134          False          False
+383.0s	92	   vessel_density       any_dr   -0.0060 -0.0092 -0.0027         -0.0059 -0.0092 -0.0026      0.0001   -0.0000    0.0002            1.7055               0.0684           True           True
+383.0s	93	   vessel_density hypertension   -0.0011 -0.0026  0.0004         -0.0011 -0.0026  0.0004      0.0000   -0.0000    0.0001            3.0846               0.0227          False          False
+383.0s	94	   vessel_density        nikon   -0.0017 -0.0061  0.0028         -0.0022 -0.0065  0.0023     -0.0004   -0.0007   -0.0002          -24.9272              -0.2895          False          False
+383.0s	95	fractal_dimension        age10   -0.0091 -0.0104 -0.0079         -0.0092 -0.0104 -0.0080     -0.0001   -0.0001   -0.0000           -0.7694              -0.0174           True           True
+383.0s	96	fractal_dimension       female   -0.0088 -0.0130 -0.0045         -0.0088 -0.0130 -0.0045     -0.0000   -0.0001    0.0001           -0.2956              -0.0064           True           True
+383.0s	97	fractal_dimension     diabetes   -0.0040 -0.0088  0.0007         -0.0039 -0.0087  0.0008      0.0001   -0.0000    0.0002            2.2826               0.0226          False          False
+383.0s	98	fractal_dimension       any_dr   -0.0226 -0.0332 -0.0126         -0.0225 -0.0330 -0.0125      0.0001   -0.0001    0.0003            0.4695               0.0263           True           True
+383.0s	99	fractal_dimension hypertension   -0.0039 -0.0086  0.0008         -0.0038 -0.0085  0.0009      0.0001   -0.0000    0.0002            1.7319               0.0167          False          False
+383.0s	100	fractal_dimension        nikon   -0.0127 -0.0266  0.0010         -0.0137 -0.0273  0.0002     -0.0010   -0.0015   -0.0005           -7.5683              -0.2384          False          False
+383.0s	101	       mean_width        age10    0.9672  0.2474  1.7011          0.9772  0.2554  1.7087      0.0100   -0.0091    0.0293            1.0345               0.0066           True           True
+383.0s	102	       mean_width       female    2.6175  0.6560  4.4757          2.6292  0.6942  4.4770      0.0117   -0.0313    0.0530            0.4480               0.0077           True           True
+383.0s	103	       mean_width     diabetes   -0.3751 -3.2107  2.4997         -0.3251 -3.1646  2.5374      0.0500   -0.0018    0.1044           13.3258               0.0327          False          False
+383.0s	104	       mean_width       any_dr    0.8961 -3.4871  5.3808          0.9867 -3.4119  5.4470      0.0906   -0.0073    0.1899           10.1125               0.0594          False          False
+383.0s	105	       mean_width hypertension    0.6944 -1.4243  2.7398          0.7155 -1.3854  2.7559      0.0211   -0.0211    0.0661            3.0433               0.0138          False          False
+383.0s	106	       mean_width        nikon    2.2937 -2.0114  6.6830          1.9426 -2.3868  6.2052     -0.3511   -0.5298   -0.1732          -15.3065              -0.2300          False          False
+383.0s	107	 arteriolar_width        age10    1.5855  0.7240  2.4516          0.8468 -0.0149  1.6910     -0.7387   -0.8916   -0.5824          -46.5900              -0.2919           True          False
+383.0s	108	 arteriolar_width       female    3.5361  1.6027  5.6899          3.2261  1.2333  5.2995     -0.3099   -0.7893    0.1413           -8.7645              -0.1225           True           True
+383.0s	109	 arteriolar_width     diabetes   -6.9780 -9.8778 -3.8818         -6.3024 -9.1655 -3.2326      0.6755    0.1647    1.1655            9.6807               0.2670           True           True
+383.0s	110	 arteriolar_width       any_dr    2.6246 -2.0813  7.4271          2.5430 -2.1404  7.3599     -0.0816   -0.9873    0.8474           -3.1072              -0.0322          False          False
+383.0s	111	 arteriolar_width hypertension    0.3512 -1.4098  2.1196          0.6838 -1.0863  2.4887      0.3326   -0.1620    0.8339           94.7032               0.1314          False          False
+383.0s	112	 arteriolar_width        nikon    6.7155  1.9295 11.6532          1.4575 -4.1914  6.8311     -5.2581   -7.5690   -3.0555          -78.2973              -2.0781           True          False
+383.0s	113	    venular_width        age10    1.2691  0.3675  2.1953          0.1643 -0.7009  1.0324     -1.1048   -1.3104   -0.9018          -87.0567              -0.3998           True          False
+383.0s	114	    venular_width       female    2.3200  0.3149  4.3336          1.8544 -0.2334  3.8448     -0.4657   -1.0586    0.1102          -20.0715              -0.1685           True          False
+383.0s	115	    venular_width     diabetes   -3.4926 -6.9247  0.0652         -2.6938 -6.0306  0.7426      0.7988    0.0923    1.4163           22.8702               0.2891          False          False
+383.0s	116	    venular_width       any_dr    4.2554 -0.7176  9.0006          3.8761 -0.8340  8.5670     -0.3793   -1.4833    0.7398           -8.9134              -0.1373          False          False
+383.0s	117	    venular_width hypertension    0.7953 -1.3914  3.0069          1.1873 -0.9970  3.3992      0.3920   -0.1993    1.0050           49.2952               0.1419          False          False
+383.0s	118	    venular_width        nikon    5.4353 -0.1361 11.5372         -0.7563 -7.6449  5.7255     -6.1917   -8.9886   -3.6139         -113.9150              -2.2407          False          False
+383.0s	119	
+383.0s	120	conclusion changes (CI excluding 0 differs raw vs corrected):           target covariate  beta_raw  beta_corrected
+383.0s	121	arteriolar_width     age10    1.5855          0.8468
+383.0s	122	arteriolar_width     nikon    6.7155          1.4575
+383.0s	123	   venular_width     age10    1.2691          0.1643
+383.0s	124	   venular_width    female    2.3200          1.8544
+383.0s	125	
+383.0s	126	===== G3 two-population comparison (high minus low tertile) =====
+383.0s	127	            target                     grouping  observed_high_minus_low  obs_lo  obs_hi  predicted_by_bias  pred_lo  pred_hi  share_predicted  observed_in_sd_between  predicted_in_sd_between
+383.0s	128	   vessel_density RPS tertile (pre-registered)                   0.0029  0.0016  0.0041             0.0002   0.0001   0.0003           0.0600                  0.2331                   0.0140
+383.0s	129	   vessel_density       L* tertile (secondary)                  -0.0019 -0.0033 -0.0007             0.0007   0.0006   0.0009          -0.3700                 -0.1571                   0.0581
+383.0s	130	fractal_dimension RPS tertile (pre-registered)                   0.0061  0.0018  0.0101            -0.0001  -0.0004   0.0002          -0.0153                  0.1535                  -0.0024
+383.0s	131	fractal_dimension       L* tertile (secondary)                  -0.0110 -0.0153 -0.0070             0.0018   0.0012   0.0025          -0.1683                 -0.2787                   0.0469
+383.0s	132	       mean_width RPS tertile (pre-registered)                  -0.4185 -1.8477  0.9837             0.2844   0.1977   0.3719          -0.6794                 -0.0303                   0.0206
+383.0s	133	       mean_width       L* tertile (secondary)                  -1.7171 -3.0897 -0.4171             0.4991   0.3252   0.6742          -0.2907                 -0.1245                   0.0362
+383.0s	134	 arteriolar_width RPS tertile (pre-registered)                   1.1577 -0.4738  2.6080            -2.6904  -3.3071  -2.0393          -2.3240                  0.0846                  -0.1966
+383.0s	135	 arteriolar_width       L* tertile (secondary)                   1.7139  0.2023  3.2516            11.3236  10.6169  12.0183           6.6068                  0.1252                   0.8273
+383.0s	136	    venular_width RPS tertile (pre-registered)                  -0.8170 -2.4031  0.7542            -4.7344  -5.4961  -3.9481           5.7952                 -0.0550                  -0.3189
+383.0s	137	    venular_width       L* tertile (secondary)                   2.5503  0.9499  3.9957            14.2493  13.4383  15.0694           5.5874                  0.1718                   0.9599
+394.6s	138	
+394.6s	139	===== Supporting A (descriptive; 1,000 bootstrap replicates) =====
+394.6s	140	            target appearance  beta_per_SD       lo       hi  beta_in_sd_between
+394.6s	141	   vessel_density        RPS     -0.00021 -0.00091  0.00053            -0.01734
+394.6s	142	   vessel_density         L*      0.00274  0.00193  0.00353             0.22086
+394.6s	143	   vessel_density     proj_E      0.00087  0.00013  0.00167             0.07002
+394.6s	144	fractal_dimension        RPS     -0.00308 -0.00524 -0.00083            -0.07807
+394.6s	145	fractal_dimension         L*      0.00633  0.00391  0.00883             0.16051
+394.6s	146	fractal_dimension     proj_E     -0.00099 -0.00322  0.00141            -0.02502
+394.6s	147	       mean_width        RPS     -0.36375 -1.33095  0.57381            -0.02636
+394.6s	148	       mean_width         L*     -1.38291 -2.46076 -0.37100            -0.10023
+394.6s	149	       mean_width     proj_E      3.27581  2.45373  4.10528             0.23743
+394.6s	150	 arteriolar_width        RPS     -1.50123 -2.53682 -0.48586            -0.10969
+394.6s	151	 arteriolar_width         L*      0.21529 -0.83135  1.23746             0.01573
+394.6s	152	 arteriolar_width     proj_E      2.60707  1.71376  3.46150             0.19048
+394.6s	153	    venular_width        RPS     -2.06912 -3.13784 -1.01908            -0.13939
+394.6s	154	    venular_width         L*      1.27938  0.10906  2.47353             0.08619
+394.6s	155	    venular_width     proj_E      2.84182  1.84045  3.77994             0.19144
+394.6s	156	TOTAL minutes 6.4
+398.3s	157	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+398.3s	158	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+398.5s	159	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+398.5s	160	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+399.4s	161	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+399.5s	162	[NbConvertApp] Writing 39130 bytes to __notebook__.ipynb
+403.0s	163	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+403.8s	164	[NbConvertApp] Writing 414715 bytes to __results__.html
