@@ -264,3 +264,22 @@ Decision pending (user): the pre-registration pilot rule says continue if the te
 - Run times: shard 0 9,048 s (7 chunks, M3 150.3 min), shard 1 7,465 s (7 chunks, 124.0 min), shard 2 6,936 s (6 chunks, 115.1 min), shard 3 6,316 s (6 chunks, 104.9 min). Shard 0 was slowest because it had 7 chunks and M3 ran about 13-15 s per input in its chunks (vs 8.5 s per input assumed from PC02).
 - All 26 chunks: return codes [0, 0, 0]; skeletons 2,400, macular process 2,400, feature rows 2,400, vessel density non-missing 2,400 of 2,400.
 - PC06 (notebook sha256 3998ae3c343913c3, verified in the browser before import) launched 11:24 PST as Kaggle notebook pc06-fullB-analysis-cpu, version "v1 full B analysis". Inputs: pc01-pilot-gpu, pc02-pilot-features-analysis-cpu, pc05-fullB-features-shard0..3-cpu outputs. Accelerator None, internet ON. PC08 follows when PC06 has finished (it needs the PC06 output).
+
+## 2026-12-06 11:38 PST: PC06 finished (full experiment B, 300 images x 8 conditions, Amendment 4 contrasts). Exact output: results/pc06_v1/pc06_v1_log_clean.txt (SHA-256 0696f9f1c1798979..., 379 lines, matches the Kaggle log page)
+
+- Ran in 47.2 s. 2,700 feature rows (P0 300 from PC02 + 8 x 300 from PC05). The heading text "pilot images" is inherited from the PC02 code; the analysis is on all 300 images (300 patients). Values set to missing by the pre-registered plausibility bounds (all conditions): VD 0, FD 18, mean width 48, arteriolar width 36, venular width 43.
+- Primary classification (m_rep, Holm within contrast; mean delta [95% CI], delta in between-person SD):
+  - K1 pigmentation E10: VD -0.00040 [-0.00051, -0.00031] robust; FD -0.0019 robust; mean width +0.12 px robust; arteriolar width -2.99 px [-3.38, -2.64] (-0.22 SD) sensitive; venular width -4.72 px [-5.13, -4.27] (-0.32 SD) sensitive. ICC(P0, E10): 0.997, 0.996, 0.997, 0.916, 0.901.
+  - K2 gain only EG: binary targets robust (VD -0.00089, FD -0.0027, mean width -0.31 px); arteriolar -5.06 px (-0.37 SD), venular -5.85 px (-0.39 SD) sensitive.
+  - K3 hue only EH: binary targets robust; arteriolar +2.99 px (+0.22 SD) sensitive; venular +2.79 px (+0.19 SD) sensitive (inconclusive vs m_bio). Hue alone at matched luminance widens A/V; darkening narrows them.
+  - K4 noise only NE: all 11 targets robust (A/V +0.04 / -0.02 px).
+  - LY: binary robust; arteriolar -2.72 px sensitive, venular -2.76 px inconclusive. MR (theory melanin model, darkening matched to E10): binary VD/FD inconclusive (-0.0014, -0.0035; robust vs m_bio), mean width robust; arteriolar -6.03 px (-0.44 SD), venular -6.31 px (-0.43 SD) sensitive.
+  - Dose response E05/E10/E15: A/V widths E05 -1.22/-2.16 px (robust), E10 -2.99/-4.72 (sensitive), E15 -4.04/-6.90 (sensitive); slope per 0.5x step arteriolar -1.41 px (-0.56 m_rep), venular -2.37 px (-0.86 m_rep); binary slopes about 0.
+  - Secondary (unadjusted): arteriolar FD -0.010 and venular FD -0.021 (-0.21/-0.48 SD) sensitive under E10; CRAE -11.0 and CRVE -16.8 (about -0.21 SD) sensitive under E10 but only about 65 of 300 images have CRAE/CRVE; tortuosity robust under all contrasts.
+- Hypotheses: H-bin True; H-AV True; H-pig 1.139 [1.030, 1.236] supported (between-person SD units 0.250 [0.231, 0.267]). Same conclusions in the unbounded sensitivity analysis (H-pig 1.144 [1.028, 1.257]) and in the end-to-end analysis excluding reject-graded copies (2 copies, both E15).
+- M1 grades (0/1/2): P0 237/63/0; E05 230/70/0; E10 211/89/0; E15 176/122/2; EG 241/59/0; EH 206/94/0; NE 237/63/0; LY 238/62/0; MR 240/60/0. Grade changed vs P0: E05 5.7%, E10 12.7%, E15 24.3%, EG 1.3%, EH 13.7%, NE 0.7%, LY 4.3%, MR 3.7%.
+- Reading: at the realistic pigmentation-associated colour difference (E10, one observed high-minus-low RPS tertile), AutoMorph's binary-vessel biomarkers are equivalent within repeatability, while artery/vein widths fall by about 0.2-0.3 between-person SD. Darkening (gain) narrows A/V widths and the E hue widens them, so the net E10 effect is smaller than the gain-only effect.
+
+## 2026-12-06 11:37 PST: PC08 (experiment G analysis) launched
+
+- Kaggle notebook pc08-g-analysis-cpu (Copy & Edit of pc07-g-colour-cpu to inherit its inputs; notebook replaced by import, verified in the browser by SHA-256 4796996e11a83177), version "v1 G analysis". Added inputs: pc04-fullB-shard0-gpu, pc04-fullB-shard1-gpu, pc06-fullB-analysis-cpu, pc07-g-colour-cpu outputs. Accelerator None, internet ON.
