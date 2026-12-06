@@ -155,3 +155,13 @@ What this changes in the design:
 - Mock tests rerun after the fix: metrics() on the synthetic image gave Dice 0.9467, sensitivity 0.8989, specificity 1.0 (expected about 0.95 / 0.90 / 1.0); file-listing test on a fake FIVES tree found 5 images, all with GT.
 - Rebuilt notebooks/pc03_fives_gpu.ipynb, sha256 prefix 5e1cfa091b6b4cd6 (verified in the browser before import).
 - Relaunched 17:14 PST in the same Kaggle notebook (Kaggle version 3, named "v2 FIVES 800 (gt_path fix)"); GPU T4 x2, internet ON, input FIVES. GPU quota at relaunch: 02:12 / 45 h used. PC01 still running in the other slot.
+
+## 2026-12-05 17:26 PST: PC02 (pilot M3 features + pre-registered analysis, CPU) built and mock-tested; not launched yet
+
+- Waits for PC01: it needs the PC01 output (`pc01_outputs`) attached as input, which exists only after PC01 finishes.
+- notebooks/pc02_pilot_features_analysis_cpu.ipynb (sha256 prefix c3e7101e9088f3e3), built by tools/make_pc02.py. 5 cells.
+  - M3: PB02d cells copied verbatim (rebuild `*_process` masks from `resize_binary` and `artery_vein/resized`, AutoMorph `optic_disc_centre()`, unmodified M3 scripts). Checked that PC01's save_chunk keeps everything this needs: M0/crop_info.csv, M1 csv, all M2 folders except uncertainty and binary_vessel raw/resize.
+  - Runs over s1_chunk00..01 (P0 x 300) and s2_chunk00..04 (8 conditions x 50) = 700 inputs. Expected about 7 s per input on 4 CPUs (Paper B), so about 80 min.
+  - Analysis follows Sections 6 and 10 and Amendments 1-2. Implementation choices fixed now, before any feature exists: (1) values outside the plausibility bounds used for the margins (median +- 5 robust SD over the 2,425 originals) are set to missing for every condition; an unbounded sensitivity analysis is also printed; (2) two-sided bootstrap p = 2 x min(share of resampled means <= 0, share >= 0), Holm on these across the 5 primary targets per contrast; (3) ICC(2,1) absolute agreement for ICC(P0, c); (4) dose response = slope of delta on the step number 1, 2, 3 (chromatic SD steps of Amendment 1); (5) secondary targets are labelled "sensitive (unadjusted)" when p_boot < 0.05 and |delta| > margin.
+- Mock test (tools/mock_test_pc02.py, output in results/mock_pc02_log.txt): synthetic features, 300 images in 150 patients, known effects (A/V widths +3 m_rep under G3 and M3, nothing else). All 5 classification checks gave the expected class; H-bin True, H-AV True, H-mel 2.487 [2.381, 2.592] supported; the one implausible value was removed by the bounds (unbounded H-mel collapses, as expected); GPU s/input computed from status.csv.
+- Pre-registration Amendment 3 written for these analysis details (items 1-5 above) before any M3 feature exists; pushed with this entry.
