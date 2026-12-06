@@ -1,0 +1,132 @@
+recolor loaded; MEL_REL [0.498 0.722 1.297] LENS_REL [0.0202 0.0822 0.217 ] JPEG {'format': 'JPEG', 'quality': 95, 'subsampling': 0}
+runner ready
+stage 1 done: P0 colour rows 300 | with stats 300 | stat errors 0 | session h 0.01
+--- mock cell 5 ok (42.9 s)
+lens Canon CR n old 59 n young 54
+lens NIKON NF5050 n old 29 n young 32
+E NIKON NF5050 n high 34 n low 36
+E Canon CR n high 66 n low 64
+{
+ "pca_components": [
+  [
+   -0.07282216267855329,
+   -0.9973449416439722
+  ],
+  [
+   0.9973449416439722,
+   -0.07282216267855329
+  ]
+ ],
+ "pca_mean": [
+  20.511334896193233,
+  30.22103033433661
+ ],
+ "pca_evr": [
+  0.9752655930493996,
+  0.02473440695060044
+ ],
+ "pig_sign": -1.0,
+ "rps_sd": 1.2552654524049227,
+ "proj_mel_sd": 0.15177588301730635,
+ "d0": {
+  "M1": 0.0565356718855734,
+  "M2": 0.1130713437711468,
+  "M3": 0.1696070156567202
+ },
+ "lens_shift": 0.06155852385704279,
+ "s_lens": 0.09393920295128758,
+ "E_logT": [
+  -0.2573242794357242,
+  -0.3781773524272591,
+  -0.6969349136535622
+ ],
+ "E_rps_target": -2.655984908540338,
+ "cos_E_melanin_full": 0.9998989001345321,
+ "cos_E_melanin_chroma": 0.9999785886939703,
+ "a": [
+  0.0011564,
+  0.0010532,
+  0.0009921
+ ],
+ "b": [
+  4.71e-05,
+  4.4e-06,
+  0.0
+ ],
+ "T": {
+  "M1": [
+   0.8784584187918837,
+   0.8285737221171403,
+   0.7134257958281119
+  ],
+  "M2": [
+   0.7716891935463365,
+   0.686534412983052,
+   0.5089763661529748
+  ],
+  "M3": [
+   0.6778968687614987,
+   0.5688443739268733,
+   0.3631168690803866
+  ],
+  "LY": [
+   0.991299429413242,
+   0.9650646215244282,
+   0.9103960943745019
+  ],
+  "E": [
+   0.7731174670156867,
+   0.6851089841492883,
+   0.4981097156594477
+  ]
+ },
+ "gain_median": 0.6145386078477338,
+ "gain_range": [
+  0.6093105661693119,
+  0.6174437680914149
+ ],
+ "n_p0_with_stats": 300,
+ "rps_by_camera_mean": {
+  "Canon CR": -0.063,
+  "NIKON NF5050": 0.127
+ },
+ "L_by_rps_tertile": {
+  "0": 38.88,
+  "1": 41.76,
+  "2": 45.23
+ },
+ "corr_rps_L": 0.9296825148600907
+}
+--- mock cell 6 ok (6.3 s)
+stage 2 tasks 5 inputs 400
+stage 2 done | session h 0.03
+--- mock cell 7 ok (52.9 s)
+  cond   n  median_dpig_sd  median_dL  median_drps_raw  clip_frac_median
+0   M1  50          0.6573    -3.0918          -0.8251            0.0000
+1   M2  50          1.0162    -5.9702          -1.2756            0.0000
+2   M3  50          1.1139    -8.6598          -1.3982            0.0000
+3   LY  50          0.6627    -0.4923          -0.8319            0.0000
+4   G3  50         -3.8275    -8.6603           4.8045            0.0000
+5   H3  50          5.5709     0.0910          -6.9929            0.0001
+6   N3  50          0.0032    -0.0357          -0.0040            0.0000
+7    E  50          1.1649    -5.9711          -1.4623            0.0000
+check (a) M3 pigment shift (SD units, + = more pigmented), reported only: 1.114 | E RPS shift -1.4623 vs tertile difference -2.656
+check (b) E: achieved dlog RGB [-0.2587 -0.3798 -0.6943] intended [-0.2573 -0.3782 -0.6969] -> within 10% (or 0.02): True
+check (b) M3: achieved dlog RGB [-0.3897 -0.5651 -1.0068] intended [-0.3888 -0.5641 -1.013 ] -> within 10% (or 0.02): True
+check (2) segmentation outputs for recoloured copies: skeletons 400 A/V process 400 of 400 -> True
+check (3) GPU seconds per input per GPU 0.14 (Paper B 12.3; pass if <= 18.45) -> True
+M1 grade counts by condition (0 good, 1 usable, 2 reject):
+ Prediction    0
+cond           
+E            50
+G3           50
+H3           50
+LY           50
+M1           50
+M2           50
+M3           50
+N3           50
+P0          300
+--- mock cell 8 ok (0.2 s)
+d0 {'M1': 0.0565, 'M2': 0.1131, 'M3': 0.1696} | s_lens 0.094 | a [0.001156 0.001053 0.000992] | b [4.71e-05 4.42e-06 0.00e+00]
+cos E vs melanin chroma 1.0 | E logT [-0.257 -0.378 -0.697]
