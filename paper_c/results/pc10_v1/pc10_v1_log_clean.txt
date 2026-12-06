@@ -1,0 +1,123 @@
+8.1s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.1s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.1s	3	0.00s - to python to disable frozen modules.
+8.1s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.9s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.9s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.9s	7	0.00s - to python to disable frozen modules.
+8.9s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+27.2s	9	pc03_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc03-fives-gpu/pc03_outputs']
+33.7s	10	pc01_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs']
+34.2s	11	files 800 | exist 800 800 | metric rows 800
+35.0s	12	chunks 8 | raw_binary 800 | crop_info rows 800 | M1 rows 800 | M1 files ['results_ensemble.csv']
+36.2s	13	clone 0
+36.4s	14	sparse 0
+36.4s	15	AutoMorph 9a953e5edfa419b454e9fb7b06235eb413828d05
+36.4s	16	setup done 23.8 s
+36.5s	17	images with AutoMorph maps 800
+162.2s	18	[ WARN:0@150.854] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+162.4s	19	[ WARN:0@150.854] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+162.4s	20	
+162.4s	21	[ WARN:0@150.854] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+162.9s	22	[ WARN:0@151.566] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+163.1s	23	[ WARN:0@151.566] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+163.1s	24	
+163.1s	25	[ WARN:0@151.566] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+300.5s	26	[ WARN:0@289.134] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+300.7s	27	[ WARN:0@289.134] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+300.7s	28	
+300.7s	29	[ WARN:0@289.134] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+302.7s	30	[ WARN:0@291.282] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+302.9s	31	[ WARN:0@291.282] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+302.9s	32	
+302.9s	33	[ WARN:0@291.282] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+820.3s	34	{'group': 0, 'kind': 'am', 'n': 200, 'macular': 197, 'disc': 3, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 13.1} | total 13.5 min
+971.5s	35	{'group': 0, 'kind': 'man', 'n': 200, 'macular': 197, 'disc': 3, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 15.6} | total 16.0 min
+971.5s	36	{'group': 1, 'kind': 'am', 'n': 200, 'macular': 197, 'disc': 3, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 13.3} | total 16.0 min
+991.6s	37	{'group': 1, 'kind': 'man', 'n': 200, 'macular': 197, 'disc': 3, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 15.9} | total 16.3 min
+1579.7s	38	{'group': 2, 'kind': 'am', 'n': 200, 'macular': 191, 'disc': 9, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 12.7} | total 26.1 min
+1719.5s	39	{'group': 2, 'kind': 'man', 'n': 200, 'macular': 191, 'disc': 9, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 14.7} | total 28.4 min
+1734.0s	40	{'group': 3, 'kind': 'am', 'n': 200, 'macular': 193, 'disc': 7, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 12.7} | total 28.7 min
+1817.3s	41	{'group': 3, 'kind': 'man', 'n': 200, 'macular': 193, 'disc': 7, 'rc': [0, 0], 'rows_out': 200, 'build_errors': 0, 'first_error': '', 'min': 13.8} | total 30.1 min
+1817.4s	42	M3 rows 1600 {('am', 'Disc_centred'): 22, ('am', 'Macular_centred'): 778, ('man', 'Disc_centred'): 22, ('man', 'Macular_centred'): 778} | non-missing VD {'am': 796, 'man': 798}
+1817.6s	43	rows 800 | centre {'Macular_centred': 778, 'Disc_centred': 22} | M1 {nan: 800}
+1817.6s	44	
+1817.6s	45	-- NaN or zero Dice / sensitivity rows (FIVES is public) --
+1817.6s	46	          category  dice  sens      spec     vd_am    vd_man          L  m1
+1817.6s	47	uid                                                                       
+1817.6s	48	te_122_G        G   0.0   0.0  0.999896  0.000103  0.009653  14.463499 NaN
+1817.6s	49	tr_316_G        G   0.0   0.0  0.999992  0.000008  0.009366  33.846944 NaN
+1817.6s	50	tr_447_G        G   NaN   NaN  1.000000  0.000000  0.000000   6.064333 NaN
+1817.6s	51	tr_448_G        G   0.0   NaN  0.999790  0.000210  0.000000   6.127558 NaN
+1817.6s	52	
+1817.6s	53	-- segmentation agreement by category (mean, SD) --
+1817.6s	54	             dice            sens            spec         precision             iou        
+1817.6s	55	            mean     std    mean     std    mean     std      mean     std    mean     std
+1817.6s	56	category                                                                                  
+1817.6s	57	A         0.8367  0.0918  0.7412  0.1230  0.9981  0.0024    0.9789  0.0221  0.7285  0.1185
+1817.6s	58	D         0.7630  0.1347  0.6442  0.1535  0.9979  0.0059    0.9698  0.0692  0.6329  0.1512
+1817.6s	59	G         0.7278  0.2100  0.6176  0.2115  0.9987  0.0013    0.9770  0.0549  0.6060  0.2101
+1817.6s	60	N         0.8639  0.0578  0.7786  0.0819  0.9976  0.0019    0.9775  0.0157  0.7642  0.0774
+1817.6s	61	overall mean: {'dice': 0.7979, 'sens': 0.6956, 'spec': 0.998, 'precision': 0.9758, 'iou': 0.683} | median: {'dice': 0.8474, 'sens': 0.748, 'spec': 0.9987, 'precision': 0.9834, 'iou': 0.7352}
+1817.6s	62	
+1817.6s	63	confirmatory check (pre-registered): SD of RPS in FIVES 12.32 vs 0.5 x BRSET SD 6.09 -> CONFIRMATORY
+1817.6s	64	RPS by category (mean, SD): {'mean': {'A': 11.95, 'D': 16.22, 'G': 30.79, 'N': 24.83}, 'std': {'A': 7.85, 'D': 9.57, 'G': 11.14, 'N': 10.77}}
+1817.6s	65	L* by category (mean, SD): {'mean': {'A': 36.34, 'D': 28.84, 'G': 18.68, 'N': 23.82}, 'std': {'A': 9.89, 'D': 8.83, 'G': 7.17, 'N': 6.75}} | proj_E: {'mean': {'A': -2.304, 'D': -2.549, 'G': -1.759, 'N': -1.876}, 'std': {'A': 0.387, 'D': 0.596, 'G': 0.502, 'N': 0.535}}
+1818.8s	66	
+1818.8s	67	===== Bland-Altman (AutoMorph minus manual; AutoMorph M3 code on both maps; image bootstrap 95% CI) =====
+1818.8s	68	           feature   n  automorph_mean  manual_mean      bias   bias_lo   bias_hi    loa_lo   loa_hi  prop_slope  slope_lo  slope_hi  bias_in_brset_m_rep  pearson_r
+1818.8s	69	   vessel_density 796         0.05662      0.07610  -0.01965  -0.02013  -0.01919  -0.03320 -0.00610     0.13837   0.11192   0.16612            -13.17083    0.94984
+1818.8s	70	fractal_dimension 796         1.38952      1.44626  -0.05758  -0.06229  -0.05308  -0.18525  0.07009     0.57856   0.48971   0.66893            -14.28986    0.92862
+1818.8s	71	       mean_width 796       100.15759    115.47509 -15.28311 -16.05451 -14.55766 -36.46030  5.89409    -0.13584  -0.25243  -0.01981            -10.01042    0.61442
+1818.8s	72	
+1818.8s	73	error by category (mean):
+1818.8s	74	           err_vessel_density  err_fractal_dimension  err_mean_width
+1818.8s	75	category                                                           
+1818.8s	76	A                   -0.01722               -0.04779       -10.53780
+1818.8s	77	D                   -0.02205               -0.06848       -16.63765
+1818.8s	78	G                   -0.02101               -0.08499       -19.59651
+1818.8s	79	N                   -0.01833               -0.02962       -14.44674
+1824.6s	80	
+1824.6s	81	===== error / agreement on appearance (per SD within FIVES), adjusted for disease category =====
+1824.6s	82	               outcome appearance  beta_per_SD_adj_category       lo       hi  ci_excl_0  beta_per_SD_unadjusted  spearman  sd_x_fives
+1824.6s	83	   err_vessel_density        rps                  -0.00133 -0.00195 -0.00075       True                -0.00124  -0.20814    12.31228
+1824.6s	84	   err_vessel_density          L                   0.00179  0.00111  0.00245       True                 0.00171   0.25821    10.50450
+1824.6s	85	   err_vessel_density     proj_E                   0.00045 -0.00008  0.00100      False                 0.00051   0.06806     0.60116
+1824.6s	86	err_fractal_dimension        rps                  -0.01603 -0.02306 -0.01004       True                -0.01425  -0.13997    12.31228
+1824.6s	87	err_fractal_dimension          L                   0.01249  0.00676  0.01877       True                 0.01260   0.14458    10.50450
+1824.6s	88	err_fractal_dimension     proj_E                  -0.00421 -0.00969  0.00068      False                -0.00293   0.03510     0.60116
+1824.6s	89	       err_mean_width        rps                  -1.82119 -2.90709 -0.84709       True                -2.70700  -0.23159    12.31228
+1824.6s	90	       err_mean_width          L                   2.22304  1.31642  3.16435       True                 3.15477   0.30998    10.50450
+1824.6s	91	       err_mean_width     proj_E                   0.58781 -0.34645  1.45948      False                -0.23900   0.01205     0.60116
+1824.6s	92	                 dice        rps                  -0.03801 -0.05163 -0.02536       True                -0.03701  -0.22831    12.31228
+1824.6s	93	                 dice          L                   0.02737  0.01462  0.04010       True                 0.03276   0.23961    10.50450
+1824.6s	94	                 dice     proj_E                  -0.00958 -0.02152  0.00156      False                -0.00731  -0.01010     0.60116
+1824.6s	95	                 sens        rps                  -0.04186 -0.05703 -0.02804       True                -0.03928  -0.21091    12.31228
+1824.6s	96	                 sens          L                   0.03317  0.01926  0.04726       True                 0.03731   0.23392    10.50450
+1824.6s	97	                 sens     proj_E                  -0.00531 -0.01860  0.00713      False                -0.00105   0.01528     0.60116
+1824.6s	98	            precision        rps                  -0.00390 -0.00853 -0.00020       True                -0.00216  -0.04740    12.31228
+1824.6s	99	            precision          L                  -0.00063 -0.00558  0.00410      False                -0.00031  -0.03909    10.50450
+1824.6s	100	            precision     proj_E                  -0.00537 -0.00805 -0.00265       True                -0.00269  -0.20652     0.60116
+1824.6s	101	
+1824.6s	102	sensitivity: M1 reject-graded images excluded
+1824.6s	103	               outcome appearance  beta_per_SD_adj   n
+1824.6s	104	   err_vessel_density        rps         -0.00133 800
+1824.6s	105	   err_vessel_density          L          0.00179 800
+1824.6s	106	   err_vessel_density     proj_E          0.00045 800
+1824.6s	107	err_fractal_dimension        rps         -0.01603 800
+1824.6s	108	err_fractal_dimension          L          0.01249 800
+1824.6s	109	err_fractal_dimension     proj_E         -0.00421 800
+1824.6s	110	       err_mean_width        rps         -1.82119 800
+1824.6s	111	       err_mean_width          L          2.22304 800
+1824.6s	112	       err_mean_width     proj_E          0.58781 800
+1824.6s	113	
+1824.6s	114	PC03 in-notebook FOV metrics (secondary): mean error VD -0.02473 | FD -0.06795 | Pearson r with the M3 errors: VD 0.989 FD 0.715
+1824.6s	115	TOTAL minutes 30.2
+1828.0s	116	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1828.0s	117	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+1828.2s	118	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1828.2s	119	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1829.1s	120	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1829.2s	121	[NbConvertApp] Writing 30218 bytes to __notebook__.ipynb
+1832.5s	122	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+1833.2s	123	[NbConvertApp] Writing 397047 bytes to __results__.html
