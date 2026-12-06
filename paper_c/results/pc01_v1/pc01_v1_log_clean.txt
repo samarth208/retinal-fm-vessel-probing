@@ -1,0 +1,204 @@
+PC01 pc01-pilot-gpu v1 - Kaggle log as pasted by the user (verbatim message text; Kaggle time stamp, line number, message)
+7.1s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.1s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.1s	3	0.00s - to python to disable frozen modules.
+7.1s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.7s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.7s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.7s	7	0.00s - to python to disable frozen modules.
+7.7s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.6s	9	python 3.13.16 | numpy 2.1.3 | pandas 2.3.3
+13.4s	10	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | index /kaggle/input/notebooks/samarthmishra208/brset-baseline/brset_index.csv | labels candidates ['/kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv']
+13.7s	11	first 5 superset ids: ['img09189', 'img13153', 'img15969', 'img12973', 'img00382']
+14.6s	12	Paper B feature shards 4
+15.5s	13	analysis images 2425 (Paper B: 2425)
+15.5s	14	experiment-B sample 300 {'Canon CR': 176, 'NIKON NF5050': 124} | pilot 50 {'Canon CR': 31, 'NIKON NF5050': 19}
+16.5s	15	                           m_rep n_diffs sd_between      m_bio
+16.5s	16	vessel_density          0.001492     435   0.012397   0.002479
+16.5s	17	fractal_dimension        0.00403     432   0.039423   0.007885
+16.5s	18	mean_width               1.52672     423  13.797003   2.759401
+16.5s	19	arteriolar_width        2.530238     425  13.686707   2.737341
+16.5s	20	venular_width           2.763266     423  14.844452    2.96889
+16.5s	21	arteriolar_tortuosity   1.230756     431   2.447984   0.489597
+16.5s	22	venular_tortuosity      0.763594     433   1.326767   0.265353
+16.5s	23	arteriolar_fd           0.006845     435   0.048309   0.009662
+16.5s	24	venular_fd              0.005749     434   0.043561   0.008712
+16.5s	25	crae                    9.462713      88  53.191736  10.638347
+16.5s	26	crve                   11.962912      90  79.029662  15.805932
+16.5s	27	labels file /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv (16266, 34)
+16.5s	28	age available for 181 of 300 | >=70: 48 | <=40: 32
+17.0s	29	recolor loaded; MEL_REL [0.498 0.722 1.297] LENS_REL [0.0202 0.0822 0.217 ] JPEG {'format': 'JPEG', 'quality': 95, 'subsampling': 0}
+80.4s	30	clone rc 0 2/160)
+80.4s	31	Updating files:  96% (154/160)
+80.4s	32	Updating files:  97% (156/160)
+80.4s	33	Updating files:  98% (157/160)
+80.4s	34	Updating files:  99% (159/160)
+80.4s	35	Updating files: 100% (160/160)
+80.4s	36	Updating files: 100% (160/160), done.
+80.4s	37
+91.7s	38	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05
+93.0s	39	gpu0: M1 patched -> 1 patch line
+100.3s	40	gpu1: M1 patched -> 1 patch line
+105.7s	41	GPUs visible: 2 ['Tesla T4', 'Tesla T4']
+105.7s	42	runner ready
+2670.8s	43	{'stage': 'stage1', 'chunk': 's1_chunk01', 'gpu': 1, 'n_inputs': 150, 'rc': 0, 'sec': 2545.1, 'n_quality_rows': 150, 'n_skel': 150, 'n_av_proc': 150, 'n_resize_binary': 150, 'n_raw_binary': 150, 'n_disc_raw': 150} | session 0.74 h
+2699.5s	44	{'stage': 'stage1', 'chunk': 's1_chunk00', 'gpu': 0, 'n_inputs': 150, 'rc': 0, 'sec': 2593.7, 'n_quality_rows': 150, 'n_skel': 150, 'n_av_proc': 150, 'n_resize_binary': 150, 'n_raw_binary': 150, 'n_disc_raw': 150} | session 0.75 h
+2699.5s	45	stage 1 done: P0 colour rows 300 | with stats 300 | stat errors 0 | session h 0.75
+2701.0s	46	lens Canon CR n old 48 n young 30
+2701.0s	47	lens NIKON NF5050 n old 0 n young 2
+2701.0s	48	E NIKON NF5050 n high 48 n low 40
+2701.0s	49	E Canon CR n high 52 n low 60
+2843.2s	50	{
+2843.2s	51	 "pca_components": [
+2843.2s	52	  [
+2843.2s	53	   -0.6600566348821686,
+2843.2s	54	   -0.7512158403202289
+2843.2s	55	  ],
+2843.2s	56	  [
+2843.2s	57	   0.7512158403202289,
+2843.2s	58	   -0.6600566348821686
+2843.2s	59	  ]
+2843.2s	60	 ],
+2843.2s	61	 "pca_mean": [
+2843.2s	62	  32.24983157912011,
+2843.2s	63	  48.567612385113186
+2843.2s	64	 ],
+2843.2s	65	 "pca_evr": [
+2843.2s	66	  0.7504081063216879,
+2843.2s	67	  0.24959189367831217
+2843.2s	68	 ],
+2843.2s	69	 "pig_sign": 1.0,
+2843.2s	70	 "rps_sd": 12.176006642057342,
+2843.2s	71	 "proj_mel_sd": 0.7329064745865154,
+2843.2s	72	 "d0": {
+2843.2s	73	  "M1": 0.2730035836148677,
+2843.2s	74	  "M2": 0.5460071672297354,
+2843.2s	75	  "M3": 0.8190107508446032
+2843.2s	76	 },
+2843.2s	77	 "lens_shift": 0.5261637358442646,
+2843.2s	78	 "s_lens": 0.8029335154602987,
+2843.2s	79	 "E_logT": [
+2843.2s	80	  -0.7323834496950229,
+2843.2s	81	  -0.31864957574824443,
+2843.2s	82	  0.675684266977731
+2843.2s	83	 ],
+2843.2s	84	 "E_rps_target": 26.486825393883215,
+2843.2s	85	 "cos_E_melanin_full": -0.17195377575432647,
+2843.2s	86	 "cos_E_melanin_chroma": -0.9999015974667055,
+2843.2s	87	 "a": [
+2843.2s	88	  2e-06,
+2843.2s	89	  3.2e-06,
+2843.2s	90	  3.1e-06
+2843.2s	91	 ],
+2843.2s	92	 "b": [
+2843.2s	93	  1.4e-06,
+2843.2s	94	  1e-07,
+2843.2s	95	  0.0
+2843.2s	96	 ],
+2843.2s	97	 "T": {
+2843.2s	98	  "M1": [
+2843.2s	99	   0.5348559888330788,
+2843.2s	100	   0.40330305976410025,
+2843.2s	101	   0.1958123184954013
+2843.2s	102	  ],
+2843.2s	103	  "M2": [
+2843.2s	104	   0.2860709287906106,
+2843.2s	105	   0.16265335801508543,
+2843.2s	106	   0.03834246407454447
+2843.2s	107	  ],
+2843.2s	108	  "M3": [
+2843.2s	109	   0.1530067494946993,
+2843.2s	110	   0.06559859696838959,
+2843.2s	111	   0.007507926787263183
+2843.2s	112	  ],
+2843.2s	113	  "LY": [
+2843.2s	114	   0.9280288680828163,
+2843.2s	115	   0.7379003733101563,
+2843.2s	116	   0.4482567667778674
+2843.2s	117	  ],
+2843.2s	118	  "E": [
+2843.2s	119	   0.4807617519899987,
+2843.2s	120	   0.727130308761162,
+2843.2s	121	   1.965377358784405
+2843.2s	122	  ]
+2843.2s	123	 },
+2843.2s	124	 "gain_median": 0.11250534279298405,
+2843.2s	125	 "gain_range": [
+2843.2s	126	  0.09452784452046926,
+2843.2s	127	  0.12768924213209978
+2843.2s	128	 ],
+2843.2s	129	 "n_p0_with_stats": 300,
+2843.2s	130	 "rps_by_camera_mean": {
+2843.2s	131	  "Canon CR": -1.111,
+2843.2s	132	  "NIKON NF5050": 1.577
+2843.2s	133	 },
+2843.2s	134	 "L_by_rps_tertile": {
+2843.2s	135	  "0": 56.13,
+2843.2s	136	  "1": 50.14,
+2843.2s	137	  "2": 44.03
+2843.2s	138	 },
+2843.2s	139	 "corr_rps_L": -0.4831712094492427
+2843.2s	140	}
+2843.2s	141	stage 2 tasks 5 inputs 400
+4450.7s	142	{'stage': 'stage2', 'chunk': 's2_chunk00', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1607.5, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.23 h
+4618.4s	143	{'stage': 'stage2', 'chunk': 's2_chunk01', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1755.1, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.28 h
+6198.2s	144	{'stage': 'stage2', 'chunk': 's2_chunk02', 'gpu': 0, 'n_inputs': 96, 'rc': 0, 'sec': 1747.5, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.72 h
+6384.3s	145	{'stage': 'stage2', 'chunk': 's2_chunk03', 'gpu': 1, 'n_inputs': 96, 'rc': 0, 'sec': 1765.9, 'n_quality_rows': 96, 'n_skel': 96, 'n_av_proc': 96, 'n_resize_binary': 96, 'n_raw_binary': 96, 'n_disc_raw': 96} | session 1.77 h
+6494.8s	146	{'stage': 'stage2', 'chunk': 's2_chunk04', 'gpu': 0, 'n_inputs': 16, 'rc': 0, 'sec': 296.5, 'n_quality_rows': 16, 'n_skel': 16, 'n_av_proc': 16, 'n_resize_binary': 16, 'n_raw_binary': 16, 'n_disc_raw': 16} | session 1.80 h
+6494.8s	147	stage 2 done | session h 1.8
+6494.9s	148	  cond   n  median_dpig_sd  median_dL  median_drps_raw  clip_frac_median
+6494.9s	149	0   M1  50          0.4613   -14.3314           5.6167            0.0000
+6494.9s	150	1   M2  50          1.1321   -25.3731          13.7849            0.0000
+6494.9s	151	2   M3  50          1.9232   -33.9788          23.4171            0.0000
+6494.9s	152	3   LY  50         -0.3147    -3.6263          -3.8314            0.0000
+6494.9s	153	4   G3  50          2.6583   -34.1706          32.3678            0.0000
+6494.9s	154	5   H3  50         -1.6513     0.2798         -20.1065            0.0259
+6494.9s	155	6   N3  50          0.0001     0.0000           0.0006            0.0003
+6494.9s	156	7    E  50          2.0402   -10.7841          24.8419            0.0000
+6494.9s	157	check (a) M3 pigment shift (SD units, + = more pigmented), reported only: 1.923 | E RPS shift 24.8419 vs tertile difference 26.4868
+6494.9s	158	check (b) E: achieved dlog RGB [-0.7324 -0.3183  0.6766] intended [-0.7324 -0.3186  0.6757] -> within 10% (or 0.02): True
+6494.9s	159	check (b) M3: achieved dlog RGB [-1.8702 -2.7213 -4.4563] intended [-1.8773 -2.7242 -4.8918] -> within 10% (or 0.02): True
+6494.9s	160	check (2) segmentation outputs for recoloured copies: skeletons 400 A/V process 400 of 400 -> True
+6494.9s	161	check (3) GPU seconds per input per GPU 17.59 (Paper B 12.3; pass if <= 18.45) -> True
+6494.9s	162	M1 grade counts by condition (0 good, 1 usable, 2 reject):
+6494.9s	163	 Prediction    0   1
+6494.9s	164	cond
+6494.9s	165	E            38  12
+6494.9s	166	G3           46   4
+6494.9s	167	H3           30  20
+6494.9s	168	LY           41   9
+6494.9s	169	M1           41   9
+6494.9s	170	M2           39  11
+6494.9s	171	M3           29  21
+6494.9s	172	N3           41   9
+6494.9s	173	P0          237  63
+6495.0s	174	b_sample.csv
+6495.0s	175	calibration.json
+6495.0s	176	colour_stats.csv
+6495.0s	177	manipulation_checks.csv
+6495.0s	178	margins.json
+6495.0s	179	s1_chunk00
+6495.0s	180	s1_chunk00.log
+6495.0s	181	s1_chunk01
+6495.0s	182	s1_chunk01.log
+6495.0s	183	s2_chunk00
+6495.0s	184	s2_chunk00.log
+6495.0s	185	s2_chunk01
+6495.0s	186	s2_chunk01.log
+6495.0s	187	s2_chunk02
+6495.0s	188	s2_chunk02.log
+6495.0s	189	s2_chunk03
+6495.0s	190	s2_chunk03.log
+6495.0s	191	s2_chunk04
+6495.0s	192	s2_chunk04.log
+6495.0s	193	status.csv
+6495.2s	194	output GB 0.306
+6496.1s	195	TOTAL session h 1.8
+6499.7s	196	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+6499.7s	197	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+6499.9s	198	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+6499.9s	199	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+6500.7s	200	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+6500.8s	201	[NbConvertApp] Writing 49747 bytes to __notebook__.ipynb
+6503.6s	202	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+6504.3s	203	[NbConvertApp] Writing 452924 bytes to __results__.html
