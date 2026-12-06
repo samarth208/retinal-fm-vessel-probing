@@ -1,0 +1,277 @@
+PC02 pc02-pilot-features-analysis-cpu version 1 ("v1 pilot M3 features + analysis") - Kaggle log read from the /log page 2026-12-05 (all lines, verbatim)
+8.4s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.4s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.4s	3	0.00s - to python to disable frozen modules.
+8.4s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.2s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.2s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.2s	7	0.00s - to python to disable frozen modules.
+9.2s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+30.1s	9	pc01_outputs: ['/kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs']
+30.1s	10	   s1_chunk00 | skeletons 150 | resize_binary 150 | av resized 150
+30.1s	11	   s1_chunk01 | skeletons 150 | resize_binary 150 | av resized 150
+30.1s	12	   s2_chunk00 | skeletons 96 | resize_binary 96 | av resized 96
+30.1s	13	   s2_chunk01 | skeletons 96 | resize_binary 96 | av resized 96
+30.1s	14	   s2_chunk02 | skeletons 96 | resize_binary 96 | av resized 96
+30.1s	15	   s2_chunk03 | skeletons 96 | resize_binary 96 | av resized 96
+30.1s	16	   s2_chunk04 | skeletons 16 | resize_binary 16 | av resized 16
+30.8s	17	clone 0 Cloning into '/kaggle/working/AutoMorph'...
+30.8s	18	
+30.9s	19	sparse 0 
+30.9s	20	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05 | CPUs 4
+30.9s	21	loaded AutoMorph functions: ['intersection', 'optic_disc_centre']
+30.9s	22	functions ready
+308.2s	23	[ WARN:0@296.309] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+308.4s	24	[ WARN:0@296.309] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+308.4s	25	
+308.4s	26	[ WARN:0@296.309] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+1296.1s	27	{'chunk': 's1_chunk00', 'n_skeleton': 150, 'n_macular_process': 150, 'rc': '[0, 0, 0]', 'sec_regen': 18.2, 'sec_disc_centre': 38.7, 'sec_m3': 950.3, 'rows': 150, 'vd_nonmissing': 150, 'sec': 1265.2} | total 21.4 min
+2478.2s	28	{'chunk': 's1_chunk01', 'n_skeleton': 150, 'n_macular_process': 150, 'rc': '[0, 0, 0]', 'sec_regen': 17.8, 'sec_disc_centre': 39.2, 'sec_m3': 850.2, 'rows': 150, 'vd_nonmissing': 150, 'sec': 1182.0} | total 41.1 min
+3427.5s	29	{'chunk': 's2_chunk00', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.2, 'sec_disc_centre': 31.4, 'sec_m3': 707.3, 'rows': 96, 'vd_nonmissing': 96, 'sec': 949.3} | total 56.9 min
+4216.6s	30	{'chunk': 's2_chunk01', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.1, 'sec_disc_centre': 28.0, 'sec_m3': 548.9, 'rows': 96, 'vd_nonmissing': 96, 'sec': 789.2} | total 70.1 min
+4849.2s	31	{'chunk': 's2_chunk02', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.1, 'sec_disc_centre': 21.9, 'sec_m3': 400.1, 'rows': 96, 'vd_nonmissing': 96, 'sec': 632.6} | total 80.6 min
+5734.0s	32	{'chunk': 's2_chunk03', 'n_skeleton': 96, 'n_macular_process': 96, 'rc': '[0, 0, 0]', 'sec_regen': 11.0, 'sec_disc_centre': 33.6, 'sec_m3': 632.4, 'rows': 96, 'vd_nonmissing': 96, 'sec': 884.8} | total 95.3 min
+5948.0s	33	{'chunk': 's2_chunk04', 'n_skeleton': 16, 'n_macular_process': 16, 'rc': '[0, 0, 0]', 'sec_regen': 1.8, 'sec_disc_centre': 8.8, 'sec_m3': 164.7, 'rows': 16, 'vd_nonmissing': 16, 'sec': 214.0} | total 98.9 min
+5948.1s	34	M3 done, minutes 98.9
+5948.6s	35	feature rows 700 | by condition {'P0': 300, 'E': 50, 'G3': 50, 'H3': 50, 'LY': 50, 'M1': 50, 'M2': 50, 'M3': 50, 'N3': 50}
+5948.6s	36	pilot images with P0 and M3 features 50
+5948.6s	37	  bounds set to missing, vessel_density: 0
+5948.6s	38	  bounds set to missing, fractal_dimension: 13
+5948.6s	39	  bounds set to missing, mean_width: 17
+5948.6s	40	  bounds set to missing, arteriolar_width: 13
+5948.6s	41	  bounds set to missing, venular_width: 18
+5949.3s	42	/tmp/ipykernel_16/3685862123.py:37: RuntimeWarning: Mean of empty slice
+5949.3s	43	  bm = np.array([np.nanmean(d[r]) for r in RES]); boots[(cn, k)] = (d, bm)
+5949.3s	44	
+5949.3s	45	/tmp/ipykernel_16/3685862123.py:37: RuntimeWarning: Mean of empty slice
+5949.3s	46	  bm = np.array([np.nanmean(d[r]) for r in RES]); boots[(cn, k)] = (d, bm)
+5953.0s	47	
+5953.0s	48	===== PRIMARY (plausibility bounds applied): 50 pilot images, 50 patients =====
+5953.0s	49	          contrast                target  n  mean_delta      ci_lo      ci_hi  p_boot  p_holm  delta_sd_between    m_rep            class_m_rep    m_bio            class_m_bio  share_abs_gt_mrep   icc_p0_c
+5953.0s	50	   K1 melanin (M3)        vessel_density 50    -0.02109   -0.02309   -0.01904       0       0            -1.701 0.001492              sensitive 0.002479              sensitive                  1     0.3773
+5953.0s	51	   K1 melanin (M3)     fractal_dimension 46    -0.06785   -0.07591   -0.05977       0       0            -1.721  0.00403              sensitive 0.007885              sensitive                  1     0.2763
+5953.0s	52	   K1 melanin (M3)            mean_width 48      -2.315     -3.845    -0.7838   0.003   0.003           -0.1678    1.527              sensitive    2.759           inconclusive             0.8333     0.8767
+5953.0s	53	   K1 melanin (M3)      arteriolar_width 44       -21.9     -25.53     -18.63       0       0              -1.6     2.53              sensitive    2.737              sensitive                  1     0.2196
+5953.0s	54	   K1 melanin (M3)         venular_width 45      -21.58      -27.8     -15.86       0       0            -1.454    2.763              sensitive    2.969              sensitive             0.8889     0.1123
+5953.0s	55	   K1 melanin (M3) arteriolar_tortuosity 45     -0.1838    -0.9983      0.592   0.637     NaN           -0.0751    1.231                 robust   0.4896           inconclusive             0.5778      0.404
+5953.0s	56	   K1 melanin (M3)    venular_tortuosity 45      -0.937     -1.483    -0.3744   0.001     NaN           -0.7063   0.7636 sensitive (unadjusted)   0.2654 sensitive (unadjusted)             0.7333 -0.0005757
+5953.0s	57	   K1 melanin (M3)         arteriolar_fd 36     -0.1071    -0.1251   -0.08798       0     NaN            -2.216 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.9444    0.09115
+5953.0s	58	   K1 melanin (M3)            venular_fd 24     -0.1431     -0.158    -0.1283       0     NaN            -3.285 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)                  1    0.04913
+5953.0s	59	   K1 melanin (M3)                  crae  1      -121.4     -121.4     -121.4       0     NaN            -2.283    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                  1        NaN
+5953.0s	60	   K1 melanin (M3)                  crve  2      -36.36     -50.48     -22.24       0     NaN           -0.4601    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)                  1        NaN
+5953.0s	61	 K2 gain only (G3)        vessel_density 50   -0.004018  -0.005732  -0.002539       0       0           -0.3241 0.001492              sensitive 0.002479              sensitive               0.84     0.8668
+5953.0s	62	 K2 gain only (G3)     fractal_dimension 49    -0.01252   -0.01736  -0.008496       0       0           -0.3175  0.00403              sensitive 0.007885              sensitive             0.8571     0.8731
+5953.0s	63	 K2 gain only (G3)            mean_width 48      -1.326     -2.016    -0.6049   0.001   0.001          -0.09612    1.527           inconclusive    2.759                 robust             0.6458      0.974
+5953.0s	64	 K2 gain only (G3)      arteriolar_width 46      -18.54     -21.31     -15.83       0       0            -1.355     2.53              sensitive    2.737              sensitive                  1     0.2579
+5953.0s	65	 K2 gain only (G3)         venular_width 47      -26.33     -30.51     -22.09       0       0            -1.774    2.763              sensitive    2.969              sensitive             0.9574     0.1828
+5953.0s	66	 K2 gain only (G3) arteriolar_tortuosity 47      0.5333    -0.1498      1.276   0.143     NaN            0.2179    1.231           inconclusive   0.4896           inconclusive             0.4894     0.5032
+5953.0s	67	 K2 gain only (G3)    venular_tortuosity 49     -0.4688     -1.044     0.1106   0.115     NaN           -0.3533   0.7636           inconclusive   0.2654           inconclusive             0.7347    0.06596
+5953.0s	68	 K2 gain only (G3)         arteriolar_fd 45    -0.06157   -0.07704   -0.04655       0     NaN            -1.275 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.9556     0.4021
+5953.0s	69	 K2 gain only (G3)            venular_fd 29     -0.1169    -0.1286    -0.1046       0     NaN            -2.685 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)                  1     0.1023
+5953.0s	70	 K2 gain only (G3)                  crae  3       -94.5     -131.3     -71.33       0     NaN            -1.777    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                  1     0.2803
+5953.0s	71	 K2 gain only (G3)                  crve  3      -45.58     -67.26      -21.6       0     NaN           -0.5767    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)                  1     0.4118
+5953.0s	72	  K3 hue only (H3)        vessel_density 50   -0.005388  -0.006505  -0.004382       0       0           -0.4346 0.001492              sensitive 0.002479              sensitive               0.94     0.8834
+5953.0s	73	  K3 hue only (H3)     fractal_dimension 49     -0.0139   -0.01764   -0.01069       0       0           -0.3525  0.00403              sensitive 0.007885              sensitive             0.9388     0.8946
+5953.0s	74	  K3 hue only (H3)            mean_width 48      -2.672     -3.338     -2.029       0       0           -0.1937    1.527              sensitive    2.759           inconclusive             0.7708     0.9598
+5953.0s	75	  K3 hue only (H3)      arteriolar_width 48      -4.405     -5.564     -3.238       0       0           -0.3218     2.53              sensitive    2.737              sensitive             0.7292     0.8597
+5953.0s	76	  K3 hue only (H3)         venular_width 48      -3.664     -5.142     -2.203       0       0           -0.2468    2.763              sensitive    2.969              sensitive             0.7708     0.9054
+5953.0s	77	  K3 hue only (H3) arteriolar_tortuosity 48      0.6919    0.07117      1.363   0.031     NaN            0.2826    1.231           inconclusive   0.4896 sensitive (unadjusted)             0.3958     0.4947
+5953.0s	78	  K3 hue only (H3)    venular_tortuosity 50    -0.04384    -0.3773     0.2623   0.775     NaN          -0.03304   0.7636                 robust   0.2654           inconclusive               0.38     0.6223
+5953.0s	79	  K3 hue only (H3)         arteriolar_fd 50    -0.01441   -0.01904  -0.009934       0     NaN           -0.2983 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)               0.74     0.9269
+5953.0s	80	  K3 hue only (H3)            venular_fd 50    -0.01752   -0.02157    -0.0136       0     NaN           -0.4023 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)               0.92      0.885
+5953.0s	81	  K3 hue only (H3)                  crae  7      -8.426     -24.09      8.383   0.295     NaN           -0.1584    9.463           inconclusive    10.64           inconclusive             0.5714     0.9054
+5953.0s	82	  K3 hue only (H3)                  crve  7      -16.01     -24.15     -7.298   0.001     NaN           -0.2026    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)             0.7143     0.9728
+5953.0s	83	K4 noise only (N3)        vessel_density 50   2.501e-06 -0.0001289  0.0001384   0.939       1         0.0002017 0.001492                 robust 0.002479                 robust               0.02     0.9993
+5953.0s	84	K4 noise only (N3)     fractal_dimension 49   0.0001194 -0.0004399  0.0007875   0.749       1           0.00303  0.00403                 robust 0.007885                 robust              0.102     0.9982
+5953.0s	85	K4 noise only (N3)            mean_width 48    -0.01752    -0.1634      0.124   0.829       1          -0.00127    1.527                 robust    2.759                 robust                  0     0.9992
+5953.0s	86	K4 noise only (N3)      arteriolar_width 48      0.2714    0.05042     0.5026   0.014    0.07           0.01983     2.53                 robust    2.737                 robust                  0     0.9973
+5953.0s	87	K4 noise only (N3)         venular_width 48     -0.1829    -0.4759     0.1076   0.198   0.792          -0.01232    2.763                 robust    2.969                 robust            0.04167     0.9974
+5953.0s	88	K4 noise only (N3) arteriolar_tortuosity 50     -0.1621    -0.4762     0.1329   0.341     NaN          -0.06621    1.231                 robust   0.4896                 robust               0.22     0.8383
+5953.0s	89	K4 noise only (N3)    venular_tortuosity 50    -0.09331    -0.3162    0.07678   0.368     NaN          -0.07033   0.7636                 robust   0.2654           inconclusive               0.14      0.833
+5953.0s	90	K4 noise only (N3)         arteriolar_fd 50  -0.0006893  -0.001858  0.0005036   0.232     NaN          -0.01427 0.006845                 robust 0.009662                 robust               0.14     0.9971
+5953.0s	91	K4 noise only (N3)            venular_fd 50   0.0003799 -0.0002141  0.0009978   0.201     NaN          0.008722 0.005749                 robust 0.008712                 robust               0.02     0.9988
+5953.0s	92	K4 noise only (N3)                  crae 11      -3.363     -8.955     0.7232   0.176     NaN          -0.06323    9.463                 robust    10.64                 robust             0.1818     0.9829
+5953.0s	93	K4 noise only (N3)                  crve 11       3.091     -2.878      13.83   0.602     NaN           0.03911    11.96           inconclusive    15.81                 robust            0.09091     0.9806
+5953.0s	94	           LY lens        vessel_density 50   -0.001106  -0.001369  -0.000861       0       0           -0.0892 0.001492                 robust 0.002479                 robust               0.26     0.9938
+5953.0s	95	           LY lens     fractal_dimension 49   -0.002694  -0.003565  -0.001804       0       0          -0.06833  0.00403                 robust 0.007885                 robust             0.3469     0.9941
+5953.0s	96	           LY lens            mean_width 48     -0.5701    -0.7974    -0.3571       0       0          -0.04132    1.527                 robust    2.759                 robust            0.08333      0.997
+5953.0s	97	           LY lens      arteriolar_width 48      -2.645      -3.24      -2.08       0       0           -0.1932     2.53              sensitive    2.737           inconclusive                0.5     0.9556
+5953.0s	98	           LY lens         venular_width 48      -2.859      -3.63     -2.129       0       0           -0.1926    2.763              sensitive    2.969           inconclusive              0.625     0.9637
+5953.0s	99	           LY lens arteriolar_tortuosity 50    -0.09989     -0.507      0.298   0.623     NaN          -0.04081    1.231                 robust   0.4896           inconclusive               0.34     0.7825
+5953.0s	100	           LY lens    venular_tortuosity 50     -0.1096    -0.3684     0.1409   0.408     NaN          -0.08257   0.7636                 robust   0.2654           inconclusive               0.28     0.7169
+5953.0s	101	           LY lens         arteriolar_fd 50   -0.003491  -0.006505   -8.4e-05   0.046     NaN          -0.07226 0.006845                 robust 0.009662                 robust               0.54     0.9752
+5953.0s	102	           LY lens            venular_fd 50   -0.007424  -0.009878  -0.004721       0     NaN           -0.1704 0.005749 sensitive (unadjusted) 0.008712           inconclusive                0.7     0.9639
+5953.0s	103	           LY lens                  crae 10       -6.72      -10.3     -3.676       0     NaN           -0.1263    9.463           inconclusive    10.64                 robust                0.1     0.9894
+5953.0s	104	           LY lens                  crve 10      -6.294     -13.38      3.144   0.179     NaN          -0.07964    11.96           inconclusive    15.81                 robust                0.3     0.9803
+5953.0s	105	       E empirical        vessel_density 50   -0.000266 -0.0004644 -7.816e-05   0.003   0.006          -0.02146 0.001492                 robust 0.002479                 robust               0.04     0.9984
+5953.0s	106	       E empirical     fractal_dimension 49     -0.0012  -0.001922 -0.0004041   0.002   0.006          -0.03043  0.00403                 robust 0.007885                 robust             0.1224     0.9967
+5953.0s	107	       E empirical            mean_width 48     0.05137    -0.2231     0.3301   0.713   0.713          0.003723    1.527                 robust    2.759                 robust             0.0625     0.9971
+5953.0s	108	       E empirical      arteriolar_width 48      -2.793     -3.657     -1.881       0       0           -0.2041     2.53              sensitive    2.737              sensitive              0.625     0.9311
+5953.0s	109	       E empirical         venular_width 48      -5.232     -6.138      -4.39       0       0           -0.3525    2.763              sensitive    2.969              sensitive               0.75     0.9089
+5953.0s	110	       E empirical arteriolar_tortuosity 49      0.1561    -0.3999     0.7495   0.564     NaN           0.06378    1.231                 robust   0.4896           inconclusive             0.4082     0.5823
+5953.0s	111	       E empirical    venular_tortuosity 49     0.01885    -0.2996     0.3558   0.908     NaN           0.01421   0.7636                 robust   0.2654           inconclusive             0.4694     0.5219
+5953.0s	112	       E empirical         arteriolar_fd 50   -0.008252   -0.01284  -0.003051   0.001     NaN           -0.1708 0.006845 sensitive (unadjusted) 0.009662           inconclusive               0.68     0.9352
+5953.0s	113	       E empirical            venular_fd 49    -0.01546    -0.0204   -0.01062       0     NaN           -0.3549 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)             0.6531     0.8567
+5953.0s	114	       E empirical                  crae 10      -13.58     -26.21     -3.944       0     NaN           -0.2553    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                0.3     0.9164
+5953.0s	115	       E empirical                  crve 11      -16.37     -25.84      -5.01   0.011     NaN           -0.2071    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)             0.7273     0.9407
+5953.0s	116	                M1        vessel_density 50   -0.002089   -0.00267  -0.001578       0       0           -0.1685 0.001492              sensitive 0.002479           inconclusive               0.58     0.9757
+5953.0s	117	                M1     fractal_dimension 49   -0.005364  -0.007475  -0.003694       0       0           -0.1361  0.00403              sensitive 0.007885                 robust             0.5306      0.974
+5953.0s	118	                M1            mean_width 48      -1.152     -1.565    -0.7241       0       0          -0.08351    1.527           inconclusive    2.759                 robust             0.4375     0.9888
+5953.0s	119	                M1      arteriolar_width 48      -8.722     -9.811      -7.62       0       0           -0.6373     2.53              sensitive    2.737              sensitive             0.9167     0.7089
+5953.0s	120	                M1         venular_width 48      -9.991     -11.57     -8.413       0       0            -0.673    2.763              sensitive    2.969              sensitive             0.9167     0.7309
+5953.0s	121	                M1 arteriolar_tortuosity 50      0.8186     0.1109      1.619   0.031     NaN            0.3344    1.231           inconclusive   0.4896 sensitive (unadjusted)                0.5     0.3707
+5953.0s	122	                M1    venular_tortuosity 49     0.04929    -0.2966     0.3722   0.781     NaN           0.03715   0.7636                 robust   0.2654           inconclusive             0.3878     0.4656
+5953.0s	123	                M1         arteriolar_fd 49    -0.01901   -0.02602   -0.01147       0     NaN           -0.3935 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.8776      0.817
+5953.0s	124	                M1            venular_fd 50    -0.03411   -0.04061   -0.02811       0     NaN           -0.7831 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)               0.96     0.7306
+5953.0s	125	                M1                  crae 10      -27.57     -40.28     -16.45       0     NaN           -0.5183    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                0.8     0.8321
+5953.0s	126	                M1                  crve 11      -35.61     -52.92     -21.58       0     NaN           -0.4506    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)             0.8182     0.8163
+5953.0s	127	                M2        vessel_density 50   -0.008064  -0.009755  -0.006449       0       0           -0.6505 0.001492              sensitive 0.002479              sensitive               0.94     0.7748
+5953.0s	128	                M2     fractal_dimension 49    -0.02389   -0.03015    -0.0183       0       0            -0.606  0.00403              sensitive 0.007885              sensitive             0.9388     0.7634
+5953.0s	129	                M2            mean_width 48      -2.636       -3.5     -1.716       0       0           -0.1911    1.527              sensitive    2.759           inconclusive              0.875     0.9446
+5953.0s	130	                M2      arteriolar_width 47      -15.25     -17.96     -12.72       0       0            -1.114     2.53              sensitive    2.737              sensitive             0.9574     0.3541
+5953.0s	131	                M2         venular_width 47      -16.41     -19.17      -13.7       0       0            -1.105    2.763              sensitive    2.969              sensitive             0.9574     0.4422
+5953.0s	132	                M2 arteriolar_tortuosity 49      0.2927    -0.5961      1.296   0.537     NaN            0.1196    1.231           inconclusive   0.4896           inconclusive             0.5714      0.133
+5953.0s	133	                M2    venular_tortuosity 50     -0.4204    -0.8589    0.01921    0.06     NaN           -0.3168   0.7636           inconclusive   0.2654           inconclusive                0.6     0.4212
+5953.0s	134	                M2         arteriolar_fd 47    -0.05406   -0.06714   -0.04162       0     NaN            -1.119 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.9362     0.4271
+5953.0s	135	                M2            venular_fd 45    -0.08357   -0.09356   -0.07334       0     NaN            -1.918 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)                  1     0.3265
+5953.0s	136	                M2                  crae  7      -54.19     -74.35     -33.33       0     NaN            -1.019    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                  1     0.6369
+5953.0s	137	                M2                  crve 10      -53.69     -73.38     -34.04       0     NaN           -0.6794    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)                0.9     0.6671
+5953.3s	138	H-bin (all 3 binary targets robust under K2 and K3): False
+5953.3s	139	H-AV (>=1 A/V target sensitive under K2): True
+5953.3s	140	H-mel (A/V minus binary mean |delta|/m_rep under K1): -2.807 [-4.602, -0.854] -> supported: False
+5953.3s	141	dose response over M1-M3 (delta per +1 SD chromatic melanin step):
+5953.3s	142	            target  slope_per_SD_step  slope_over_m_rep
+5953.3s	143	   vessel_density          -0.009499            -6.368
+5953.3s	144	fractal_dimension           -0.03111             -7.72
+5953.3s	145	       mean_width            -0.5812           -0.3807
+5953.3s	146	 arteriolar_width              -6.59            -2.605
+5953.3s	147	    venular_width               -5.8            -2.099
+5953.8s	148	/tmp/ipykernel_16/3685862123.py:37: RuntimeWarning: Mean of empty slice
+5953.8s	149	  bm = np.array([np.nanmean(d[r]) for r in RES]); boots[(cn, k)] = (d, bm)
+5953.8s	150	
+5953.8s	151	/tmp/ipykernel_16/3685862123.py:37: RuntimeWarning: Mean of empty slice
+5953.8s	152	  bm = np.array([np.nanmean(d[r]) for r in RES]); boots[(cn, k)] = (d, bm)
+5957.5s	153	
+5957.5s	154	===== SENSITIVITY (no bounds): 50 pilot images, 50 patients =====
+5957.5s	155	          contrast                target  n  mean_delta      ci_lo      ci_hi  p_boot  p_holm  delta_sd_between    m_rep            class_m_rep    m_bio            class_m_bio  share_abs_gt_mrep  icc_p0_c
+5957.5s	156	   K1 melanin (M3)        vessel_density 50    -0.02109   -0.02309   -0.01904       0       0            -1.701 0.001492              sensitive 0.002479              sensitive                  1    0.3773
+5957.5s	157	   K1 melanin (M3)     fractal_dimension 50    -0.07015   -0.07864    -0.0616       0       0            -1.779  0.00403              sensitive 0.007885              sensitive                  1    0.4267
+5957.5s	158	   K1 melanin (M3)            mean_width 50      -2.562     -4.186     -1.025       0       0           -0.1857    1.527              sensitive    2.759           inconclusive               0.84    0.9418
+5957.5s	159	   K1 melanin (M3)      arteriolar_width 46      -22.64      -27.1     -18.92       0       0            -1.654     2.53              sensitive    2.737              sensitive                  1    0.3252
+5957.5s	160	   K1 melanin (M3)         venular_width 47      -22.66     -29.51     -16.46       0       0            -1.527    2.763              sensitive    2.969              sensitive             0.8936    0.2902
+5957.5s	161	   K1 melanin (M3) arteriolar_tortuosity 46     0.03084    -0.8369     0.9126   0.961     NaN            0.0126    1.231                 robust   0.4896           inconclusive              0.587    0.4443
+5957.5s	162	   K1 melanin (M3)    venular_tortuosity 47     -0.6369     -1.291    0.04121   0.067     NaN           -0.4801   0.7636           inconclusive   0.2654           inconclusive             0.7447   0.02859
+5957.5s	163	   K1 melanin (M3)         arteriolar_fd 46     -0.1546    -0.1934    -0.1211       0     NaN            -3.201 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.9565    0.1272
+5957.5s	164	   K1 melanin (M3)            venular_fd 47     -0.2212    -0.2654    -0.1843       0     NaN            -5.078 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)                  1   0.06856
+5957.5s	165	   K1 melanin (M3)                  crae  1      -121.4     -121.4     -121.4       0     NaN            -2.283    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                  1       NaN
+5957.5s	166	   K1 melanin (M3)                  crve  2      -36.36     -50.48     -22.24       0     NaN           -0.4601    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)                  1       NaN
+5957.5s	167	 K2 gain only (G3)        vessel_density 50   -0.004018  -0.005732  -0.002539       0       0           -0.3241 0.001492              sensitive 0.002479              sensitive               0.84    0.8668
+5957.5s	168	 K2 gain only (G3)     fractal_dimension 50    -0.01235   -0.01714  -0.008439       0       0           -0.3132  0.00403              sensitive 0.007885              sensitive               0.84    0.9128
+5957.5s	169	 K2 gain only (G3)            mean_width 50      -1.438     -2.129    -0.7079       0       0           -0.1042    1.527           inconclusive    2.759                 robust               0.66    0.9883
+5957.5s	170	 K2 gain only (G3)      arteriolar_width 48      -18.97     -22.08     -15.93       0       0            -1.386     2.53              sensitive    2.737              sensitive                  1    0.4358
+5957.5s	171	 K2 gain only (G3)         venular_width 50      -28.18     -33.15     -23.46       0       0            -1.898    2.763              sensitive    2.969              sensitive               0.96    0.3229
+5957.5s	172	 K2 gain only (G3) arteriolar_tortuosity 48      0.8881    0.01176      1.947   0.045     NaN            0.3628    1.231           inconclusive   0.4896 sensitive (unadjusted)                0.5    0.3106
+5957.5s	173	 K2 gain only (G3)    venular_tortuosity 50     -0.3106    -0.9414     0.3416   0.338     NaN           -0.2341   0.7636           inconclusive   0.2654           inconclusive               0.74    0.0239
+5957.5s	174	 K2 gain only (G3)         arteriolar_fd 48    -0.07583   -0.09718   -0.05565       0     NaN             -1.57 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.9583    0.3003
+5957.5s	175	 K2 gain only (G3)            venular_fd 50     -0.1779    -0.2095    -0.1486       0     NaN            -4.083 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)                  1    0.1448
+5957.5s	176	 K2 gain only (G3)                  crae  3       -94.5     -131.3     -71.33       0     NaN            -1.777    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                  1    0.2803
+5957.5s	177	 K2 gain only (G3)                  crve  3      -45.58     -67.26      -21.6       0     NaN           -0.5767    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)                  1    0.4118
+5957.5s	178	  K3 hue only (H3)        vessel_density 50   -0.005388  -0.006505  -0.004382       0       0           -0.4346 0.001492              sensitive 0.002479              sensitive               0.94    0.8834
+5957.5s	179	  K3 hue only (H3)     fractal_dimension 50    -0.01367   -0.01739   -0.01053       0       0           -0.3468  0.00403              sensitive 0.007885              sensitive               0.92    0.9267
+5957.5s	180	  K3 hue only (H3)            mean_width 50      -2.719     -3.372     -2.087       0       0           -0.1971    1.527              sensitive    2.759           inconclusive               0.78    0.9818
+5957.5s	181	  K3 hue only (H3)      arteriolar_width 50      -4.645     -6.012     -3.336       0       0           -0.3394     2.53              sensitive    2.737              sensitive               0.72      0.92
+5957.5s	182	  K3 hue only (H3)         venular_width 50      -3.913      -5.44     -2.445       0       0           -0.2636    2.763              sensitive    2.969              sensitive               0.76    0.9498
+5957.5s	183	  K3 hue only (H3) arteriolar_tortuosity 50       1.008     0.2505      1.813   0.011     NaN            0.4118    1.231           inconclusive   0.4896 sensitive (unadjusted)               0.42    0.4607
+5957.5s	184	  K3 hue only (H3)    venular_tortuosity 50    -0.04384    -0.3773     0.2623   0.775     NaN          -0.03304   0.7636                 robust   0.2654           inconclusive               0.38    0.6223
+5957.5s	185	  K3 hue only (H3)         arteriolar_fd 50    -0.01441   -0.01904  -0.009934       0     NaN           -0.2983 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)               0.74    0.9269
+5957.5s	186	  K3 hue only (H3)            venular_fd 50    -0.01752   -0.02157    -0.0136       0     NaN           -0.4023 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)               0.92     0.885
+5957.5s	187	  K3 hue only (H3)                  crae  7      -8.426     -24.09      8.383   0.295     NaN           -0.1584    9.463           inconclusive    10.64           inconclusive             0.5714    0.9054
+5957.5s	188	  K3 hue only (H3)                  crve  7      -16.01     -24.15     -7.298   0.001     NaN           -0.2026    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)             0.7143    0.9728
+5957.5s	189	K4 noise only (N3)        vessel_density 50   2.501e-06 -0.0001289  0.0001384   0.939       1         0.0002017 0.001492                 robust 0.002479                 robust               0.02    0.9993
+5957.5s	190	K4 noise only (N3)     fractal_dimension 50   0.0001229 -0.0004213  0.0007744   0.733       1          0.003117  0.00403                 robust 0.007885                 robust                0.1    0.9989
+5957.5s	191	K4 noise only (N3)            mean_width 50    -0.01935    -0.1616     0.1215   0.807       1         -0.001403    1.527                 robust    2.759                 robust                  0    0.9997
+5957.5s	192	K4 noise only (N3)      arteriolar_width 50      0.2927     0.0802     0.5177   0.009   0.045           0.02138     2.53                 robust    2.737                 robust                  0    0.9989
+5957.5s	193	K4 noise only (N3)         venular_width 50     -0.2117    -0.4931    0.07329   0.129   0.516          -0.01426    2.763                 robust    2.969                 robust               0.04    0.9989
+5957.5s	194	K4 noise only (N3) arteriolar_tortuosity 50     -0.1621    -0.4762     0.1329   0.341     NaN          -0.06621    1.231                 robust   0.4896                 robust               0.22    0.8383
+5957.5s	195	K4 noise only (N3)    venular_tortuosity 50    -0.09331    -0.3162    0.07678   0.368     NaN          -0.07033   0.7636                 robust   0.2654           inconclusive               0.14     0.833
+5957.5s	196	K4 noise only (N3)         arteriolar_fd 50  -0.0006893  -0.001858  0.0005036   0.232     NaN          -0.01427 0.006845                 robust 0.009662                 robust               0.14    0.9971
+5957.5s	197	K4 noise only (N3)            venular_fd 50   0.0003799 -0.0002141  0.0009978   0.201     NaN          0.008722 0.005749                 robust 0.008712                 robust               0.02    0.9988
+5957.5s	198	K4 noise only (N3)                  crae 11      -3.363     -8.955     0.7232   0.176     NaN          -0.06323    9.463                 robust    10.64                 robust             0.1818    0.9829
+5957.5s	199	K4 noise only (N3)                  crve 11       3.091     -2.878      13.83   0.602     NaN           0.03911    11.96           inconclusive    15.81                 robust            0.09091    0.9806
+5957.5s	200	           LY lens        vessel_density 50   -0.001106  -0.001369  -0.000861       0       0           -0.0892 0.001492                 robust 0.002479                 robust               0.26    0.9938
+5957.5s	201	           LY lens     fractal_dimension 50   -0.002641  -0.003506  -0.001765       0       0          -0.06699  0.00403                 robust 0.007885                 robust               0.34    0.9962
+5957.5s	202	           LY lens            mean_width 50     -0.5849    -0.8052     -0.367       0       0           -0.0424    1.527                 robust    2.759                 robust                0.1    0.9987
+5957.5s	203	           LY lens      arteriolar_width 50       -2.69     -3.292     -2.126       0       0           -0.1966     2.53              sensitive    2.737           inconclusive                0.5    0.9799
+5957.5s	204	           LY lens         venular_width 50      -2.885      -3.63     -2.177       0       0           -0.1943    2.763              sensitive    2.969           inconclusive               0.62    0.9839
+5957.5s	205	           LY lens arteriolar_tortuosity 50    -0.09989     -0.507      0.298   0.623     NaN          -0.04081    1.231                 robust   0.4896           inconclusive               0.34    0.7825
+5957.5s	206	           LY lens    venular_tortuosity 50     -0.1096    -0.3684     0.1409   0.408     NaN          -0.08257   0.7636                 robust   0.2654           inconclusive               0.28    0.7169
+5957.5s	207	           LY lens         arteriolar_fd 50   -0.003491  -0.006505   -8.4e-05   0.046     NaN          -0.07226 0.006845                 robust 0.009662                 robust               0.54    0.9752
+5957.5s	208	           LY lens            venular_fd 50   -0.007424  -0.009878  -0.004721       0     NaN           -0.1704 0.005749 sensitive (unadjusted) 0.008712           inconclusive                0.7    0.9639
+5957.5s	209	           LY lens                  crae 10       -6.72      -10.3     -3.676       0     NaN           -0.1263    9.463           inconclusive    10.64                 robust                0.1    0.9894
+5957.5s	210	           LY lens                  crve 10      -6.294     -13.38      3.144   0.179     NaN          -0.07964    11.96           inconclusive    15.81                 robust                0.3    0.9803
+5957.5s	211	       E empirical        vessel_density 50   -0.000266 -0.0004644 -7.816e-05   0.003   0.009          -0.02146 0.001492                 robust 0.002479                 robust               0.04    0.9984
+5957.5s	212	       E empirical     fractal_dimension 50    -0.00116  -0.001868 -0.0003808   0.003   0.009          -0.02943  0.00403                 robust 0.007885                 robust               0.12    0.9979
+5957.5s	213	       E empirical            mean_width 50      0.0652     -0.207     0.3334   0.623   0.623          0.004726    1.527                 robust    2.759                 robust               0.06    0.9988
+5957.5s	214	       E empirical      arteriolar_width 50      -3.096     -4.265     -2.015       0       0           -0.2262     2.53              sensitive    2.737              sensitive               0.62    0.9526
+5957.5s	215	       E empirical         venular_width 50      -5.566     -6.809      -4.49       0       0           -0.3749    2.763              sensitive    2.969              sensitive               0.74    0.9442
+5957.5s	216	       E empirical arteriolar_tortuosity 50      0.4043    -0.2685      1.203   0.249     NaN            0.1652    1.231                 robust   0.4896           inconclusive               0.42    0.4039
+5957.5s	217	       E empirical    venular_tortuosity 50       0.037    -0.2763     0.3639   0.829     NaN           0.02789   0.7636                 robust   0.2654           inconclusive               0.48     0.664
+5957.5s	218	       E empirical         arteriolar_fd 50   -0.008252   -0.01284  -0.003051   0.001     NaN           -0.1708 0.006845 sensitive (unadjusted) 0.009662           inconclusive               0.68    0.9352
+5957.5s	219	       E empirical            venular_fd 50    -0.01675   -0.02222   -0.01137       0     NaN           -0.3846 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)               0.66    0.8673
+5957.5s	220	       E empirical                  crae 10      -13.58     -26.21     -3.944       0     NaN           -0.2553    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                0.3    0.9164
+5957.5s	221	       E empirical                  crve 11      -16.37     -25.84      -5.01   0.011     NaN           -0.2071    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)             0.7273    0.9407
+5957.5s	222	                M1        vessel_density 50   -0.002089   -0.00267  -0.001578       0       0           -0.1685 0.001492              sensitive 0.002479           inconclusive               0.58    0.9757
+5957.5s	223	                M1     fractal_dimension 50   -0.005147  -0.007223  -0.003471       0       0           -0.1306  0.00403              sensitive 0.007885                 robust               0.54    0.9825
+5957.5s	224	                M1            mean_width 50       -1.16     -1.555    -0.7438       0       0          -0.08408    1.527           inconclusive    2.759                 robust               0.44    0.9952
+5957.5s	225	                M1      arteriolar_width 50      -8.893     -10.24     -7.635       0       0           -0.6498     2.53              sensitive    2.737              sensitive                0.9    0.8338
+5957.5s	226	                M1         venular_width 50      -10.12     -11.75     -8.526       0       0           -0.6816    2.763              sensitive    2.969              sensitive               0.92    0.8579
+5957.5s	227	                M1 arteriolar_tortuosity 50      0.8186     0.1109      1.619   0.031     NaN            0.3344    1.231           inconclusive   0.4896 sensitive (unadjusted)                0.5    0.3707
+5957.5s	228	                M1    venular_tortuosity 50     0.09608    -0.2619     0.4198    0.58     NaN           0.07242   0.7636                 robust   0.2654           inconclusive                0.4    0.6456
+5957.5s	229	                M1         arteriolar_fd 50    -0.02105     -0.029    -0.0123       0     NaN           -0.4358 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)               0.88    0.8091
+5957.5s	230	                M1            venular_fd 50    -0.03411   -0.04061   -0.02811       0     NaN           -0.7831 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)               0.96    0.7306
+5957.5s	231	                M1                  crae 10      -27.57     -40.28     -16.45       0     NaN           -0.5183    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                0.8    0.8321
+5957.5s	232	                M1                  crve 11      -35.61     -52.92     -21.58       0     NaN           -0.4506    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)             0.8182    0.8163
+5957.5s	233	                M2        vessel_density 50   -0.008064  -0.009755  -0.006449       0       0           -0.6505 0.001492              sensitive 0.002479              sensitive               0.94    0.7748
+5957.5s	234	                M2     fractal_dimension 50    -0.02358   -0.02969    -0.0181       0       0           -0.5981  0.00403              sensitive 0.007885              sensitive               0.94    0.8218
+5957.5s	235	                M2            mean_width 50      -2.669     -3.527     -1.786       0       0           -0.1934    1.527              sensitive    2.759           inconclusive               0.88    0.9762
+5957.5s	236	                M2      arteriolar_width 49      -15.72     -18.69     -12.86       0       0            -1.148     2.53              sensitive    2.737              sensitive             0.9388    0.5188
+5957.5s	237	                M2         venular_width 50      -18.36     -22.62      -14.7       0       0            -1.237    2.763              sensitive    2.969              sensitive               0.96    0.5498
+5957.5s	238	                M2 arteriolar_tortuosity 49      0.2927    -0.5961      1.296   0.537     NaN            0.1196    1.231           inconclusive   0.4896           inconclusive             0.5714     0.133
+5957.5s	239	                M2    venular_tortuosity 50     -0.4204    -0.8589    0.01921    0.06     NaN           -0.3168   0.7636           inconclusive   0.2654           inconclusive                0.6    0.4212
+5957.5s	240	                M2         arteriolar_fd 49     -0.0624   -0.08014   -0.04586       0     NaN            -1.292 0.006845 sensitive (unadjusted) 0.009662 sensitive (unadjusted)             0.9388    0.4191
+5957.5s	241	                M2            venular_fd 50     -0.1076    -0.1385   -0.08421       0     NaN            -2.469 0.005749 sensitive (unadjusted) 0.008712 sensitive (unadjusted)                  1     0.235
+5957.5s	242	                M2                  crae  7      -54.19     -74.35     -33.33       0     NaN            -1.019    9.463 sensitive (unadjusted)    10.64 sensitive (unadjusted)                  1    0.6369
+5957.5s	243	                M2                  crve 10      -53.69     -73.38     -34.04       0     NaN           -0.6794    11.96 sensitive (unadjusted)    15.81 sensitive (unadjusted)                0.9    0.6671
+5957.7s	244	H-bin (all 3 binary targets robust under K2 and K3): False
+5957.7s	245	H-AV (>=1 A/V target sensitive under K2): True
+5957.7s	246	H-mel (A/V minus binary mean |delta|/m_rep under K1): -2.701 [-4.666, -0.534] -> supported: False
+5957.7s	247	dose response over M1-M3 (delta per +1 SD chromatic melanin step):
+5957.7s	248	            target  slope_per_SD_step  slope_over_m_rep
+5957.7s	249	   vessel_density          -0.009499            -6.368
+5957.7s	250	fractal_dimension            -0.0325            -8.065
+5957.7s	251	       mean_width            -0.7012           -0.4593
+5957.7s	252	 arteriolar_width             -6.875            -2.717
+5957.7s	253	    venular_width             -6.294            -2.278
+5957.7s	254	
+5957.7s	255	M1 grade (0 good, 1 usable, 2 reject) by condition, pilot images:
+5957.7s	256	      P0  M1  M2  M3  LY  G3  H3  N3   E
+5957.7s	257	0.0  42  41  39  29  41  46  30  41  38
+5957.7s	258	1.0   8   9  11  21   9   4  20   9  12
+5957.7s	259	grade changed vs P0 (share of pilot images): {'M1': 0.02, 'M2': 0.1, 'M3': 0.26, 'LY': 0.02, 'G3': 0.08, 'H3': 0.24, 'N3': 0.02, 'E': 0.16}
+5957.7s	260	all 300 P0 grades: {0: 237, 1: 63}
+5957.8s	261	
+5957.8s	262	PC01 GPU s per input per GPU: 17.59 | by stage {'stage1': 17.13, 'stage2': 17.93}
+5957.8s	263	TOTAL minutes 99.1
+5957.8s	264	/tmp/ipykernel_16/3685862123.py:84: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+5957.8s	265	  st = pd.read_csv(PC1+'/status.csv'); print('\nPC01 GPU s per input per GPU:', round(st.sec.sum()/st.n_inputs.sum(), 2), '| by stage', st.groupby('stage').apply(lambda d: round(d.sec.sum()/d.n_inputs.sum(), 2)).to_dict())
+5957.8s	266	
+5957.8s	267	/tmp/ipykernel_16/3685862123.py:84: FutureWarning: DataFrameGroupBy.apply operated on the grouping columns. This behavior is deprecated, and in a future version of pandas the grouping columns will be excluded from the operation. Either pass `include_groups=False` to exclude the groupings or explicitly select the grouping columns after groupby to silence this warning.
+5957.8s	268	  st = pd.read_csv(PC1+'/status.csv'); print('\nPC01 GPU s per input per GPU:', round(st.sec.sum()/st.n_inputs.sum(), 2), '| by stage', st.groupby('stage').apply(lambda d: round(d.sec.sum()/d.n_inputs.sum(), 2)).to_dict())
+5961.4s	269	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+5961.4s	270	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+5961.5s	271	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+5961.5s	272	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+5962.4s	273	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+5962.5s	274	[NbConvertApp] Writing 67313 bytes to __notebook__.ipynb
+5965.7s	275	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+5966.5s	276	[NbConvertApp] Writing 426724 bytes to __results__.html
