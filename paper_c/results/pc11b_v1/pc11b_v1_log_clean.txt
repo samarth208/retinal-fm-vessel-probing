@@ -1,0 +1,178 @@
+10.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.5s	3	0.00s - to python to disable frozen modules.
+10.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.3s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.3s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.3s	7	0.00s - to python to disable frozen modules.
+11.3s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+14.1s	9	python 3.13.18 | numpy 2.1.3 | pandas 2.3.3
+128.7s	10	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | index /kaggle/input/notebooks/samarthmishra208/brset-baseline/brset_index.csv | labels candidates ['/kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv']
+129.0s	11	first 5 superset ids: ['img09189', 'img13153', 'img15969', 'img12973', 'img00382']
+164.1s	12	Paper B feature shards 4
+164.4s	13	analysis images 2425 (Paper B: 2425)
+164.4s	14	experiment-B sample 300 {'Canon CR': 176, 'NIKON NF5050': 124} | pilot 50 {'Canon CR': 31, 'NIKON NF5050': 19}
+198.3s	15	                           m_rep n_diffs sd_between      m_bio
+198.3s	16	vessel_density          0.001492     435   0.012397   0.002479
+198.3s	17	fractal_dimension        0.00403     432   0.039423   0.007885
+198.3s	18	mean_width               1.52672     423  13.797003   2.759401
+198.3s	19	arteriolar_width        2.530238     425  13.686707   2.737341
+198.3s	20	venular_width           2.763266     423  14.844452    2.96889
+198.3s	21	arteriolar_tortuosity   1.230756     431   2.447984   0.489597
+198.3s	22	venular_tortuosity      0.763594     433   1.326767   0.265353
+198.3s	23	arteriolar_fd           0.006845     435   0.048309   0.009662
+198.3s	24	venular_fd              0.005749     434   0.043561   0.008712
+198.3s	25	crae                    9.462713      88  53.191736  10.638347
+198.3s	26	crve                   11.962912      90  79.029662  15.805932
+198.3s	27	labels file /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv (16266, 34)
+198.3s	28	age available for 181 of 300 | >=70: 48 | <=40: 32
+233.1s	29	pc01_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs']
+268.2s	30	pc04_outputs 2 ['/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard0-gpu/pc04_outputs', '/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard1-gpu/pc04_outputs']
+304.1s	31	pc06_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc06-fullb-analysis-cpu/pc06_outputs']
+341.1s	32	pc07_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc07-g-colour-cpu/pc07_outputs']
+341.1s	33	copies with colour stats 2400 | images 300
+341.1s	34	median appearance change by condition:
+341.1s	35	 cond     E05      E10      E15       EG      EH      LY      MR      NE
+341.1s	36	dL   -5.6143 -10.5282 -14.7337 -10.2343 -0.3050 -3.5869 -9.9485  0.0000
+341.1s	37	dP    0.5133   1.0244   1.5359   0.0030  1.0242 -0.5260 -0.4911  0.0001
+341.6s	38	sensitivity rows 2400 | non-missing deltas: {'vessel_density': 2400, 'fractal_dimension': 2383, 'mean_width': 2357, 'arteriolar_width': 2360, 'venular_width': 2360}
+341.6s	39	originals with colour 2425 of 2425
+341.6s	40	patient_sex codes (BRSET: 1 male, 2 female): {2: 1469, 1: 956}
+341.6s	41	diabetes raw values: {'no': 2039, 'yes': 386}
+341.6s	42	any DR from diabetic_retinopathy : {0.0: 2278, 1.0: 147}
+341.6s	43	comorbidities: top values {'nan': 1213, '0': 431, 'hypertension': 257, 'diabetes, hypertension': 152, 'diabetes': 131, 'diabetes1': 62, 'hypothyroidism': 20, 'hypertension , hypothyroidism': 7}
+341.6s	44	hypertension coded: {nan: 1213, 0.0: 732, 1.0: 480}
+341.6s	45	covariates used ['age10', 'female', 'diabetes', 'any_dr', 'hypertension', 'nikon'] | complete-case originals 1212 of 2425
+378.2s	46	pb02_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pb02v3-segmentation-full-save-gpu/pb02_outputs']
+380.7s	47	experiment-B images with features and crop info 300
+380.7s	48	
+380.7s	49	crop-scale ratio copy/P0 by condition (mean [95% CI], share != 1):
+380.7s	50	  E05: mean ratio - 1 = -0.00033 [-0.00084, +0.00008] | share != 1 0.557
+380.7s	51	  E10: mean ratio - 1 = +0.00001 [-0.00055, +0.00067] | share != 1 0.643
+380.9s	52	  E15: mean ratio - 1 = +0.00006 [-0.00051, +0.00069] | share != 1 0.697
+380.9s	53	  EG: mean ratio - 1 = -0.00098 [-0.00171, -0.00029] | share != 1 0.723
+380.9s	54	  EH: mean ratio - 1 = +0.00097 [+0.00021, +0.00177] | share != 1 0.667
+380.9s	55	  LY: mean ratio - 1 = -0.00051 [-0.00100, -0.00007] | share != 1 0.637
+381.2s	56	  MR: mean ratio - 1 = -0.00113 [-0.00183, -0.00042] | share != 1 0.783
+381.2s	57	  NE: mean ratio - 1 = +0.00001 [-0.00063, +0.00059] | share != 1 0.430
+385.7s	58	
+385.7s	59	===== experiment B, widths as reported vs scale-corrected (image bootstrap 2,000, seed 11; Holm across 5 primary targets) =====
+385.7s	60	cond           target         version   n  mean_delta      lo      hi  p_boot  p_holm  m_rep  delta_sd_between        class
+385.7s	61	 E05       mean_width     as reported 294     -0.0459 -0.1435  0.0628   0.392   0.392 1.5267           -0.0033       robust
+385.7s	62	 E05       mean_width scale-corrected 294     -0.0001 -0.0962  0.1067   0.998   0.998 1.5267           -0.0000       robust
+385.7s	63	 E05 arteriolar_width     as reported 295     -1.2240 -1.4872 -0.9833   0.000   0.000 2.5302           -0.0894       robust
+385.7s	64	 E05 arteriolar_width scale-corrected 295     -1.1859 -1.4398 -0.9516   0.000   0.000 2.5302           -0.0866       robust
+385.7s	65	 E05    venular_width     as reported 295     -2.1563 -2.3770 -1.9291   0.000   0.000 2.7633           -0.1453       robust
+385.7s	66	 E05    venular_width scale-corrected 295     -2.1127 -2.3302 -1.8946   0.000   0.000 2.7633           -0.1423       robust
+385.7s	67	 E10       mean_width     as reported 294      0.1195  0.0201  0.2193   0.016   0.016 1.5267            0.0087       robust
+385.7s	68	 E10       mean_width scale-corrected 294      0.1266  0.0285  0.2248   0.007   0.007 1.5267            0.0092       robust
+385.7s	69	 E10 arteriolar_width     as reported 295     -2.9921 -3.3764 -2.6436   0.000   0.000 2.5302           -0.2186    sensitive
+385.7s	70	 E10 arteriolar_width scale-corrected 295     -2.9890 -3.3704 -2.6391   0.000   0.000 2.5302           -0.2184    sensitive
+385.7s	71	 E10    venular_width     as reported 295     -4.7152 -5.1251 -4.2676   0.000   0.000 2.7633           -0.3176    sensitive
+385.7s	72	 E10    venular_width scale-corrected 295     -4.7119 -5.1174 -4.2802   0.000   0.000 2.7633           -0.3174    sensitive
+385.7s	73	 E15       mean_width     as reported 295      0.1884  0.0741  0.3054   0.000   0.000 1.5267            0.0137       robust
+385.7s	74	 E15       mean_width scale-corrected 295      0.1861  0.0793  0.2956   0.000   0.000 1.5267            0.0135       robust
+385.7s	75	 E15 arteriolar_width     as reported 295     -4.0363 -4.5829 -3.5092   0.000   0.000 2.5302           -0.2949    sensitive
+385.7s	76	 E15 arteriolar_width scale-corrected 295     -4.0403 -4.5809 -3.5195   0.000   0.000 2.5302           -0.2952    sensitive
+385.7s	77	 E15    venular_width     as reported 295     -6.8963 -7.5304 -6.2365   0.000   0.000 2.7633           -0.4646    sensitive
+385.7s	78	 E15    venular_width scale-corrected 295     -6.9016 -7.5302 -6.2447   0.000   0.000 2.7633           -0.4649    sensitive
+385.7s	79	  EG       mean_width     as reported 295     -0.3146 -0.4578 -0.1573   0.001   0.001 1.5267           -0.0228       robust
+385.7s	80	  EG       mean_width scale-corrected 295     -0.1940 -0.3308 -0.0318   0.022   0.022 1.5267           -0.0141       robust
+385.7s	81	  EG arteriolar_width     as reported 295     -5.0578 -5.3352 -4.7730   0.000   0.000 2.5302           -0.3695    sensitive
+385.7s	82	  EG arteriolar_width scale-corrected 295     -4.9564 -5.2223 -4.6808   0.000   0.000 2.5302           -0.3621    sensitive
+385.7s	83	  EG    venular_width     as reported 295     -5.8479 -6.1648 -5.5063   0.000   0.000 2.7633           -0.3939    sensitive
+385.7s	84	  EG    venular_width scale-corrected 295     -5.7334 -6.0492 -5.4001   0.000   0.000 2.7633           -0.3862    sensitive
+385.7s	85	  EH       mean_width     as reported 294      0.1400  0.0277  0.2560   0.013   0.013 1.5267            0.0101       robust
+385.7s	86	  EH       mean_width scale-corrected 294      0.0355 -0.0525  0.1302   0.414   0.414 1.5267            0.0026       robust
+385.7s	87	  EH arteriolar_width     as reported 295      2.9910  2.5532  3.3959   0.000   0.000 2.5302            0.2185    sensitive
+385.7s	88	  EH arteriolar_width scale-corrected 295      2.8879  2.4621  3.2800   0.000   0.000 2.5302            0.2110    sensitive
+385.7s	89	  EH    venular_width     as reported 295      2.7855  2.3471  3.2640   0.000   0.000 2.7633            0.1876    sensitive
+385.7s	90	  EH    venular_width scale-corrected 295      2.6657  2.2487  3.1180   0.000   0.000 2.7633            0.1796 inconclusive
+385.7s	91	  LY       mean_width     as reported 295     -0.5202 -0.6264 -0.4107   0.000   0.000 1.5267           -0.0377       robust
+385.7s	92	  LY       mean_width scale-corrected 295     -0.4581 -0.5684 -0.3432   0.000   0.000 1.5267           -0.0332       robust
+385.7s	93	  LY arteriolar_width     as reported 295     -2.7192 -2.9782 -2.4623   0.000   0.000 2.5302           -0.1987    sensitive
+385.7s	94	  LY arteriolar_width scale-corrected 295     -2.6634 -2.9170 -2.4110   0.000   0.000 2.5302           -0.1946    sensitive
+385.7s	95	  LY    venular_width     as reported 295     -2.7567 -3.0149 -2.4932   0.000   0.000 2.7633           -0.1857 inconclusive
+385.7s	96	  LY    venular_width scale-corrected 295     -2.6931 -2.9413 -2.4294   0.000   0.000 2.7633           -0.1814 inconclusive
+385.7s	97	  MR       mean_width     as reported 295     -0.7448 -0.8971 -0.5855   0.000   0.000 1.5267           -0.0540       robust
+385.7s	98	  MR       mean_width scale-corrected 295     -0.6102 -0.7569 -0.4514   0.000   0.000 1.5267           -0.0442       robust
+385.7s	99	  MR arteriolar_width     as reported 295     -6.0296 -6.3478 -5.7035   0.000   0.000 2.5302           -0.4405    sensitive
+385.7s	100	  MR arteriolar_width scale-corrected 295     -5.9127 -6.2176 -5.5858   0.000   0.000 2.5302           -0.4320    sensitive
+385.7s	101	  MR    venular_width     as reported 295     -6.3127 -6.7376 -5.8985   0.000   0.000 2.7633           -0.4253    sensitive
+385.7s	102	  MR    venular_width scale-corrected 295     -6.1812 -6.6011 -5.7807   0.000   0.000 2.7633           -0.4164    sensitive
+385.7s	103	  NE       mean_width     as reported 295      0.0105 -0.0541  0.0771   0.786   1.000 1.5267            0.0008       robust
+385.7s	104	  NE       mean_width scale-corrected 295      0.0139 -0.0468  0.0778   0.663   1.000 1.5267            0.0010       robust
+385.7s	105	  NE arteriolar_width     as reported 295      0.0386 -0.0533  0.1297   0.400   1.000 2.5302            0.0028       robust
+385.7s	106	  NE arteriolar_width scale-corrected 295      0.0422 -0.0439  0.1356   0.329   1.000 2.5302            0.0031       robust
+385.7s	107	  NE    venular_width     as reported 295     -0.0247 -0.1366  0.0765   0.618   1.000 2.7633           -0.0017       robust
+385.7s	108	  NE    venular_width scale-corrected 295     -0.0251 -0.1156  0.0644   0.546   1.000 2.7633           -0.0017       robust
+386.0s	109	as reported: H-bin True | H-AV True | H-pig 1.139 [1.030, 1.236]
+386.2s	110	scale-corrected: H-bin True | H-AV True | H-pig 1.125 [1.018, 1.223]
+386.2s	111	dose slope per 0.5x step (as reported): {'arteriolar_width': -1.406, 'venular_width': -2.37}
+386.2s	112	dose slope per 0.5x step (scale-corrected): {'arteriolar_width': -1.427, 'venular_width': -2.394}
+386.2s	113	cell 3 minutes 6.2
+386.3s	114	originals with Scale_resolution 2425 of 2425
+386.3s	115	targets in 912-grid units: ['mean_width', 'arteriolar_width', 'venular_width'] | mean original width (912 units): {'mean_width': 5.0862, 'arteriolar_width': 4.6563, 'venular_width': 5.2002}
+387.1s	116	Traceback (most recent call last):
+387.1s	117	  File "<string>", line 1, in <module>
+387.1s	118	    import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+387.1s	119	                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+387.1s	120	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 131, in execute_notebook
+387.1s	121	    raise_for_execution_errors(nb, output_path)
+387.1s	122	    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+387.1s	123	  File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+387.1s	124	    raise error
+387.1s	125	papermill.exceptions.PapermillExecutionError: 
+387.1s	126	---------------------------------------------------------------------------
+387.1s	127	Exception encountered at "In [4]":
+387.1s	128	---------------------------------------------------------------------------
+387.1s	129	KeyError                                  Traceback (most recent call last)
+387.1s	130	/usr/local/lib/python3.13/dist-packages/pandas/core/indexes/base.py in get_loc(self, key)
+387.1s	131	   3811         try:
+387.1s	132	-> 3812             return self._engine.get_loc(casted_key)
+387.1s	133	   3813         except KeyError as err:
+387.1s	134	
+387.1s	135	pandas/_libs/index.pyx in pandas._libs.index.IndexEngine.get_loc()
+387.1s	136	
+387.1s	137	pandas/_libs/index.pyx in pandas._libs.index.IndexEngine.get_loc()
+387.1s	138	
+387.1s	139	pandas/_libs/hashtable_class_helper.pxi in pandas._libs.hashtable.PyObjectHashTable.get_item()
+387.1s	140	
+387.1s	141	pandas/_libs/hashtable_class_helper.pxi in pandas._libs.hashtable.PyObjectHashTable.get_item()
+387.1s	142	
+387.1s	143	KeyError: 'arteriolar_tortuosity'
+387.1s	144	
+387.1s	145	The above exception was the direct cause of the following exception:
+387.1s	146	
+387.1s	147	KeyError                                  Traceback (most recent call last)
+387.1s	148	/tmp/ipykernel_16/3727436218.py in <cell line: 0>()
+387.1s	149	      6     Y[k] = bnd(Yo[k], k).values / SRO
+387.1s	150	      7 PRIMK = WK; print('targets in 912-grid units:', PRIMK, '| mean original width (912 units):', {k: round(float(np.nanmean(Y[k])), 4) for k in WK})
+387.1s	151	----> 8 MARG = {k: {**MARG[k], 'm_rep': MARG[k]['m_rep']/float(np.nanmedian(SRO)), 'sd_between': float(np.nanstd(Y[k]))} for k in MARG}
+387.1s	152	      9 print('note: m_rep and sd_between rescaled to 912 units for the printed ratios only (m_rep / median Scale_resolution; SD of the 912-unit widths)')
+387.1s	153	     10 
+387.1s	154	
+387.1s	155	/usr/local/lib/python3.13/dist-packages/pandas/core/frame.py in __getitem__(self, key)
+387.1s	156	   4111             if self.columns.nlevels > 1:
+387.1s	157	   4112                 return self._getitem_multilevel(key)
+387.1s	158	-> 4113             indexer = self.columns.get_loc(key)
+387.1s	159	   4114             if is_integer(indexer):
+387.1s	160	   4115                 indexer = [indexer]
+387.1s	161	
+387.1s	162	/usr/local/lib/python3.13/dist-packages/pandas/core/indexes/base.py in get_loc(self, key)
+387.1s	163	   3817             ):
+387.1s	164	   3818                 raise InvalidIndexError(key)
+387.1s	165	-> 3819             raise KeyError(key) from err
+387.1s	166	   3820         except TypeError:
+387.1s	167	   3821             # If we have a listlike key, _check_indexing_error will raise
+387.1s	168	
+387.1s	169	KeyError: 'arteriolar_tortuosity'
+387.1s	170	
+390.3s	171	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+390.3s	172	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+390.5s	173	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+390.5s	174	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+391.4s	175	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+391.6s	176	[NbConvertApp] Writing 49340 bytes to __notebook__.ipynb
+395.3s	177	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+396.2s	178	[NbConvertApp] Writing 465843 bytes to __results__.html
