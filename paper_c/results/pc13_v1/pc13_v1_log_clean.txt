@@ -1,0 +1,491 @@
+9.0s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.0s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.0s	3	0.00s - to python to disable frozen modules.
+9.0s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.6s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.6s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.6s	7	0.00s - to python to disable frozen modules.
+9.6s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.0s	9	python 3.13.18 | numpy 2.1.3 | pandas 2.3.3
+124.2s	10	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | index /kaggle/input/notebooks/samarthmishra208/brset-baseline/brset_index.csv | labels candidates ['/kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv']
+124.5s	11	first 5 superset ids: ['img09189', 'img13153', 'img15969', 'img12973', 'img00382']
+159.4s	12	Paper B feature shards 4
+159.7s	13	analysis images 2425 (Paper B: 2425)
+159.7s	14	experiment-B sample 300 {'Canon CR': 176, 'NIKON NF5050': 124} | pilot 50 {'Canon CR': 31, 'NIKON NF5050': 19}
+194.3s	15	                           m_rep n_diffs sd_between      m_bio
+194.3s	16	vessel_density          0.001492     435   0.012397   0.002479
+194.3s	17	fractal_dimension        0.00403     432   0.039423   0.007885
+194.3s	18	mean_width               1.52672     423  13.797003   2.759401
+194.3s	19	arteriolar_width        2.530238     425  13.686707   2.737341
+194.3s	20	venular_width           2.763266     423  14.844452    2.96889
+194.3s	21	arteriolar_tortuosity   1.230756     431   2.447984   0.489597
+194.3s	22	venular_tortuosity      0.763594     433   1.326767   0.265353
+194.3s	23	arteriolar_fd           0.006845     435   0.048309   0.009662
+194.3s	24	venular_fd              0.005749     434   0.043561   0.008712
+194.3s	25	crae                    9.462713      88  53.191736  10.638347
+194.3s	26	crve                   11.962912      90  79.029662  15.805932
+194.3s	27	labels file /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv (16266, 34)
+194.3s	28	age available for 181 of 300 | >=70: 48 | <=40: 32
+229.2s	29	pc01_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs']
+263.8s	30	pc04_outputs 2 ['/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard0-gpu/pc04_outputs', '/kaggle/input/notebooks/samarthmishra208/pc04-fullb-shard1-gpu/pc04_outputs']
+298.4s	31	pc06_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc06-fullb-analysis-cpu/pc06_outputs']
+333.3s	32	pc07_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc07-g-colour-cpu/pc07_outputs']
+333.5s	33	copies with colour stats 2400 | images 300
+333.5s	34	median appearance change by condition:
+333.5s	35	 cond     E05      E10      E15       EG      EH      LY      MR      NE
+333.5s	36	dL   -5.6143 -10.5282 -14.7337 -10.2343 -0.3050 -3.5869 -9.9485  0.0000
+333.5s	37	dP    0.5133   1.0244   1.5359   0.0030  1.0242 -0.5260 -0.4911  0.0001
+333.7s	38	sensitivity rows 2400 | non-missing deltas: {'vessel_density': 2400, 'fractal_dimension': 2383, 'mean_width': 2357, 'arteriolar_width': 2360, 'venular_width': 2360}
+333.7s	39	originals with colour 2425 of 2425
+333.7s	40	patient_sex codes (BRSET: 1 male, 2 female): {2: 1469, 1: 956}
+333.7s	41	diabetes raw values: {'no': 2039, 'yes': 386}
+333.7s	42	any DR from diabetic_retinopathy : {0.0: 2278, 1.0: 147}
+333.7s	43	comorbidities: top values {'nan': 1213, '0': 431, 'hypertension': 257, 'diabetes, hypertension': 152, 'diabetes': 131, 'diabetes1': 62, 'hypothyroidism': 20, 'hypertension , hypothyroidism': 7}
+333.7s	44	hypertension coded: {nan: 1213, 0.0: 732, 1.0: 480}
+333.7s	45	covariates used ['age10', 'female', 'diabetes', 'any_dr', 'hypertension', 'nikon'] | complete-case originals 1212 of 2425
+501.8s	46	PC13 exclusion: 951x874 images 63 | in the experiment-B sample 4 | complete-case originals before 1212 | complete cases among them 63
+501.8s	47	after exclusion: sensitivity rows 2368 | originals with target values {'vessel_density': 2361, 'fractal_dimension': 2354, 'mean_width': 2359, 'arteriolar_width': 2361, 'venular_width': 2361}
+507.8s	48	vessel_density done 8.3 min
+513.7s	49	fractal_dimension done 8.4 min
+519.7s	50	mean_width done 8.5 min
+525.8s	51	arteriolar_width done 8.6 min
+531.8s	52	venular_width done 8.7 min
+531.9s	53	
+531.9s	54	===== empirical biomarker-specific lightness transfer (lambda = observed adjusted L* slope / experimental b_L; clipped to [0, 1]; 95% CI) =====
+531.9s	55	            target  lambda_emp_unclipped  lambda_emp  lambda_lo  lambda_hi  share_reps_clipped_at_0
+531.9s	56	   vessel_density               10.8929      1.0000        1.0     1.0000                   0.0000
+531.9s	57	fractal_dimension                8.6894      1.0000        1.0     1.0000                   0.0000
+531.9s	58	       mean_width               -8.0012      0.0000        0.0     0.0000                   0.9985
+531.9s	59	 arteriolar_width               -0.1416      0.0000        0.0     0.0189                   0.9545
+531.9s	60	    venular_width                0.0857      0.0857        0.0     0.2408                   0.1545
+531.9s	61	
+531.9s	62	===== scenarios (POST HOC except full transfer = pre-registered PC08) =====
+531.9s	63	            target    covariate                            scenario  lambda    beta      lo      hi  change  change_lo  change_hi  change_pct_of_raw  change_in_m_rep  ci_excl_0
+531.9s	64	   vessel_density        age10                       no correction     NaN -0.0025 -0.0030 -0.0020  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	65	   vessel_density        age10                            hue only  0.0000 -0.0024 -0.0029 -0.0020  0.0000     0.0000     0.0001             1.7659           0.0295       True
+531.9s	66	   vessel_density        age10               partial transfer 0.04  0.0400 -0.0025 -0.0029 -0.0020  0.0000     0.0000     0.0001             1.6807           0.0281       True
+531.9s	67	   vessel_density        age10               partial transfer 0.10  0.1000 -0.0025 -0.0029 -0.0020  0.0000     0.0000     0.0001             1.5528           0.0260       True
+531.9s	68	   vessel_density        age10               partial transfer 0.20  0.2000 -0.0025 -0.0029 -0.0020  0.0000     0.0000     0.0000             1.3397           0.0224       True
+531.9s	69	   vessel_density        age10      full transfer (pre-registered)  1.0000 -0.0025 -0.0030 -0.0020 -0.0000    -0.0000     0.0000            -0.3650          -0.0061       True
+531.9s	70	   vessel_density        age10 empirical biomarker-specific lambda  1.0000 -0.0025 -0.0030 -0.0020 -0.0000    -0.0000     0.0000            -0.3650          -0.0061       True
+531.9s	71	   vessel_density       female                       no correction     NaN -0.0010 -0.0024  0.0005  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	72	   vessel_density       female                            hue only  0.0000 -0.0009 -0.0024  0.0005  0.0000    -0.0000     0.0001             2.9634           0.0192      False
+531.9s	73	   vessel_density       female               partial transfer 0.04  0.0400 -0.0009 -0.0024  0.0005  0.0000    -0.0000     0.0001             2.8538           0.0185      False
+531.9s	74	   vessel_density       female               partial transfer 0.10  0.1000 -0.0009 -0.0024  0.0005  0.0000    -0.0000     0.0001             2.6895           0.0174      False
+531.9s	75	   vessel_density       female               partial transfer 0.20  0.2000 -0.0009 -0.0024  0.0005  0.0000    -0.0000     0.0001             2.4156           0.0157      False
+531.9s	76	   vessel_density       female      full transfer (pre-registered)  1.0000 -0.0010 -0.0024  0.0005  0.0000    -0.0000     0.0000             0.2245           0.0015      False
+531.9s	77	   vessel_density       female empirical biomarker-specific lambda  1.0000 -0.0010 -0.0024  0.0005  0.0000    -0.0000     0.0000             0.2245           0.0015      False
+531.9s	78	   vessel_density     diabetes                       no correction     NaN -0.0005 -0.0021  0.0011  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	79	   vessel_density     diabetes                            hue only  0.0000 -0.0005 -0.0020  0.0011  0.0000    -0.0000     0.0001             8.0239           0.0286      False
+531.9s	80	   vessel_density     diabetes               partial transfer 0.04  0.0400 -0.0005 -0.0020  0.0011  0.0000    -0.0000     0.0001             8.1484           0.0290      False
+531.9s	81	   vessel_density     diabetes               partial transfer 0.10  0.1000 -0.0005 -0.0020  0.0011  0.0000    -0.0000     0.0001             8.3351           0.0297      False
+531.9s	82	   vessel_density     diabetes               partial transfer 0.20  0.2000 -0.0005 -0.0020  0.0011  0.0000    -0.0000     0.0001             8.6464           0.0308      False
+531.9s	83	   vessel_density     diabetes      full transfer (pre-registered)  1.0000 -0.0005 -0.0020  0.0012  0.0001     0.0000     0.0001            11.1361           0.0396      False
+531.9s	84	   vessel_density     diabetes empirical biomarker-specific lambda  1.0000 -0.0005 -0.0020  0.0012  0.0001     0.0000     0.0001            11.1361           0.0396      False
+531.9s	85	   vessel_density       any_dr                       no correction     NaN -0.0064 -0.0096 -0.0031  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	86	   vessel_density       any_dr                            hue only  0.0000 -0.0063 -0.0095 -0.0030  0.0001     0.0000     0.0002             1.6959           0.0724       True
+531.9s	87	   vessel_density       any_dr               partial transfer 0.04  0.0400 -0.0063 -0.0095 -0.0030  0.0001     0.0000     0.0002             1.6770           0.0716       True
+531.9s	88	   vessel_density       any_dr               partial transfer 0.10  0.1000 -0.0063 -0.0095 -0.0030  0.0001     0.0000     0.0002             1.6487           0.0704       True
+531.9s	89	   vessel_density       any_dr               partial transfer 0.20  0.2000 -0.0063 -0.0095 -0.0030  0.0001     0.0000     0.0002             1.6015           0.0683       True
+531.9s	90	   vessel_density       any_dr      full transfer (pre-registered)  1.0000 -0.0063 -0.0095 -0.0030  0.0001    -0.0000     0.0002             1.2242           0.0522       True
+531.9s	91	   vessel_density       any_dr empirical biomarker-specific lambda  1.0000 -0.0063 -0.0095 -0.0030  0.0001    -0.0000     0.0002             1.2242           0.0522       True
+531.9s	92	   vessel_density hypertension                       no correction     NaN -0.0010 -0.0025  0.0005  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	93	   vessel_density hypertension                            hue only  0.0000 -0.0010 -0.0025  0.0005  0.0000    -0.0000     0.0001             1.1230           0.0077      False
+531.9s	94	   vessel_density hypertension               partial transfer 0.04  0.0400 -0.0010 -0.0025  0.0005  0.0000    -0.0000     0.0001             1.1827           0.0081      False
+531.9s	95	   vessel_density hypertension               partial transfer 0.10  0.1000 -0.0010 -0.0025  0.0005  0.0000    -0.0000     0.0001             1.2721           0.0087      False
+531.9s	96	   vessel_density hypertension               partial transfer 0.20  0.2000 -0.0010 -0.0025  0.0005  0.0000    -0.0000     0.0001             1.4213           0.0097      False
+531.9s	97	   vessel_density hypertension      full transfer (pre-registered)  1.0000 -0.0010 -0.0025  0.0005  0.0000    -0.0000     0.0001             2.6142           0.0179      False
+531.9s	98	   vessel_density hypertension empirical biomarker-specific lambda  1.0000 -0.0010 -0.0025  0.0005  0.0000    -0.0000     0.0001             2.6142           0.0179      False
+531.9s	99	   vessel_density        nikon                       no correction     NaN -0.0011 -0.0055  0.0033  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	100	   vessel_density        nikon                            hue only  0.0000 -0.0013 -0.0057  0.0031 -0.0002    -0.0003    -0.0001           -17.0728          -0.1272      False
+531.9s	101	   vessel_density        nikon               partial transfer 0.04  0.0400 -0.0013 -0.0057  0.0031 -0.0002    -0.0003    -0.0001           -17.9688          -0.1339      False
+531.9s	102	   vessel_density        nikon               partial transfer 0.10  0.1000 -0.0013 -0.0057  0.0031 -0.0002    -0.0003    -0.0001           -19.3128          -0.1439      False
+531.9s	103	   vessel_density        nikon               partial transfer 0.20  0.2000 -0.0014 -0.0058  0.0031 -0.0002    -0.0004    -0.0001           -21.5527          -0.1606      False
+531.9s	104	   vessel_density        nikon      full transfer (pre-registered)  1.0000 -0.0016 -0.0060  0.0028 -0.0004    -0.0007    -0.0002           -39.4725          -0.2941      False
+531.9s	105	   vessel_density        nikon empirical biomarker-specific lambda  1.0000 -0.0016 -0.0060  0.0028 -0.0004    -0.0007    -0.0002           -39.4725          -0.2941      False
+531.9s	106	fractal_dimension        age10                       no correction     NaN -0.0087 -0.0101 -0.0072  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	107	fractal_dimension        age10                            hue only  0.0000 -0.0086 -0.0100 -0.0072  0.0001     0.0000     0.0001             0.7853           0.0169       True
+531.9s	108	fractal_dimension        age10               partial transfer 0.04  0.0400 -0.0086 -0.0100 -0.0072  0.0001     0.0000     0.0001             0.7203           0.0155       True
+531.9s	109	fractal_dimension        age10               partial transfer 0.10  0.1000 -0.0086 -0.0100 -0.0072  0.0001     0.0000     0.0001             0.6227           0.0134       True
+531.9s	110	fractal_dimension        age10               partial transfer 0.20  0.2000 -0.0086 -0.0100 -0.0072  0.0000     0.0000     0.0001             0.4602           0.0099       True
+531.9s	111	fractal_dimension        age10      full transfer (pre-registered)  1.0000 -0.0087 -0.0102 -0.0073 -0.0001    -0.0001    -0.0000            -0.8403          -0.0181       True
+531.9s	112	fractal_dimension        age10 empirical biomarker-specific lambda  1.0000 -0.0087 -0.0102 -0.0073 -0.0001    -0.0001    -0.0000            -0.8403          -0.0181       True
+531.9s	113	fractal_dimension       female                       no correction     NaN -0.0088 -0.0132 -0.0044  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	114	fractal_dimension       female                            hue only  0.0000 -0.0088 -0.0132 -0.0043  0.0000    -0.0000     0.0001             0.4862           0.0106       True
+531.9s	115	fractal_dimension       female               partial transfer 0.04  0.0400 -0.0088 -0.0132 -0.0043  0.0000    -0.0000     0.0001             0.4553           0.0100       True
+531.9s	116	fractal_dimension       female               partial transfer 0.10  0.1000 -0.0088 -0.0132 -0.0043  0.0000    -0.0000     0.0001             0.4089           0.0089       True
+531.9s	117	fractal_dimension       female               partial transfer 0.20  0.2000 -0.0088 -0.0132 -0.0043  0.0000    -0.0000     0.0001             0.3315           0.0072       True
+531.9s	118	fractal_dimension       female      full transfer (pre-registered)  1.0000 -0.0088 -0.0133 -0.0044 -0.0000    -0.0001     0.0001            -0.2876          -0.0063       True
+531.9s	119	fractal_dimension       female empirical biomarker-specific lambda  1.0000 -0.0088 -0.0133 -0.0044 -0.0000    -0.0001     0.0001            -0.2876          -0.0063       True
+531.9s	120	fractal_dimension     diabetes                       no correction     NaN -0.0048 -0.0102  0.0009  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	121	fractal_dimension     diabetes                            hue only  0.0000 -0.0047 -0.0101  0.0009  0.0001    -0.0000     0.0002             1.3619           0.0161      False
+531.9s	122	fractal_dimension     diabetes               partial transfer 0.04  0.0400 -0.0047 -0.0101  0.0009  0.0001    -0.0000     0.0002             1.3994           0.0165      False
+531.9s	123	fractal_dimension     diabetes               partial transfer 0.10  0.1000 -0.0047 -0.0101  0.0009  0.0001    -0.0000     0.0002             1.4557           0.0172      False
+531.9s	124	fractal_dimension     diabetes               partial transfer 0.20  0.2000 -0.0047 -0.0101  0.0009  0.0001    -0.0000     0.0002             1.5495           0.0183      False
+531.9s	125	fractal_dimension     diabetes      full transfer (pre-registered)  1.0000 -0.0046 -0.0101  0.0009  0.0001     0.0000     0.0002             2.3000           0.0271      False
+531.9s	126	fractal_dimension     diabetes empirical biomarker-specific lambda  1.0000 -0.0046 -0.0101  0.0009  0.0001     0.0000     0.0002             2.3000           0.0271      False
+531.9s	127	fractal_dimension       any_dr                       no correction     NaN -0.0256 -0.0367 -0.0152  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	128	fractal_dimension       any_dr                            hue only  0.0000 -0.0254 -0.0365 -0.0150  0.0002     0.0000     0.0003             0.6468           0.0411       True
+531.9s	129	fractal_dimension       any_dr               partial transfer 0.04  0.0400 -0.0254 -0.0365 -0.0150  0.0002     0.0000     0.0003             0.6345           0.0403       True
+531.9s	130	fractal_dimension       any_dr               partial transfer 0.10  0.1000 -0.0254 -0.0366 -0.0150  0.0002     0.0000     0.0003             0.6160           0.0391       True
+531.9s	131	fractal_dimension       any_dr               partial transfer 0.20  0.2000 -0.0254 -0.0366 -0.0151  0.0001     0.0000     0.0003             0.5852           0.0372       True
+531.9s	132	fractal_dimension       any_dr      full transfer (pre-registered)  1.0000 -0.0255 -0.0366 -0.0152  0.0001    -0.0001     0.0003             0.3388           0.0215       True
+531.9s	133	fractal_dimension       any_dr empirical biomarker-specific lambda  1.0000 -0.0255 -0.0366 -0.0152  0.0001    -0.0001     0.0003             0.3388           0.0215       True
+531.9s	134	fractal_dimension hypertension                       no correction     NaN -0.0038 -0.0085  0.0010  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	135	fractal_dimension hypertension                            hue only  0.0000 -0.0038 -0.0085  0.0010  0.0000    -0.0000     0.0001             0.4323           0.0041      False
+531.9s	136	fractal_dimension hypertension               partial transfer 0.04  0.0400 -0.0038 -0.0085  0.0010  0.0000    -0.0000     0.0001             0.4761           0.0045      False
+531.9s	137	fractal_dimension hypertension               partial transfer 0.10  0.1000 -0.0038 -0.0085  0.0010  0.0000    -0.0000     0.0001             0.5417           0.0051      False
+531.9s	138	fractal_dimension hypertension               partial transfer 0.20  0.2000 -0.0038 -0.0085  0.0010  0.0000    -0.0000     0.0001             0.6511           0.0062      False
+531.9s	139	fractal_dimension hypertension      full transfer (pre-registered)  1.0000 -0.0038 -0.0084  0.0011  0.0001    -0.0000     0.0002             1.5263           0.0144      False
+531.9s	140	fractal_dimension hypertension empirical biomarker-specific lambda  1.0000 -0.0038 -0.0084  0.0011  0.0001    -0.0000     0.0002             1.5263           0.0144      False
+531.9s	141	fractal_dimension        nikon                       no correction     NaN -0.0120 -0.0259  0.0019  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	142	fractal_dimension        nikon                            hue only  0.0000 -0.0123 -0.0262  0.0017 -0.0003    -0.0005    -0.0001            -2.4351          -0.0724      False
+531.9s	143	fractal_dimension        nikon               partial transfer 0.04  0.0400 -0.0123 -0.0263  0.0017 -0.0003    -0.0005    -0.0001            -2.6542          -0.0790      False
+531.9s	144	fractal_dimension        nikon               partial transfer 0.10  0.1000 -0.0123 -0.0263  0.0016 -0.0004    -0.0006    -0.0001            -2.9830          -0.0887      False
+531.9s	145	fractal_dimension        nikon               partial transfer 0.20  0.2000 -0.0124 -0.0263  0.0015 -0.0004    -0.0007    -0.0002            -3.5308          -0.1050      False
+531.9s	146	fractal_dimension        nikon      full transfer (pre-registered)  1.0000 -0.0129 -0.0267  0.0010 -0.0009    -0.0015    -0.0005            -7.9138          -0.2354      False
+531.9s	147	fractal_dimension        nikon empirical biomarker-specific lambda  1.0000 -0.0129 -0.0267  0.0010 -0.0009    -0.0015    -0.0005            -7.9138          -0.2354      False
+531.9s	148	       mean_width        age10                       no correction     NaN  0.4447 -0.1480  1.0490  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	149	       mean_width        age10                            hue only  0.0000  0.4885 -0.1010  1.0889  0.0438     0.0298     0.0582             9.8523           0.0287      False
+531.9s	150	       mean_width        age10               partial transfer 0.04  0.0400  0.4872 -0.1025  1.0873  0.0424     0.0285     0.0568             9.5416           0.0278      False
+531.9s	151	       mean_width        age10               partial transfer 0.10  0.1000  0.4851 -0.1048  1.0850  0.0404     0.0265     0.0547             9.0754           0.0264      False
+531.9s	152	       mean_width        age10               partial transfer 0.20  0.2000  0.4816 -0.1083  1.0811  0.0369     0.0232     0.0514             8.2985           0.0242      False
+531.9s	153	       mean_width        age10      full transfer (pre-registered)  1.0000  0.4540 -0.1339  1.0560  0.0093    -0.0096     0.0285             2.0832           0.0061      False
+531.9s	154	       mean_width        age10 empirical biomarker-specific lambda  0.0000  0.4885 -0.1010  1.0889  0.0438     0.0297     0.0582             9.8523           0.0287      False
+531.9s	155	       mean_width       female                       no correction     NaN  3.0019  1.0607  4.7604  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	156	       mean_width       female                            hue only  0.0000  3.0311  1.1074  4.7768  0.0292    -0.0111     0.0692             0.9723           0.0191       True
+531.9s	157	       mean_width       female               partial transfer 0.04  0.0400  3.0304  1.1072  4.7763  0.0285    -0.0116     0.0686             0.9498           0.0187       True
+531.9s	158	       mean_width       female               partial transfer 0.10  0.1000  3.0294  1.1068  4.7754  0.0275    -0.0127     0.0677             0.9162           0.0180       True
+531.9s	159	       mean_width       female               partial transfer 0.20  0.2000  3.0277  1.1063  4.7739  0.0258    -0.0140     0.0660             0.8601           0.0169       True
+531.9s	160	       mean_width       female      full transfer (pre-registered)  1.0000  3.0142  1.0947  4.7615  0.0124    -0.0308     0.0535             0.4115           0.0081       True
+531.9s	161	       mean_width       female empirical biomarker-specific lambda  0.0000  3.0311  1.1074  4.7768  0.0292    -0.0111     0.0692             0.9723           0.0191       True
+531.9s	162	       mean_width     diabetes                       no correction     NaN  1.4687 -0.9921  3.9971  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	163	       mean_width     diabetes                            hue only  0.0000  1.5108 -0.9423  4.0097  0.0421    -0.0106     0.0974             2.8674           0.0276      False
+531.9s	164	       mean_width     diabetes               partial transfer 0.04  0.0400  1.5112 -0.9418  4.0098  0.0425    -0.0100     0.0975             2.8956           0.0279      False
+531.9s	165	       mean_width     diabetes               partial transfer 0.10  0.1000  1.5118 -0.9410  4.0099  0.0431    -0.0092     0.0977             2.9380           0.0283      False
+531.9s	166	       mean_width     diabetes               partial transfer 0.20  0.2000  1.5129 -0.9403  4.0101  0.0442    -0.0077     0.0979             3.0085           0.0289      False
+531.9s	167	       mean_width     diabetes      full transfer (pre-registered)  1.0000  1.5212 -0.9347  4.0143  0.0525    -0.0005     0.1081             3.5727           0.0344      False
+531.9s	168	       mean_width     diabetes empirical biomarker-specific lambda  0.0000  1.5108 -0.9423  4.0097  0.0421    -0.0106     0.0974             2.8674           0.0276      False
+531.9s	169	       mean_width       any_dr                       no correction     NaN  0.1172 -3.9169  4.1933  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	170	       mean_width       any_dr                            hue only  0.0000  0.2254 -3.8108  4.2942  0.1082     0.0126     0.2050            92.2766           0.0708      False
+531.9s	171	       mean_width       any_dr               partial transfer 0.04  0.0400  0.2246 -3.8107  4.2936  0.1074     0.0122     0.2048            91.6195           0.0703      False
+531.9s	172	       mean_width       any_dr               partial transfer 0.10  0.1000  0.2235 -3.8106  4.2925  0.1062     0.0109     0.2032            90.6339           0.0696      False
+531.9s	173	       mean_width       any_dr               partial transfer 0.20  0.2000  0.2215 -3.8104  4.2914  0.1043     0.0100     0.2015            88.9912           0.0683      False
+531.9s	174	       mean_width       any_dr      full transfer (pre-registered)  1.0000  0.2061 -3.8210  4.2774  0.0889    -0.0098     0.1901            75.8494           0.0582      False
+531.9s	175	       mean_width       any_dr empirical biomarker-specific lambda  0.0000  0.2254 -3.8108  4.2942  0.1082     0.0126     0.2050            92.2766           0.0708      False
+531.9s	176	       mean_width hypertension                       no correction     NaN  0.5999 -1.3510  2.6568  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	177	       mean_width hypertension                            hue only  0.0000  0.6111 -1.3450  2.6688  0.0112    -0.0286     0.0534             1.8672           0.0073      False
+531.9s	178	       mean_width hypertension               partial transfer 0.04  0.0400  0.6115 -1.3443  2.6689  0.0116    -0.0281     0.0533             1.9320           0.0076      False
+531.9s	179	       mean_width hypertension               partial transfer 0.10  0.1000  0.6121 -1.3432  2.6690  0.0122    -0.0280     0.0535             2.0293           0.0080      False
+531.9s	180	       mean_width hypertension               partial transfer 0.20  0.2000  0.6130 -1.3414  2.6691  0.0131    -0.0269     0.0536             2.1914           0.0086      False
+531.9s	181	       mean_width hypertension      full transfer (pre-registered)  1.0000  0.6208 -1.3272  2.6704  0.0209    -0.0218     0.0660             3.4883           0.0137      False
+531.9s	182	       mean_width hypertension empirical biomarker-specific lambda  0.0000  0.6111 -1.3450  2.6688  0.0112    -0.0286     0.0534             1.8672           0.0073      False
+531.9s	183	       mean_width        nikon                       no correction     NaN  1.6065 -2.5011  5.8105  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	184	       mean_width        nikon                            hue only  0.0000  1.4161 -2.7310  5.6431 -0.1904    -0.3126    -0.0670           -11.8497          -0.1247      False
+531.9s	185	       mean_width        nikon               partial transfer 0.04  0.0400  1.4097 -2.7401  5.6375 -0.1968    -0.3197    -0.0703           -12.2522          -0.1289      False
+531.9s	186	       mean_width        nikon               partial transfer 0.10  0.1000  1.4000 -2.7538  5.6291 -0.2065    -0.3300    -0.0773           -12.8559          -0.1353      False
+531.9s	187	       mean_width        nikon               partial transfer 0.20  0.2000  1.3838 -2.7766  5.6151 -0.2227    -0.3497    -0.0903           -13.8621          -0.1459      False
+531.9s	188	       mean_width        nikon      full transfer (pre-registered)  1.0000  1.2545 -2.9391  5.5024 -0.3520    -0.5299    -0.1733           -21.9117          -0.2306      False
+531.9s	189	       mean_width        nikon empirical biomarker-specific lambda  0.0000  1.4161 -2.7310  5.6431 -0.1904    -0.3126    -0.0670           -11.8497          -0.1247      False
+531.9s	190	 arteriolar_width        age10                       no correction     NaN -0.7633 -1.3209 -0.2111  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	191	 arteriolar_width        age10                            hue only  0.0000 -0.5423 -1.0826  0.0016  0.2211     0.1506     0.2937            28.9603           0.0874      False
+531.9s	192	 arteriolar_width        age10               partial transfer 0.04  0.0400 -0.5785 -1.1240 -0.0399  0.1848     0.1126     0.2587            24.2112           0.0730       True
+531.9s	193	 arteriolar_width        age10               partial transfer 0.10  0.1000 -0.6329 -1.1791 -0.0937  0.1304     0.0589     0.2065            17.0876           0.0515       True
+531.9s	194	 arteriolar_width        age10               partial transfer 0.20  0.2000 -0.7235 -1.2700 -0.1847  0.0398    -0.0348     0.1225             5.2149           0.0157       True
+531.9s	195	 arteriolar_width        age10      full transfer (pre-registered)  1.0000 -1.4485 -2.0046 -0.8809 -0.6852    -0.8505    -0.5146           -89.7668          -0.2708       True
+531.9s	196	 arteriolar_width        age10 empirical biomarker-specific lambda  0.0000 -0.5423 -1.0841  0.0016  0.2211     0.1471     0.2937            28.9603           0.0874      False
+531.9s	197	 arteriolar_width       female                       no correction     NaN  3.3599  1.7449  4.9656  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	198	 arteriolar_width       female                            hue only  0.0000  3.5074  1.9271  5.0857  0.1475    -0.0526     0.3435             4.3909           0.0583       True
+531.9s	199	 arteriolar_width       female               partial transfer 0.04  0.0400  3.4898  1.9149  5.0609  0.1299    -0.0701     0.3263             3.8668           0.0513       True
+531.9s	200	 arteriolar_width       female               partial transfer 0.10  0.1000  3.4634  1.8931  5.0302  0.1035    -0.0955     0.3000             3.0807           0.0409       True
+531.9s	201	 arteriolar_width       female               partial transfer 0.20  0.2000  3.4194  1.8224  4.9809  0.0595    -0.1458     0.2643             1.7705           0.0235       True
+531.9s	202	 arteriolar_width       female      full transfer (pre-registered)  1.0000  3.0672  1.4258  4.7256 -0.2927    -0.7809     0.1707            -8.7113          -0.1157       True
+531.9s	203	 arteriolar_width       female empirical biomarker-specific lambda  0.0000  3.5074  1.9271  5.0857  0.1475    -0.0539     0.3428             4.3909           0.0583       True
+531.9s	204	 arteriolar_width     diabetes                       no correction     NaN  0.9457 -1.0316  2.9837  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	205	 arteriolar_width     diabetes                            hue only  0.0000  1.1592 -0.7463  3.1210  0.2135    -0.0484     0.4795            22.5795           0.0844      False
+531.9s	206	 arteriolar_width     diabetes               partial transfer 0.04  0.0400  1.1702 -0.7419  3.1265  0.2246    -0.0346     0.4842            23.7502           0.0888      False
+531.9s	207	 arteriolar_width     diabetes               partial transfer 0.10  0.1000  1.1869 -0.7255  3.1649  0.2412    -0.0114     0.5014            25.5062           0.0953      False
+531.9s	208	 arteriolar_width     diabetes               partial transfer 0.20  0.2000  1.2145 -0.7181  3.1971  0.2689     0.0015     0.5336            28.4330           0.1063      False
+531.9s	209	 arteriolar_width     diabetes      full transfer (pre-registered)  1.0000  1.4359 -0.5670  3.4911  0.4903    -0.0981     1.0169            51.8470           0.1938      False
+531.9s	210	 arteriolar_width     diabetes empirical biomarker-specific lambda  0.0000  1.1592 -0.7463  3.1210  0.2135    -0.0484     0.4795            22.5795           0.0844      False
+531.9s	211	 arteriolar_width       any_dr                       no correction     NaN -1.3684 -4.6183  1.9609  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	212	 arteriolar_width       any_dr                            hue only  0.0000 -0.8239 -4.0731  2.4871  0.5445     0.0615     1.0482            39.7887           0.2152      False
+531.9s	213	 arteriolar_width       any_dr               partial transfer 0.04  0.0400 -0.8443 -4.0896  2.4721  0.5241     0.0424     1.0251            38.2983           0.2071      False
+531.9s	214	 arteriolar_width       any_dr               partial transfer 0.10  0.1000 -0.8749 -4.1185  2.4393  0.4935     0.0176     0.9962            36.0627           0.1950      False
+531.9s	215	 arteriolar_width       any_dr               partial transfer 0.20  0.2000 -0.9259 -4.1774  2.3886  0.4425    -0.0557     0.9611            32.3367           0.1749      False
+531.9s	216	 arteriolar_width       any_dr      full transfer (pre-registered)  1.0000 -1.3338 -4.6551  2.1575  0.0346    -0.9416     1.0118             2.5288           0.0137      False
+531.9s	217	 arteriolar_width       any_dr empirical biomarker-specific lambda  0.0000 -0.8239 -4.0731  2.4871  0.5445     0.0615     1.0482            39.7887           0.2152      False
+531.9s	218	 arteriolar_width hypertension                       no correction     NaN -0.1653 -1.7802  1.4916  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	219	 arteriolar_width hypertension                            hue only  0.0000 -0.1095 -1.6923  1.4640  0.0558    -0.1445     0.2659            33.7735           0.0221      False
+531.9s	220	 arteriolar_width hypertension               partial transfer 0.04  0.0400 -0.0994 -1.6800  1.4831  0.0659    -0.1376     0.2776            39.8774           0.0261      False
+531.9s	221	 arteriolar_width hypertension               partial transfer 0.10  0.1000 -0.0843 -1.6628  1.5053  0.0811    -0.1245     0.2908            49.0332           0.0320      False
+531.9s	222	 arteriolar_width hypertension               partial transfer 0.20  0.2000 -0.0590 -1.6398  1.5325  0.1063    -0.1114     0.3334            64.2928           0.0420      False
+531.9s	223	 arteriolar_width hypertension      full transfer (pre-registered)  1.0000  0.1428 -1.5372  1.8307  0.3081    -0.2002     0.8069           186.3701           0.1218      False
+531.9s	224	 arteriolar_width hypertension empirical biomarker-specific lambda  0.0000 -0.1095 -1.6923  1.4640  0.0558    -0.1445     0.2659            33.7735           0.0221      False
+531.9s	225	 arteriolar_width        nikon                       no correction     NaN  3.8276 -0.4314  8.0097  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	226	 arteriolar_width        nikon                            hue only  0.0000  2.8672 -1.2527  7.0342 -0.9604    -1.5402    -0.3319           -25.0906          -0.3796      False
+531.9s	227	 arteriolar_width        nikon               partial transfer 0.04  0.0400  2.6975 -1.4573  6.8979 -1.1301    -1.7310    -0.4630           -29.5242          -0.4466      False
+531.9s	228	 arteriolar_width        nikon               partial transfer 0.10  0.1000  2.4430 -1.8128  6.6909 -1.3846    -2.0507    -0.6540           -36.1747          -0.5472      False
+531.9s	229	 arteriolar_width        nikon               partial transfer 0.20  0.2000  2.0187 -2.3623  6.3371 -1.8089    -2.5799    -0.9490           -47.2588          -0.7149      False
+531.9s	230	 arteriolar_width        nikon      full transfer (pre-registered)  1.0000 -1.3753 -7.0531  3.8077 -5.2029    -7.4850    -3.0306          -135.9314          -2.0563      False
+531.9s	231	 arteriolar_width        nikon empirical biomarker-specific lambda  0.0000  2.8672 -1.2592  7.0342 -0.9604    -1.5553    -0.3414           -25.0906          -0.3796      False
+531.9s	232	    venular_width        age10                       no correction     NaN -0.0832 -0.7089  0.5545  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	233	    venular_width        age10                            hue only  0.0000  0.0679 -0.5562  0.6940  0.1511     0.0996     0.2089           181.5557           0.0547      False
+531.9s	234	    venular_width        age10               partial transfer 0.04  0.0400  0.0215 -0.6007  0.6484  0.1047     0.0532     0.1626           125.8253           0.0379      False
+531.9s	235	    venular_width        age10               partial transfer 0.10  0.1000 -0.0481 -0.6710  0.5791  0.0352    -0.0189     0.0942            42.2298           0.0127      False
+531.9s	236	    venular_width        age10               partial transfer 0.20  0.2000 -0.1641 -0.7869  0.4606 -0.0808    -0.1467    -0.0136           -97.0961          -0.0292      False
+531.9s	237	    venular_width        age10      full transfer (pre-registered)  1.0000 -1.0919 -1.7297 -0.4389 -1.0086    -1.2234    -0.8053         -1211.7029          -0.3650       True
+531.9s	238	    venular_width        age10 empirical biomarker-specific lambda  0.0857 -0.0315 -0.6560  0.5905  0.0517    -0.1352     0.1843            62.1274           0.0187      False
+531.9s	239	    venular_width       female                       no correction     NaN  2.4017  0.5988  4.1831  0.0000     0.0000     0.0000             0.0000           0.0000       True
+531.9s	240	    venular_width       female                            hue only  0.0000  2.5026  0.6989  4.2662  0.1009    -0.0366     0.2397             4.1995           0.0365       True
+531.9s	241	    venular_width       female               partial transfer 0.04  0.0400  2.4800  0.6780  4.2417  0.0783    -0.0578     0.2202             3.2613           0.0283       True
+531.9s	242	    venular_width       female               partial transfer 0.10  0.1000  2.4462  0.6298  4.2201  0.0445    -0.0946     0.1896             1.8539           0.0161       True
+531.9s	243	    venular_width       female               partial transfer 0.20  0.2000  2.3899  0.5487  4.1545 -0.0118    -0.1771     0.1614            -0.4918          -0.0043       True
+531.9s	244	    venular_width       female      full transfer (pre-registered)  1.0000  1.9392 -0.0024  3.7990 -0.4625    -1.0582     0.0996           -19.2571          -0.1674      False
+531.9s	245	    venular_width       female empirical biomarker-specific lambda  0.0857  2.4543  0.6453  4.2083  0.0526    -0.1245     0.2083             2.1889           0.0190       True
+531.9s	246	    venular_width     diabetes                       no correction     NaN  0.9764 -1.6157  3.5971  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	247	    venular_width     diabetes                            hue only  0.0000  1.1223 -1.4318  3.6843  0.1460    -0.0307     0.3328            14.9511           0.0528      False
+531.9s	248	    venular_width     diabetes               partial transfer 0.04  0.0400  1.1365 -1.4095  3.6961  0.1601    -0.0145     0.3485            16.4021           0.0580      False
+531.9s	249	    venular_width     diabetes               partial transfer 0.10  0.1000  1.1578 -1.3688  3.7150  0.1814    -0.0005     0.3695            18.5787           0.0656      False
+531.9s	250	    venular_width     diabetes               partial transfer 0.20  0.2000  1.1932 -1.3661  3.7581  0.2168     0.0078     0.4289            22.2063           0.0785      False
+531.9s	251	    venular_width     diabetes      full transfer (pre-registered)  1.0000  1.4765 -1.2079  4.0361  0.5002    -0.1973     1.1191            51.2271           0.1810      False
+531.9s	252	    venular_width     diabetes empirical biomarker-specific lambda  0.0857  1.1527 -1.3877  3.7143  0.1763    -0.0089     0.3802            18.0606           0.0638      False
+531.9s	253	    venular_width       any_dr                       no correction     NaN  1.9520 -2.0081  5.8435  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	254	    venular_width       any_dr                            hue only  0.0000  2.3242 -1.6936  6.2152  0.3722     0.0417     0.7273            19.0690           0.1347      False
+531.9s	255	    venular_width       any_dr               partial transfer 0.04  0.0400  2.2981 -1.7211  6.1898  0.3461     0.0210     0.6983            17.7320           0.1253      False
+531.9s	256	    venular_width       any_dr               partial transfer 0.10  0.1000  2.2589 -1.7452  6.1516  0.3070    -0.0365     0.6730            15.7264           0.1111      False
+531.9s	257	    venular_width       any_dr               partial transfer 0.20  0.2000  2.1937 -1.7912  6.1101  0.2417    -0.1567     0.6427            12.3838           0.0875      False
+531.9s	258	    venular_width       any_dr      full transfer (pre-registered)  1.0000  1.6717 -2.2886  5.7190 -0.2802    -1.4244     0.8428           -14.3571          -0.1014      False
+531.9s	259	    venular_width       any_dr empirical biomarker-specific lambda  0.0857  2.2683 -1.7131  6.1582  0.3163    -0.0527     0.6773            16.2038           0.1145      False
+531.9s	260	    venular_width hypertension                       no correction     NaN  0.8943 -1.1398  2.9325  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	261	    venular_width hypertension                            hue only  0.0000  0.9325 -1.0723  2.9173  0.0382    -0.1017     0.1851             4.2683           0.0138      False
+531.9s	262	    venular_width hypertension               partial transfer 0.04  0.0400  0.9454 -1.0785  2.9384  0.0511    -0.0894     0.1980             5.7123           0.0185      False
+531.9s	263	    venular_width hypertension               partial transfer 0.10  0.1000  0.9648 -1.0562  2.9664  0.0705    -0.0770     0.2267             7.8783           0.0255      False
+531.9s	264	    venular_width hypertension               partial transfer 0.20  0.2000  0.9971 -1.0092  2.9998  0.1027    -0.0782     0.2874            11.4882           0.0372      False
+531.9s	265	    venular_width hypertension      full transfer (pre-registered)  1.0000  1.2553 -0.8228  3.3447  0.3610    -0.2496     0.9835            40.3678           0.1306      False
+531.9s	266	    venular_width hypertension empirical biomarker-specific lambda  0.0857  0.9602 -1.0350  2.9393  0.0658    -0.0878     0.2391             7.3627           0.0238      False
+531.9s	267	    venular_width        nikon                       no correction     NaN  3.8776 -1.4117  9.1105  0.0000     0.0000     0.0000             0.0000           0.0000      False
+531.9s	268	    venular_width        nikon                            hue only  0.0000  3.2211 -2.0769  8.4327 -0.6566    -1.0902    -0.2215           -16.9320          -0.2376      False
+531.9s	269	    venular_width        nikon               partial transfer 0.04  0.0400  3.0039 -2.3334  8.2375 -0.8737    -1.3275    -0.3917           -22.5326          -0.3162      False
+531.9s	270	    venular_width        nikon               partial transfer 0.10  0.1000  2.6782 -2.7004  7.8801 -1.1995    -1.7114    -0.6257           -30.9334          -0.4341      False
+531.9s	271	    venular_width        nikon               partial transfer 0.20  0.2000  2.1352 -3.5227  7.3458 -1.7424    -2.4749    -0.9624           -44.9349          -0.6306      False
+531.9s	272	    venular_width        nikon      full transfer (pre-registered)  1.0000 -2.2082 -8.8108  3.8124 -6.0858    -8.8089    -3.5731          -156.9462          -2.2024      False
+531.9s	273	    venular_width        nikon empirical biomarker-specific lambda  0.0857  2.7557 -2.8207  8.0106 -1.1220    -2.2767    -0.3481           -28.9339          -0.4060      False
+531.9s	274	
+531.9s	275	reproduction check: full-transfer betas should equal PC08 beta_corrected:
+531.9s	276	            target    covariate    beta      lo      hi
+531.9s	277	   vessel_density        age10 -0.0025 -0.0030 -0.0020
+531.9s	278	   vessel_density       female -0.0010 -0.0024  0.0005
+531.9s	279	   vessel_density     diabetes -0.0005 -0.0020  0.0012
+531.9s	280	   vessel_density       any_dr -0.0063 -0.0095 -0.0030
+531.9s	281	   vessel_density hypertension -0.0010 -0.0025  0.0005
+531.9s	282	   vessel_density        nikon -0.0016 -0.0060  0.0028
+531.9s	283	fractal_dimension        age10 -0.0087 -0.0102 -0.0073
+531.9s	284	fractal_dimension       female -0.0088 -0.0133 -0.0044
+531.9s	285	fractal_dimension     diabetes -0.0046 -0.0101  0.0009
+531.9s	286	fractal_dimension       any_dr -0.0255 -0.0366 -0.0152
+531.9s	287	fractal_dimension hypertension -0.0038 -0.0084  0.0011
+531.9s	288	fractal_dimension        nikon -0.0129 -0.0267  0.0010
+531.9s	289	       mean_width        age10  0.4540 -0.1339  1.0560
+531.9s	290	       mean_width       female  3.0142  1.0947  4.7615
+531.9s	291	       mean_width     diabetes  1.5212 -0.9347  4.0143
+531.9s	292	       mean_width       any_dr  0.2061 -3.8210  4.2774
+531.9s	293	       mean_width hypertension  0.6208 -1.3272  2.6704
+531.9s	294	       mean_width        nikon  1.2545 -2.9391  5.5024
+531.9s	295	 arteriolar_width        age10 -1.4485 -2.0046 -0.8809
+531.9s	296	 arteriolar_width       female  3.0672  1.4258  4.7256
+531.9s	297	 arteriolar_width     diabetes  1.4359 -0.5670  3.4911
+531.9s	298	 arteriolar_width       any_dr -1.3338 -4.6551  2.1575
+531.9s	299	 arteriolar_width hypertension  0.1428 -1.5372  1.8307
+531.9s	300	 arteriolar_width        nikon -1.3753 -7.0531  3.8077
+531.9s	301	    venular_width        age10 -1.0919 -1.7297 -0.4389
+531.9s	302	    venular_width       female  1.9392 -0.0024  3.7990
+531.9s	303	    venular_width     diabetes  1.4765 -1.2079  4.0361
+531.9s	304	    venular_width       any_dr  1.6717 -2.2886  5.7190
+531.9s	305	    venular_width hypertension  1.2553 -0.8228  3.3447
+531.9s	306	    venular_width        nikon -2.2082 -8.8108  3.8124
+531.9s	307	
+531.9s	308	conclusion status (CI excludes 0) by scenario, A/V widths:
+531.9s	309	 scenario                       empirical biomarker-specific lambda  full transfer (pre-registered)  hue only  no correction  partial transfer 0.04  partial transfer 0.10  partial transfer 0.20
+531.9s	310	target           covariate                                                                                                                                                                      
+531.9s	311	arteriolar_width age10                                       False                            True     False           True                   True                   True                   True
+531.9s	312	                 any_dr                                      False                           False     False          False                  False                  False                  False
+531.9s	313	                 diabetes                                    False                           False     False          False                  False                  False                  False
+531.9s	314	                 female                                       True                            True      True           True                   True                   True                   True
+531.9s	315	                 hypertension                                False                           False     False          False                  False                  False                  False
+531.9s	316	                 nikon                                       False                           False     False          False                  False                  False                  False
+531.9s	317	venular_width    age10                                       False                            True     False          False                  False                  False                  False
+531.9s	318	                 any_dr                                      False                           False     False          False                  False                  False                  False
+531.9s	319	                 diabetes                                    False                           False     False          False                  False                  False                  False
+531.9s	320	                 female                                       True                           False      True           True                   True                   True                   True
+531.9s	321	                 hypertension                                False                           False     False          False                  False                  False                  False
+531.9s	322	                 nikon                                       False                           False     False          False                  False                  False                  False
+531.9s	323	
+531.9s	324	grid (age and camera, A/V widths; lambda step 0.05):
+531.9s	325	           target covariate  lambda    beta      lo      hi  change  change_lo  change_hi
+531.9s	326	arteriolar_width     age10    0.00 -0.5423 -1.0826  0.0016  0.2211     0.1506     0.2937
+531.9s	327	arteriolar_width     age10    0.05 -0.5876 -1.1331 -0.0487  0.1757     0.1045     0.2495
+531.9s	328	arteriolar_width     age10    0.10 -0.6329 -1.1791 -0.0937  0.1304     0.0589     0.2065
+531.9s	329	arteriolar_width     age10    0.15 -0.6782 -1.2234 -0.1404  0.0851     0.0127     0.1647
+531.9s	330	arteriolar_width     age10    0.20 -0.7235 -1.2700 -0.1847  0.0398    -0.0348     0.1225
+531.9s	331	arteriolar_width     age10    0.25 -0.7688 -1.3174 -0.2282 -0.0055    -0.0847     0.0795
+531.9s	332	arteriolar_width     age10    0.30 -0.8141 -1.3621 -0.2717 -0.0508    -0.1341     0.0389
+531.9s	333	arteriolar_width     age10    0.35 -0.8595 -1.4069 -0.3120 -0.0961    -0.1827    -0.0010
+531.9s	334	arteriolar_width     age10    0.40 -0.9048 -1.4524 -0.3546 -0.1414    -0.2336    -0.0409
+531.9s	335	arteriolar_width     age10    0.45 -0.9501 -1.4981 -0.4004 -0.1868    -0.2846    -0.0811
+531.9s	336	arteriolar_width     age10    0.50 -0.9954 -1.5442 -0.4402 -0.2321    -0.3352    -0.1201
+531.9s	337	arteriolar_width     age10    0.55 -1.0407 -1.5891 -0.4878 -0.2774    -0.3867    -0.1600
+531.9s	338	arteriolar_width     age10    0.60 -1.0860 -1.6339 -0.5272 -0.3227    -0.4386    -0.1999
+531.9s	339	arteriolar_width     age10    0.65 -1.1313 -1.6786 -0.5688 -0.3680    -0.4896    -0.2381
+531.9s	340	arteriolar_width     age10    0.70 -1.1766 -1.7243 -0.6133 -0.4133    -0.5427    -0.2797
+531.9s	341	arteriolar_width     age10    0.75 -1.2220 -1.7718 -0.6559 -0.4586    -0.5943    -0.3199
+531.9s	342	arteriolar_width     age10    0.80 -1.2673 -1.8177 -0.7024 -0.5040    -0.6446    -0.3608
+531.9s	343	arteriolar_width     age10    0.85 -1.3126 -1.8632 -0.7466 -0.5493    -0.6950    -0.3999
+531.9s	344	arteriolar_width     age10    0.90 -1.3579 -1.9128 -0.7895 -0.5946    -0.7475    -0.4393
+531.9s	345	arteriolar_width     age10    0.95 -1.4032 -1.9572 -0.8362 -0.6399    -0.7990    -0.4775
+531.9s	346	arteriolar_width     age10    1.00 -1.4485 -2.0046 -0.8809 -0.6852    -0.8505    -0.5146
+531.9s	347	arteriolar_width     nikon    0.00  2.8672 -1.2527  7.0342 -0.9604    -1.5402    -0.3319
+531.9s	348	arteriolar_width     nikon    0.05  2.6551 -1.5167  6.8524 -1.1725    -1.7825    -0.4964
+531.9s	349	arteriolar_width     nikon    0.10  2.4430 -1.8128  6.6909 -1.3846    -2.0507    -0.6540
+531.9s	350	arteriolar_width     nikon    0.15  2.2309 -2.0859  6.5357 -1.5968    -2.3100    -0.7953
+531.9s	351	arteriolar_width     nikon    0.20  2.0187 -2.3623  6.3371 -1.8089    -2.5799    -0.9490
+531.9s	352	arteriolar_width     nikon    0.25  1.8066 -2.6530  6.1573 -2.0210    -2.8779    -1.1033
+531.9s	353	arteriolar_width     nikon    0.30  1.5945 -2.9346  5.9935 -2.2331    -3.1585    -1.2479
+531.9s	354	arteriolar_width     nikon    0.35  1.3823 -3.2373  5.8022 -2.4453    -3.4591    -1.3818
+531.9s	355	arteriolar_width     nikon    0.40  1.1702 -3.5446  5.6673 -2.6574    -3.7643    -1.5261
+531.9s	356	arteriolar_width     nikon    0.45  0.9581 -3.8397  5.5255 -2.8695    -4.0519    -1.6597
+531.9s	357	arteriolar_width     nikon    0.50  0.7460 -4.1273  5.3550 -3.0816    -4.3664    -1.7832
+531.9s	358	arteriolar_width     nikon    0.55  0.5338 -4.3864  5.2186 -3.2938    -4.6818    -1.9083
+531.9s	359	arteriolar_width     nikon    0.60  0.3217 -4.6911  5.0228 -3.5059    -4.9836    -2.0457
+531.9s	360	arteriolar_width     nikon    0.65  0.1096 -4.9968  4.8563 -3.7180    -5.3184    -2.1760
+531.9s	361	arteriolar_width     nikon    0.70 -0.1025 -5.3158  4.7028 -3.9302    -5.6259    -2.2970
+531.9s	362	arteriolar_width     nikon    0.75 -0.3147 -5.6191  4.5600 -4.1423    -5.9304    -2.4181
+531.9s	363	arteriolar_width     nikon    0.80 -0.5268 -5.9130  4.4104 -4.3544    -6.2347    -2.5397
+531.9s	364	arteriolar_width     nikon    0.85 -0.7389 -6.2139  4.3001 -4.5665    -6.5388    -2.6565
+531.9s	365	arteriolar_width     nikon    0.90 -0.9511 -6.4924  4.1457 -4.7787    -6.8552    -2.7728
+531.9s	366	arteriolar_width     nikon    0.95 -1.1632 -6.7683  3.9825 -4.9908    -7.1673    -2.9027
+531.9s	367	arteriolar_width     nikon    1.00 -1.3753 -7.0531  3.8077 -5.2029    -7.4850    -3.0306
+531.9s	368	   venular_width     age10    0.00  0.0679 -0.5562  0.6940  0.1511     0.0996     0.2089
+531.9s	369	   venular_width     age10    0.05  0.0099 -0.6116  0.6366  0.0931     0.0409     0.1511
+531.9s	370	   venular_width     age10    0.10 -0.0481 -0.6710  0.5791  0.0352    -0.0189     0.0942
+531.9s	371	   venular_width     age10    0.15 -0.1061 -0.7261  0.5192 -0.0228    -0.0807     0.0405
+531.9s	372	   venular_width     age10    0.20 -0.1641 -0.7869  0.4606 -0.0808    -0.1467    -0.0136
+531.9s	373	   venular_width     age10    0.25 -0.2221 -0.8464  0.3997 -0.1388    -0.2122    -0.0627
+531.9s	374	   venular_width     age10    0.30 -0.2800 -0.9065  0.3426 -0.1968    -0.2785    -0.1143
+531.9s	375	   venular_width     age10    0.35 -0.3380 -0.9629  0.2840 -0.2548    -0.3443    -0.1665
+531.9s	376	   venular_width     age10    0.40 -0.3960 -1.0163  0.2251 -0.3128    -0.4109    -0.2161
+531.9s	377	   venular_width     age10    0.45 -0.4540 -1.0706  0.1664 -0.3708    -0.4774    -0.2670
+531.9s	378	   venular_width     age10    0.50 -0.5120 -1.1254  0.1117 -0.4288    -0.5442    -0.3166
+531.9s	379	   venular_width     age10    0.55 -0.5700 -1.1790  0.0557 -0.4867    -0.6103    -0.3642
+531.9s	380	   venular_width     age10    0.60 -0.6280 -1.2466  0.0022 -0.5447    -0.6774    -0.4138
+531.9s	381	   venular_width     age10    0.65 -0.6860 -1.3007 -0.0535 -0.6027    -0.7453    -0.4639
+531.9s	382	   venular_width     age10    0.70 -0.7439 -1.3566 -0.1081 -0.6607    -0.8141    -0.5128
+531.9s	383	   venular_width     age10    0.75 -0.8019 -1.4138 -0.1645 -0.7187    -0.8820    -0.5615
+531.9s	384	   venular_width     age10    0.80 -0.8599 -1.4741 -0.2194 -0.7767    -0.9491    -0.6100
+531.9s	385	   venular_width     age10    0.85 -0.9179 -1.5362 -0.2743 -0.8347    -1.0186    -0.6586
+531.9s	386	   venular_width     age10    0.90 -0.9759 -1.6045 -0.3291 -0.8927    -1.0853    -0.7082
+531.9s	387	   venular_width     age10    0.95 -1.0339 -1.6661 -0.3841 -0.9506    -1.1543    -0.7567
+531.9s	388	   venular_width     age10    1.00 -1.0919 -1.7297 -0.4389 -1.0086    -1.2234    -0.8053
+531.9s	389	   venular_width     nikon    0.00  3.2211 -2.0769  8.4327 -0.6566    -1.0902    -0.2215
+531.9s	390	   venular_width     nikon    0.05  2.9496 -2.3943  8.1687 -0.9280    -1.3826    -0.4275
+531.9s	391	   venular_width     nikon    0.10  2.6782 -2.7004  7.8801 -1.1995    -1.7114    -0.6257
+531.9s	392	   venular_width     nikon    0.15  2.4067 -3.0851  7.6516 -1.4710    -2.0900    -0.7826
+531.9s	393	   venular_width     nikon    0.20  2.1352 -3.5227  7.3458 -1.7424    -2.4749    -0.9624
+531.9s	394	   venular_width     nikon    0.25  1.8638 -3.8108  7.1260 -2.0139    -2.8623    -1.1532
+531.9s	395	   venular_width     nikon    0.30  1.5923 -4.1381  6.8598 -2.2853    -3.2521    -1.3211
+531.9s	396	   venular_width     nikon    0.35  1.3208 -4.4344  6.6775 -2.5568    -3.6373    -1.4894
+531.9s	397	   venular_width     nikon    0.40  1.0494 -4.7371  6.4176 -2.8283    -4.0416    -1.6429
+531.9s	398	   venular_width     nikon    0.45  0.7779 -5.0415  6.1827 -3.0997    -4.4320    -1.8013
+531.9s	399	   venular_width     nikon    0.50  0.5065 -5.3609  5.9397 -3.3712    -4.8294    -1.9629
+531.9s	400	   venular_width     nikon    0.55  0.2350 -5.7221  5.6791 -3.6427    -5.2310    -2.1317
+531.9s	401	   venular_width     nikon    0.60 -0.0365 -6.0847  5.4333 -3.9141    -5.6225    -2.3004
+531.9s	402	   venular_width     nikon    0.65 -0.3079 -6.3834  5.2249 -4.1856    -6.0142    -2.4498
+531.9s	403	   venular_width     nikon    0.70 -0.5794 -6.6963  4.9772 -4.4570    -6.4091    -2.6081
+531.9s	404	   venular_width     nikon    0.75 -0.8509 -7.0593  4.8107 -4.7285    -6.8053    -2.7681
+531.9s	405	   venular_width     nikon    0.80 -1.1223 -7.4053  4.6038 -5.0000    -7.2095    -2.9168
+531.9s	406	   venular_width     nikon    0.85 -1.3938 -7.7258  4.3973 -5.2714    -7.6066    -3.0712
+531.9s	407	   venular_width     nikon    0.90 -1.6652 -8.0904  4.1833 -5.5429    -8.0026    -3.2434
+531.9s	408	   venular_width     nikon    0.95 -1.9367 -8.4550  3.9893 -5.8144    -8.4033    -3.4136
+531.9s	409	   venular_width     nikon    1.00 -2.2082 -8.8108  3.8124 -6.0858    -8.8089    -3.5731
+531.9s	410	
+531.9s	411	===== tertile comparisons by scenario =====
+531.9s	412	            target                     grouping         scenario  adjusted_high_minus_low       lo       hi  in_sd_between
+531.9s	413	   vessel_density RPS tertile (pre-registered)    no correction                   0.0015   0.0003   0.0027         0.1212
+531.9s	414	   vessel_density RPS tertile (pre-registered)         hue only                   0.0010  -0.0002   0.0022         0.0833
+531.9s	415	   vessel_density RPS tertile (pre-registered)     partial 0.04                   0.0010  -0.0002   0.0022         0.0843
+531.9s	416	   vessel_density RPS tertile (pre-registered)     partial 0.10                   0.0011  -0.0002   0.0022         0.0856
+531.9s	417	   vessel_density RPS tertile (pre-registered)     partial 0.20                   0.0011  -0.0002   0.0023         0.0879
+531.9s	418	   vessel_density RPS tertile (pre-registered)    full transfer                   0.0013   0.0001   0.0025         0.1063
+531.9s	419	   vessel_density RPS tertile (pre-registered) empirical lambda                   0.0013   0.0001   0.0025         0.1063
+531.9s	420	   vessel_density       L* tertile (secondary)    no correction                  -0.0005  -0.0018   0.0007        -0.0402
+531.9s	421	   vessel_density       L* tertile (secondary)         hue only                  -0.0006  -0.0019   0.0007        -0.0472
+531.9s	422	   vessel_density       L* tertile (secondary)     partial 0.04                  -0.0006  -0.0019   0.0006        -0.0493
+531.9s	423	   vessel_density       L* tertile (secondary)     partial 0.10                  -0.0006  -0.0020   0.0006        -0.0524
+531.9s	424	   vessel_density       L* tertile (secondary)     partial 0.20                  -0.0007  -0.0020   0.0005        -0.0575
+531.9s	425	   vessel_density       L* tertile (secondary)    full transfer                  -0.0012  -0.0026   0.0000        -0.0986
+531.9s	426	   vessel_density       L* tertile (secondary) empirical lambda                  -0.0012  -0.0026   0.0000        -0.0986
+531.9s	427	fractal_dimension RPS tertile (pre-registered)    no correction                   0.0028  -0.0014   0.0067         0.0703
+531.9s	428	fractal_dimension RPS tertile (pre-registered)         hue only                   0.0021  -0.0022   0.0060         0.0521
+531.9s	429	fractal_dimension RPS tertile (pre-registered)     partial 0.04                   0.0021  -0.0021   0.0060         0.0528
+531.9s	430	fractal_dimension RPS tertile (pre-registered)     partial 0.10                   0.0021  -0.0021   0.0061         0.0540
+531.9s	431	fractal_dimension RPS tertile (pre-registered)     partial 0.20                   0.0022  -0.0020   0.0062         0.0559
+531.9s	432	fractal_dimension RPS tertile (pre-registered)    full transfer                   0.0028  -0.0014   0.0068         0.0711
+531.9s	433	fractal_dimension RPS tertile (pre-registered) empirical lambda                   0.0028  -0.0014   0.0068         0.0711
+531.9s	434	fractal_dimension       L* tertile (secondary)    no correction                  -0.0079  -0.0121  -0.0037        -0.2001
+531.9s	435	fractal_dimension       L* tertile (secondary)         hue only                  -0.0080  -0.0123  -0.0038        -0.2035
+531.9s	436	fractal_dimension       L* tertile (secondary)     partial 0.04                  -0.0081  -0.0123  -0.0039        -0.2052
+531.9s	437	fractal_dimension       L* tertile (secondary)     partial 0.10                  -0.0082  -0.0124  -0.0040        -0.2078
+531.9s	438	fractal_dimension       L* tertile (secondary)     partial 0.20                  -0.0084  -0.0126  -0.0042        -0.2120
+531.9s	439	fractal_dimension       L* tertile (secondary)    full transfer                  -0.0097  -0.0140  -0.0055        -0.2461
+531.9s	440	fractal_dimension       L* tertile (secondary) empirical lambda                  -0.0097  -0.0140  -0.0055        -0.2461
+531.9s	441	       mean_width RPS tertile (pre-registered)    no correction                   0.1013  -1.2355   1.4284         0.0073
+531.9s	442	       mean_width RPS tertile (pre-registered)         hue only                  -0.3690  -1.7118   0.9562        -0.0267
+531.9s	443	       mean_width RPS tertile (pre-registered)     partial 0.04                  -0.3617  -1.7048   0.9627        -0.0262
+531.9s	444	       mean_width RPS tertile (pre-registered)     partial 0.10                  -0.3507  -1.6965   0.9727        -0.0254
+531.9s	445	       mean_width RPS tertile (pre-registered)     partial 0.20                  -0.3323  -1.6783   0.9910        -0.0241
+531.9s	446	       mean_width RPS tertile (pre-registered)    full transfer                  -0.1852  -1.5401   1.1258        -0.0134
+531.9s	447	       mean_width RPS tertile (pre-registered) empirical lambda                  -0.3690  -1.7118   0.9562        -0.0267
+531.9s	448	       mean_width       L* tertile (secondary)    no correction                  -2.2490  -3.5458  -1.0044        -0.1630
+531.9s	449	       mean_width       L* tertile (secondary)         hue only                  -2.3363  -3.6373  -1.0901        -0.1693
+531.9s	450	       mean_width       L* tertile (secondary)     partial 0.04                  -2.3528  -3.6564  -1.1072        -0.1705
+531.9s	451	       mean_width       L* tertile (secondary)     partial 0.10                  -2.3776  -3.6822  -1.1327        -0.1723
+531.9s	452	       mean_width       L* tertile (secondary)     partial 0.20                  -2.4188  -3.7289  -1.1753        -0.1753
+531.9s	453	       mean_width       L* tertile (secondary)    full transfer                  -2.7489  -4.0708  -1.5157        -0.1992
+531.9s	454	       mean_width       L* tertile (secondary) empirical lambda                  -2.3363  -3.6373  -1.0954        -0.1693
+531.9s	455	 arteriolar_width RPS tertile (pre-registered)    no correction                   3.6092   2.3161   4.7965         0.2637
+531.9s	456	 arteriolar_width RPS tertile (pre-registered)         hue only                   1.2370  -0.0249   2.3868         0.0904
+531.9s	457	 arteriolar_width RPS tertile (pre-registered)     partial 0.04                   1.4299   0.1689   2.5867         0.1045
+531.9s	458	 arteriolar_width RPS tertile (pre-registered)     partial 0.10                   1.7192   0.4627   2.8708         0.1256
+531.9s	459	 arteriolar_width RPS tertile (pre-registered)     partial 0.20                   2.2015   0.9427   3.3598         0.1608
+531.9s	460	 arteriolar_width RPS tertile (pre-registered)    full transfer                   6.0595   4.6865   7.3155         0.4427
+531.9s	461	 arteriolar_width RPS tertile (pre-registered) empirical lambda                   1.2370  -0.0039   2.3868         0.0904
+531.9s	462	 arteriolar_width       L* tertile (secondary)    no correction                  -0.9027  -2.0795   0.2510        -0.0660
+531.9s	463	 arteriolar_width       L* tertile (secondary)         hue only                  -1.3431  -2.5300  -0.1887        -0.0981
+531.9s	464	 arteriolar_width       L* tertile (secondary)     partial 0.04                  -1.7761  -2.9619  -0.6256        -0.1298
+531.9s	465	 arteriolar_width       L* tertile (secondary)     partial 0.10                  -2.4257  -3.6131  -1.2896        -0.1772
+531.9s	466	 arteriolar_width       L* tertile (secondary)     partial 0.20                  -3.5082  -4.6905  -2.3570        -0.2563
+531.9s	467	 arteriolar_width       L* tertile (secondary)    full transfer                 -12.1688 -13.4972 -10.9300        -0.8891
+531.9s	468	 arteriolar_width       L* tertile (secondary) empirical lambda                  -1.3431  -2.5300  -0.2523        -0.0981
+531.9s	469	    venular_width RPS tertile (pre-registered)    no correction                   0.5177  -0.8753   1.8704         0.0349
+531.9s	470	    venular_width RPS tertile (pre-registered)         hue only                  -1.1041  -2.5418   0.2778        -0.0744
+531.9s	471	    venular_width RPS tertile (pre-registered)     partial 0.04                  -0.8572  -2.3005   0.5226        -0.0577
+531.9s	472	    venular_width RPS tertile (pre-registered)     partial 0.10                  -0.4870  -1.9224   0.8863        -0.0328
+531.9s	473	    venular_width RPS tertile (pre-registered)     partial 0.20                   0.1302  -1.3046   1.4998         0.0088
+531.9s	474	    venular_width RPS tertile (pre-registered)    full transfer                   5.0673   3.5157   6.5354         0.3414
+531.9s	475	    venular_width RPS tertile (pre-registered) empirical lambda                  -0.5751  -1.9551   0.8702        -0.0387
+531.9s	476	    venular_width       L* tertile (secondary)    no correction                   1.2314  -0.1455   2.5257         0.0830
+531.9s	477	    venular_width       L* tertile (secondary)         hue only                   0.9303  -0.4331   2.2489         0.0627
+531.9s	478	    venular_width       L* tertile (secondary)     partial 0.04                   0.3761  -0.9912   1.6980         0.0253
+531.9s	479	    venular_width       L* tertile (secondary)     partial 0.10                  -0.4551  -1.8021   0.8628        -0.0307
+531.9s	480	    venular_width       L* tertile (secondary)     partial 0.20                  -1.8405  -3.2000  -0.5470        -0.1240
+531.9s	481	    venular_width       L* tertile (secondary)    full transfer                 -12.9236 -14.4828 -11.4664        -0.8706
+531.9s	482	    venular_width       L* tertile (secondary) empirical lambda                  -0.2573  -1.9053   1.1130        -0.0173
+531.9s	483	TOTAL minutes 8.7
+534.8s	484	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+534.8s	485	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+535.0s	486	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+535.0s	487	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+535.7s	488	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+535.8s	489	[NbConvertApp] Writing 89186 bytes to __notebook__.ipynb
+538.2s	490	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+538.8s	491	[NbConvertApp] Writing 464515 bytes to __results__.html
