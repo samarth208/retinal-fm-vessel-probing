@@ -1,0 +1,157 @@
+10.4s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.4s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.4s	3	0.00s - to python to disable frozen modules.
+10.4s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.3s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.3s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.3s	7	0.00s - to python to disable frozen modules.
+11.3s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+14.2s	9	python 3.13.18 | numpy 2.1.3 | pandas 2.3.3
+135.9s	10	images /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos | index /kaggle/input/notebooks/samarthmishra208/brset-baseline/brset_index.csv | labels candidates ['/kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv']
+136.2s	11	first 5 superset ids: ['img09189', 'img13153', 'img15969', 'img12973', 'img00382']
+176.6s	12	Paper B feature shards 4
+177.1s	13	analysis images 2425 (Paper B: 2425)
+177.1s	14	experiment-B sample 300 {'Canon CR': 176, 'NIKON NF5050': 124} | pilot 50 {'Canon CR': 31, 'NIKON NF5050': 19}
+217.5s	15	                           m_rep n_diffs sd_between      m_bio
+217.5s	16	vessel_density          0.001492     435   0.012397   0.002479
+217.5s	17	fractal_dimension        0.00403     432   0.039423   0.007885
+217.5s	18	mean_width               1.52672     423  13.797003   2.759401
+217.5s	19	arteriolar_width        2.530238     425  13.686707   2.737341
+217.5s	20	venular_width           2.763266     423  14.844452    2.96889
+217.5s	21	arteriolar_tortuosity   1.230756     431   2.447984   0.489597
+217.5s	22	venular_tortuosity      0.763594     433   1.326767   0.265353
+217.5s	23	arteriolar_fd           0.006845     435   0.048309   0.009662
+217.5s	24	venular_fd              0.005749     434   0.043561   0.008712
+217.5s	25	crae                    9.462713      88  53.191736  10.638347
+217.5s	26	crve                   11.962912      90  79.029662  15.805932
+217.5s	27	labels file /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/labels_brset.csv (16266, 34)
+217.5s	28	age available for 181 of 300 | >=70: 48 | <=40: 32
+258.3s	29	pb02_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pb02v3-segmentation-full-save-gpu/pb02_outputs']
+720.2s	30	disc masks found 2425 of 2425 | zero area 0 | relative diameter outside 0.04-0.40 0 | mask side vs 2 x crop radius, median ratio 0.991
+720.2s	31	
+720.2s	32	all camera x image-size groups (every image accounted for):
+720.2s	33	                   n  n_valid_disc  n_age  mean_age  mean_SR
+720.2s	34	grp                                                         
+720.2s	35	Canon 2390x1880  570           570    541      55.9   21.230
+720.2s	36	Canon 2420x1880  254           254    241      59.2   21.118
+720.2s	37	Canon 2672x2056    5             5      3      42.0   22.432
+720.2s	38	Canon 2984x2304  755           755    744      60.1   25.404
+720.2s	39	Canon 951x874     63            63     63      22.2    7.725
+720.2s	40	NIKON 2390x1880    3             3      1      73.0   21.170
+720.2s	41	NIKON 2672x2056  766           766     66      53.6   21.895
+720.2s	42	NIKON 2984x2304    9             9      6      47.5   25.259 
+720.2s	43	 total 2425
+720.2s	44	
+720.2s	45	relative disc diameter (disc / field-of-view diameter), median [IQR], and x 912:
+720.2s	46	  Canon 2390x1880: n 570 | 0.1686 [0.1457, 0.1974] | x912 153.8
+720.2s	47	  Canon 2420x1880: n 254 | 0.1650 [0.1441, 0.1860] | x912 150.5
+720.2s	48	  Canon 2672x2056: n 5 | 0.1954 [0.1638, 0.2019] | x912 178.2
+720.2s	49	  Canon 2984x2304: n 755 | 0.1768 [0.1550, 0.2068] | x912 161.3
+720.2s	50	  Canon 951x874: n 63 | 0.1475 [0.1403, 0.1571] | x912 134.5
+720.2s	51	  NIKON 2390x1880: n 3 | 0.1871 [0.1590, 0.1981] | x912 170.6
+720.2s	52	  NIKON 2672x2056: n 766 | 0.1619 [0.1429, 0.1847] | x912 147.7
+720.2s	53	  NIKON 2984x2304: n 9 | 0.1508 [0.1407, 0.1623] | x912 137.6
+720.2s	54	reference group Canon 2984x2304
+722.5s	55	
+722.5s	56	age- and sex-adjusted difference from Canon 2984x2304 (relative diameter; patient bootstrap 2,000), reference adjusted mean 0.1812:
+722.5s	57	  Canon 2390x1880: n 541 | diff -0.0078 [-0.0121, -0.0035] | ratio 0.957 [0.933, 0.981] | pre-specified reading: same field supported (0.90-1.10)
+722.5s	58	  Canon 2420x1880: n 241 | diff -0.0138 [-0.0188, -0.0089] | ratio 0.924 [0.896, 0.951] | pre-specified reading: same field supported (0.90-1.10)
+722.5s	59	  Canon 2672x2056: n 3 | diff +0.0039 [-0.0491, +0.0397] | ratio 1.022 [0.729, 1.219] | pre-specified reading: same field supported (0.90-1.10)
+722.5s	60	  Canon 951x874: n 63 | diff -0.0232 [-0.0293, -0.0170] | ratio 0.872 [0.838, 0.906] | pre-specified reading: different field / magnification / cropping
+722.5s	61	  NIKON 2672x2056: n 66 | diff -0.0186 [-0.0268, -0.0107] | ratio 0.897 [0.852, 0.941] | pre-specified reading: different field / magnification / cropping
+722.5s	62	  NIKON 2984x2304: n 6 | diff -0.0114 [-0.0340, +0.0265] | ratio 0.937 [0.812, 1.146] | pre-specified reading: same field supported (0.90-1.10)
+722.5s	63	cell 2 minutes 11.8
+722.6s	64	complete-case originals 1212 (PC08: 1212) | 951x874 images 63 | of these in the complete-case set 63
+733.7s	65	mean_width done 12.0 min
+743.9s	66	arteriolar_width done 12.2 min
+754.1s	67	venular_width done 12.3 min
+754.1s	68	
+754.1s	69	===== width associations by unit and model (uncorrected; patient-clustered bootstrap 2,000, seed 11) =====
+754.1s	70	          target                    unit                         model    n covariate     beta       lo      hi  pct_of_mean  ci_excl_0
+754.1s	71	      mean_width         AutoMorph units                    all images 1153     age10   0.9672   0.2474  1.7011       0.8264       True
+754.1s	72	      mean_width         AutoMorph units                    all images 1153    female   2.6175   0.6560  4.4757       2.2366       True
+754.1s	73	      mean_width         AutoMorph units                    all images 1153  diabetes  -0.3751  -3.2107  2.4997      -0.3205      False
+754.1s	74	      mean_width         AutoMorph units                    all images 1153     nikon   2.2937  -2.0114  6.6830       1.9599      False
+754.1s	75	      mean_width         AutoMorph units             excluding 951x874 1147     age10   0.4447  -0.1480  1.0490       0.3789      False
+754.1s	76	      mean_width         AutoMorph units             excluding 951x874 1147    female   3.0019   1.0607  4.7604       2.5573       True
+754.1s	77	      mean_width         AutoMorph units             excluding 951x874 1147  diabetes   1.4687  -0.9921  3.9971       1.2512      False
+754.1s	78	      mean_width         AutoMorph units             excluding 951x874 1147     nikon   1.6065  -2.5011  5.8105       1.3686      False
+754.1s	79	      mean_width         AutoMorph units adjusted for image-size group 1153     age10   0.2483  -0.2016  0.7104       0.2122      False
+754.1s	80	      mean_width         AutoMorph units adjusted for image-size group 1153    female   2.7891   1.3492  4.1973       2.3833       True
+754.1s	81	      mean_width         AutoMorph units adjusted for image-size group 1153  diabetes   1.3938  -0.4672  3.3034       1.1910      False
+754.1s	82	      mean_width         AutoMorph units adjusted for image-size group 1153     nikon -14.1179 -15.7093 -0.1485     -12.0634       True
+754.1s	83	      mean_width standardized-grid units                    all images 1153     age10   0.0004  -0.0190  0.0213       0.0086      False
+754.1s	84	      mean_width standardized-grid units                    all images 1153    female   0.1341   0.0737  0.1934       2.6639       True
+754.1s	85	      mean_width standardized-grid units                    all images 1153  diabetes   0.0813   0.0058  0.1604       1.6149       True
+754.1s	86	      mean_width standardized-grid units                    all images 1153     nikon   0.1929   0.0249  0.3585       3.8323       True
+754.1s	87	      mean_width standardized-grid units             excluding 951x874 1147     age10   0.0089  -0.0099  0.0286       0.1772      False
+754.1s	88	      mean_width standardized-grid units             excluding 951x874 1147    female   0.1285   0.0678  0.1891       2.5545       True
+754.1s	89	      mean_width standardized-grid units             excluding 951x874 1147  diabetes   0.0523  -0.0214  0.1323       1.0395      False
+754.1s	90	      mean_width standardized-grid units             excluding 951x874 1147     nikon   0.2039   0.0373  0.3695       4.0549       True
+754.1s	91	      mean_width standardized-grid units adjusted for image-size group 1153     age10   0.0092  -0.0098  0.0285       0.1830      False
+754.1s	92	      mean_width standardized-grid units adjusted for image-size group 1153    female   0.1243   0.0641  0.1820       2.4692       True
+754.1s	93	      mean_width standardized-grid units adjusted for image-size group 1153  diabetes   0.0520  -0.0218  0.1335       1.0336      False
+754.1s	94	      mean_width standardized-grid units adjusted for image-size group 1153     nikon   0.3228   0.0406  0.3809       6.4127       True
+754.1s	95	arteriolar_width         AutoMorph units                    all images 1184     age10   1.5855   0.7240  2.4516       1.5260       True
+754.1s	96	arteriolar_width         AutoMorph units                    all images 1184    female   3.5361   1.6027  5.6899       3.4032       True
+754.1s	97	arteriolar_width         AutoMorph units                    all images 1184  diabetes  -6.9780  -9.8778 -3.8818      -6.7158       True
+754.1s	98	arteriolar_width         AutoMorph units                    all images 1184     nikon   6.7155   1.9295 11.6532       6.4632       True
+754.1s	99	arteriolar_width         AutoMorph units             excluding 951x874 1148     age10  -0.7633  -1.3209 -0.2111      -0.7226       True
+754.1s	100	arteriolar_width         AutoMorph units             excluding 951x874 1148    female   3.3599   1.7449  4.9656       3.1808       True
+754.1s	101	arteriolar_width         AutoMorph units             excluding 951x874 1148  diabetes   0.9457  -1.0316  2.9837       0.8952      False
+754.1s	102	arteriolar_width         AutoMorph units             excluding 951x874 1148     nikon   3.8276  -0.4314  8.0097       3.6236      False
+754.1s	103	arteriolar_width         AutoMorph units adjusted for image-size group 1184     age10  -0.9257  -1.3478 -0.4606      -0.8910       True
+754.1s	104	arteriolar_width         AutoMorph units adjusted for image-size group 1184    female   3.2213   1.9566  4.5117       3.1003       True
+754.1s	105	arteriolar_width         AutoMorph units adjusted for image-size group 1184  diabetes   0.8232  -0.6117  2.3124       0.7923      False
+754.1s	106	arteriolar_width         AutoMorph units adjusted for image-size group 1184     nikon  -2.2521  -3.8565  1.9263      -2.1675      False
+754.1s	107	arteriolar_width standardized-grid units                    all images 1184     age10  -0.1010  -0.1235 -0.0769      -2.2071       True
+754.1s	108	arteriolar_width standardized-grid units                    all images 1184    female   0.1391   0.0799  0.2007       3.0389       True
+754.1s	109	arteriolar_width standardized-grid units                    all images 1184  diabetes   0.2167   0.1341  0.3003       4.7360       True
+754.1s	110	arteriolar_width standardized-grid units                    all images 1184     nikon   0.2180   0.0307  0.4109       4.7630       True
+754.1s	111	arteriolar_width standardized-grid units             excluding 951x874 1148     age10  -0.0431  -0.0615 -0.0232      -0.9521       True
+754.1s	112	arteriolar_width standardized-grid units             excluding 951x874 1148    female   0.1411   0.0873  0.1965       3.1173       True
+754.1s	113	arteriolar_width standardized-grid units             excluding 951x874 1148  diabetes   0.0262  -0.0340  0.0882       0.5796      False
+754.1s	114	arteriolar_width standardized-grid units             excluding 951x874 1148     nikon   0.2900   0.1139  0.4743       6.4072       True
+754.1s	115	arteriolar_width standardized-grid units adjusted for image-size group 1184     age10  -0.0418  -0.0601 -0.0219      -0.9136       True
+754.1s	116	arteriolar_width standardized-grid units adjusted for image-size group 1184    female   0.1476   0.0953  0.2016       3.2258       True
+754.1s	117	arteriolar_width standardized-grid units adjusted for image-size group 1184  diabetes   0.0217  -0.0357  0.0835       0.4733      False
+754.1s	118	arteriolar_width standardized-grid units adjusted for image-size group 1184     nikon   0.7797   0.0983  0.8341      17.0393       True
+754.1s	119	   venular_width         AutoMorph units                    all images 1163     age10   1.2691   0.3675  2.1953       1.0771       True
+754.1s	120	   venular_width         AutoMorph units                    all images 1163    female   2.3200   0.3149  4.3336       1.9691       True
+754.1s	121	   venular_width         AutoMorph units                    all images 1163  diabetes  -3.4926  -6.9247  0.0652      -2.9642      False
+754.1s	122	   venular_width         AutoMorph units                    all images 1163     nikon   5.4353  -0.1361 11.5372       4.6131      False
+754.1s	123	   venular_width         AutoMorph units             excluding 951x874 1148     age10  -0.0832  -0.7089  0.5545      -0.0701      False
+754.1s	124	   venular_width         AutoMorph units             excluding 951x874 1148    female   2.4017   0.5988  4.1831       2.0232       True
+754.1s	125	   venular_width         AutoMorph units             excluding 951x874 1148  diabetes   0.9764  -1.6157  3.5971       0.8225      False
+754.1s	126	   venular_width         AutoMorph units             excluding 951x874 1148     nikon   3.8776  -1.4117  9.1105       3.2665      False
+754.1s	127	   venular_width         AutoMorph units adjusted for image-size group 1163     age10  -0.2417  -0.7505  0.3040      -0.2051      False
+754.1s	128	   venular_width         AutoMorph units adjusted for image-size group 1163    female   2.3576   0.8654  3.8107       2.0010       True
+754.1s	129	   venular_width         AutoMorph units adjusted for image-size group 1163  diabetes   0.8393  -1.2427  2.9802       0.7123      False
+754.1s	130	   venular_width         AutoMorph units adjusted for image-size group 1163     nikon -16.0078 -17.7608  0.7434     -13.5861      False
+754.1s	131	   venular_width standardized-grid units                    all images 1163     age10  -0.0365  -0.0582 -0.0126      -0.7153       True
+754.1s	132	   venular_width standardized-grid units                    all images 1163    female   0.1010   0.0364  0.1628       1.9794       True
+754.1s	133	   venular_width standardized-grid units                    all images 1163  diabetes   0.0980   0.0101  0.1910       1.9219       True
+754.1s	134	   venular_width standardized-grid units                    all images 1163     nikon   0.2863   0.0459  0.5364       5.6122       True
+754.1s	135	   venular_width standardized-grid units             excluding 951x874 1148     age10  -0.0145  -0.0359  0.0088      -0.2845      False
+754.1s	136	   venular_width standardized-grid units             excluding 951x874 1148    female   0.1012   0.0368  0.1636       1.9892       True
+754.1s	137	   venular_width standardized-grid units             excluding 951x874 1148  diabetes   0.0257  -0.0580  0.1154       0.5055      False
+754.1s	138	   venular_width standardized-grid units             excluding 951x874 1148     nikon   0.3113   0.0711  0.5672       6.1200       True
+754.1s	139	   venular_width standardized-grid units adjusted for image-size group 1163     age10  -0.0123  -0.0336  0.0102      -0.2408      False
+754.1s	140	   venular_width standardized-grid units adjusted for image-size group 1163    female   0.1052   0.0433  0.1665       2.0627       True
+754.1s	141	   venular_width standardized-grid units adjusted for image-size group 1163  diabetes   0.0248  -0.0587  0.1145       0.4869      False
+754.1s	142	   venular_width standardized-grid units adjusted for image-size group 1163     nikon   0.2404   0.1080  0.3166       4.7131       True
+754.1s	143	image-size groups used as indicators (reference Canon 2984x2304): ['Canon 2390x1880', 'Canon 2420x1880', 'Canon 951x874', 'NIKON 2672x2056', 'NIKON 2984x2304']
+754.1s	144	cell 3 minutes 12.3
+794.1s	145	pc03_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc03-fives-gpu/pc03_outputs']
+832.2s	146	pc10_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc10-c-fives-m3-cpu/pc10_outputs']
+832.8s	147	FIVES images with crop info 800 of 800 | Scale_resolution median 17.667 IQR [17.649, 17.684] min 12.614 max 23.877 | CV % 1.81
+834.7s	148	Spearman Scale_resolution vs RPS -0.026 | vs L* 0.004
+834.7s	149	TOTAL minutes 13.7
+838.6s	150	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+838.6s	151	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+838.8s	152	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+838.8s	153	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+839.7s	154	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+839.8s	155	[NbConvertApp] Writing 36755 bytes to __notebook__.ipynb
+843.0s	156	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+843.8s	157	[NbConvertApp] Writing 398067 bytes to __results__.html
