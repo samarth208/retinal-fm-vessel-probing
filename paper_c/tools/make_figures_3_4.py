@@ -1,0 +1,174 @@
+"""Paper C, Figures 3 and 4, drawn only from logged outputs (no image or per-image data).
+
+Sources (all in paper_c/results):
+  Figure 3: pc06_v1/pc06_v1_log_clean.txt, PRIMARY block (pre-registered experiment B, plausibility bounds applied).
+  Figure 4 top row: pc09_v1/pc09_v1_log_clean.txt (all 2,425 originals).
+  Figure 4 bottom row: pc13_v1/pc13_v1_extract_for_figures.txt (lines copied verbatim from pc13_v1_log_clean.txt,
+                       SHA-256 70a5a5b12d822ef6; the extract keeps the original line numbers).
+Every plotted value is printed with its source line so it can be checked against the log.
+Usage: python make_figures_3_4.py <paper_c_root>
+"""
+import re, sys, pathlib
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+
+ROOT = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else '.')
+RES, OUT = ROOT/'results', ROOT/'figures'
+OUT.mkdir(exist_ok=True)
+STRIP = lambda l: re.sub(r'^\s*[\d.]+s\t\d+\t', '', l.rstrip('\n'))
+OI = dict(blue='#0072B2', orange='#E69F00', green='#009E73', verm='#D55E00', purple='#CC79A7', sky='#56B4E9', grey='#7F7F7F', black='#000000')
+plt.rcParams.update({'font.family': 'DejaVu Sans', 'font.size': 7.5, 'axes.titlesize': 8, 'axes.labelsize': 7.5,
+                     'xtick.labelsize': 7, 'ytick.labelsize': 7, 'legend.fontsize': 6.8, 'axes.linewidth': 0.6,
+                     'xtick.major.width': 0.6, 'ytick.major.width': 0.6, 'savefig.dpi': 300, 'pdf.fonttype': 42})
+SRC = []  # (figure, item, value, source)
+
+# ---------------------------------------------------------------- Figure 3
+L6 = [STRIP(l) for l in open(RES/'pc06_v1'/'pc06_v1_log_clean.txt')]
+start = next(i for i, l in enumerate(L6) if l.startswith('===== PRIMARY'))
+end = next(i for i, l in enumerate(L6) if i > start and l.startswith('===== SENSITIVITY'))
+hdr = L6[start+1].split()
+TG = ['vessel_density', 'fractal_dimension', 'mean_width', 'arteriolar_width', 'venular_width']
+B = {}
+for i in range(start+2, end):
+    t = L6[i].split()
+    for tg in TG:
+        if tg in t:
+            k = t.index(tg)
+            if k == 0: continue  # dose-slope rows (no contrast name)
+            d = dict(zip(hdr[2:], t[k+1:]))
+            m = re.search(r'\((E\d\d|EG|EH|NE)\)|^(E05|E15|LY|MR)', ' '.join(t[:k]))
+            cond = m.group(1) or m.group(2)
+            B[(cond, tg)] = dict(mean=float(d['mean_delta']), lo=float(d['ci_lo']), hi=float(d['ci_hi']), mrep=float(d['m_rep']),
+                                 mbio=float(d['m_bio']), cls=d['class_m_rep'], line=i+1)
+CONDS = [('E05', 'E05, 0.5×', 'dose'), ('E10', 'E10, 1×', 'dose'), ('E15', 'E15, 1.5×', 'dose'),
+         ('EG', 'EG, darkening only', 'dec'), ('EH', 'EH, hue only', 'dec'), ('NE', 'NE, noise only', 'dec'),
+         ('LY', 'LY, lens yellowing', 'phys'), ('MR', 'MR, melanin model', 'phys')]
+assert len(B) == 40, len(B)
+GCOL = {'dose': OI['blue'], 'dec': OI['verm'], 'phys': OI['purple']}
+YPOS = {'E05': 0, 'E10': 1, 'E15': 2, 'EG': 3.6, 'EH': 4.6, 'NE': 5.6, 'LY': 7.2, 'MR': 8.2}
+TITLES = ['Vessel density', 'Fractal dimension', 'Mean width', 'Arteriolar width', 'Venular width']
+fig, axs = plt.subplots(1, 5, figsize=(6.85, 2.9), sharey=True, sharex=True)
+for ax, tg, ttl in zip(axs, TG, TITLES):
+    mrep, mbio = B[('E10', tg)]['mrep'], B[('E10', tg)]['mbio']
+    ax.axvspan(-1, 1, color='#E6E6E6', lw=0, zorder=0)
+    for s in (-1, 1): ax.axvline(s*mbio/mrep, color=OI['grey'], lw=0.6, ls=':', zorder=1)
+    ax.axvline(0, color=OI['black'], lw=0.5, zorder=1)
+    for c, lab, g in CONDS:
+        r = B[(c, tg)]; y = YPOS[c]; col = GCOL[g]
+        x, lo, hi = r['mean']/mrep, r['lo']/mrep, r['hi']/mrep
+        ax.plot([lo, hi], [y, y], color=col, lw=1.1, zorder=2, solid_capstyle='butt')
+        fs = {'sensitive': 'full', 'robust': 'none', 'inconclusive': 'left'}[r['cls']]
+        ax.plot([x], [y], marker='o', ms=4.2, color=col, mfc=col if fs != 'none' else 'white', fillstyle=fs if fs == 'left' else 'full',
+                mec=col, mew=0.9, zorder=3, **({'markerfacecoloralt': 'white'} if fs == 'left' else {}))
+        SRC.append(('Fig3', f'{c} {tg} mean/m_rep', round(x, 3), f'pc06 line {r["line"]}: mean {r["mean"]} CI [{r["lo"]}, {r["hi"]}] m_rep {mrep} class {r["cls"]}'))
+    ax.set_title(ttl, pad=3)
+    ax.set_xlim(-2.8, 1.6); ax.set_xticks([-2, -1, 0, 1])
+    ax.tick_params(axis='y', length=0)
+    for sp in ('top', 'right', 'left'): ax.spines[sp].set_visible(False)
+axs[0].set_yticks([YPOS[c] for c, _, _ in CONDS]); axs[0].set_yticklabels([lab for _, lab, _ in CONDS])
+axs[0].set_ylim(8.8, -0.6)
+for (yl, txt) in ((-0.45, 'Pigmentation colour'), (3.15, 'Decomposition of E10'), (6.75, 'Physical models')):
+    axs[0].annotate(txt, xy=(0, yl), xycoords=('axes fraction', 'data'), xytext=(-82, 0), textcoords='offset points', fontsize=6.8,
+                    fontweight='bold', ha='left', va='center', annotation_clip=False)
+fig.supxlabel('Mean change from control, in repeatability margins (m_rep); bars = 95% CI', fontsize=7.5, y=0.06)
+leg = [Patch(color='#E6E6E6', label='within ±1 m_rep'), Line2D([], [], color=OI['grey'], ls=':', lw=0.8, label='± biological margin (m_bio)'),
+       Line2D([], [], marker='o', ls='', color='k', mfc='white', ms=4, label='robust'),
+       Line2D([], [], marker='o', ls='', color='k', fillstyle='left', markerfacecoloralt='white', ms=4, label='inconclusive'),
+       Line2D([], [], marker='o', ls='', color='k', ms=4, label='sensitive')]
+fig.legend(handles=leg, loc='lower center', ncol=5, frameon=False, bbox_to_anchor=(0.55, -0.02))
+fig.subplots_adjust(left=0.17, right=0.995, top=0.9, bottom=0.25, wspace=0.12)
+fig.savefig(OUT/'fig3_experiment_B.png'); fig.savefig(OUT/'fig3_experiment_B.pdf'); plt.close(fig)
+
+# ---------------------------------------------------------------- Figure 4
+def read_g(path, numbered):
+    G = {'grid': {}, 'scen': {}, 'lam': {}, 'tert': {}}
+    lines = [STRIP(l) for l in open(path)]
+    sec = None
+    for j, raw in enumerate(lines):
+        if numbered:
+            ln, l = raw.split('|', 1); ln = int(ln)
+        else:
+            ln, l = j+1, raw
+        if l.startswith('===== empirical'): sec = 'lam'; continue
+        if l.startswith('===== scenarios'): sec = 'scen'; continue
+        if l.startswith('grid (age and camera'): sec = 'grid'; continue
+        if l.startswith('===== tertile'): sec = 'tert'; continue
+        t = l.split()
+        if not t or t[0] not in ('arteriolar_width', 'venular_width'): continue
+        tg = t[0]
+        if sec in ('scen', 'grid') and len(t) == 9 and t[1] == 'age10' and re.fullmatch(r'[01]\.\d\d', t[2]):
+            G['grid'].setdefault(tg, []).append((float(t[2]), float(t[3]), float(t[4]), float(t[5]), ln)); continue
+        if sec == 'lam' and len(t) == 6:
+            G['lam'][tg] = dict(est=float(t[2]), lo=float(t[3]), hi=float(t[4]), line=ln)
+        elif sec == 'scen' and len(t) > 1 and t[1] == 'age10':
+            m = re.match(r'(arteriolar_width|venular_width)\s+age10\s+(.+?)\s+(NaN|[-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s', l.strip())
+            if m and re.search('[a-z]', m.group(2)): G['scen'][(tg, m.group(2))] = dict(lam=m.group(3), b=float(m.group(4)), lo=float(m.group(5)), hi=float(m.group(6)), line=ln)
+        elif sec == 'tert' and 'RPS' in t:
+            m = re.match(r'(arteriolar_width|venular_width)\s+RPS tertile \(pre-registered\)\s+(.+?)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)$', l.strip())
+            if m: G['tert'][(tg, m.group(2))] = dict(b=float(m.group(3)), lo=float(m.group(4)), hi=float(m.group(5)), line=ln)
+    return G
+G9 = read_g(RES/'pc09_v1'/'pc09_v1_log_clean.txt', False)
+G13 = read_g(RES/'pc13_v1'/'pc13_v1_extract_for_figures.txt', True)
+for nm, G in (('PC09', G9), ('PC13', G13)):
+    assert all(len(G['grid'][t]) == 21 for t in ('arteriolar_width', 'venular_width')), nm
+    assert len(G['lam']) == 2 and len([k for k in G['tert'] if k[0] == 'arteriolar_width']) == 7, (nm, G['lam'], G['tert'].keys())
+    for t in ('arteriolar_width', 'venular_width'):  # built-in check: grid end points equal the scenario rows
+        g = {round(x[0], 2): x for x in G['grid'][t]}
+        assert abs(g[0.0][1] - G['scen'][(t, 'hue only')]['b']) < 1e-9 and abs(g[1.0][1] - G['scen'][(t, 'full transfer (pre-registered)')]['b']) < 1e-9, (nm, t)
+
+ROWS = [('All 2,425 originals\n(pre-registered sample)', G9, 'pc09'), ('Without 63 low-resolution\nimages (post hoc)', G13, 'pc13')]
+fig, axs = plt.subplots(2, 3, figsize=(6.85, 4.7), sharex=True)
+for r, (rlab, G, src) in enumerate(ROWS):
+    for c, tg in enumerate(['arteriolar_width', 'venular_width']):
+        ax = axs[r, c]; g = np.array([x[:4] for x in G['grid'][tg]]); u = G['scen'][(tg, 'no correction')]; lam = G['lam'][tg]
+        ax.axvspan(lam['lo'], max(lam['hi'], lam['lo'] + 0.008), color=OI['orange'], alpha=0.28, lw=0)
+        ax.axvline(lam['est'], color=OI['orange'], lw=1.0)
+        ax.axhspan(u['lo'], u['hi'], color='#D9D9D9', alpha=0.6, lw=0)
+        ax.axhline(u['b'], color=OI['grey'], lw=0.9, ls='--')
+        ax.axhline(0, color='k', lw=0.6)
+        ax.fill_between(g[:, 0], g[:, 2], g[:, 3], color=OI['blue'], alpha=0.22, lw=0)
+        ax.plot(g[:, 0], g[:, 1], color=OI['blue'], lw=1.4)
+        ax.plot([0], [g[0, 1]], 'o', color=OI['blue'], ms=3.5); ax.plot([1], [g[-1, 1]], 's', color=OI['blue'], ms=3.8)
+        for x in G['grid'][tg]: SRC.append(('Fig4', f'{src} {tg} age lambda {x[0]:.2f}', x[1], f'{src} line {x[4]}: CI [{x[2]}, {x[3]}]'))
+        SRC.append(('Fig4', f'{src} {tg} age uncorrected', u['b'], f'{src} line {u["line"]}: CI [{u["lo"]}, {u["hi"]}]'))
+        SRC.append(('Fig4', f'{src} {tg} empirical lambda', lam['est'], f'{src} line {lam["line"]}: CI [{lam["lo"]}, {lam["hi"]}]'))
+    ax = axs[r, 2]; tg = 'arteriolar_width'
+    u = G['tert'][(tg, 'no correction')]
+    ax.axhspan(u['lo'], u['hi'], color='#D9D9D9', alpha=0.6, lw=0); ax.axhline(u['b'], color=OI['grey'], lw=0.9, ls='--'); ax.axhline(0, color='k', lw=0.6)
+    lam = G['lam'][tg]
+    ax.axvspan(lam['lo'], max(lam['hi'], lam['lo'] + 0.008), color=OI['orange'], alpha=0.28, lw=0); ax.axvline(lam['est'], color=OI['orange'], lw=1.0)
+    pts = [(0.0, 'hue only'), (0.04, 'partial 0.04'), (0.10, 'partial 0.10'), (0.20, 'partial 0.20'), (1.0, 'full transfer')]
+    xs = [p[0] for p in pts]; ys = [G['tert'][(tg, p[1])]['b'] for p in pts]
+    ax.plot(xs, ys, color=OI['blue'], lw=0.8, alpha=0.6)
+    for x, k in pts:
+        v = G['tert'][(tg, k)]
+        ax.errorbar([x], [v['b']], yerr=[[v['b']-v['lo']], [v['hi']-v['b']]], fmt='s' if x == 1 else 'o', color=OI['blue'], ms=3.5, lw=0.9, capsize=1.5)
+        SRC.append(('Fig4', f'{src} tertile {k}', v['b'], f'{src} line {v["line"]}: CI [{v["lo"]}, {v["hi"]}]'))
+    SRC.append(('Fig4', f'{src} tertile uncorrected', u['b'], f'{src} line {u["line"]}: CI [{u["lo"]}, {u["hi"]}]'))
+    axs[r, 0].set_ylabel(rlab, fontsize=7.2, labelpad=4)
+for c, ttl in enumerate(['Arteriolar width, age per 10 years', 'Venular width, age per 10 years', 'Arteriolar width, most minus\nleast pigmented RPS third']):
+    axs[0, c].set_title(ttl, pad=4)
+for c in range(3):
+    lo = min(axs[0, c].get_ylim()[0], axs[1, c].get_ylim()[0]); hi = max(axs[0, c].get_ylim()[1], axs[1, c].get_ylim()[1])
+    for r in range(2): axs[r, c].set_ylim(lo, hi)
+for ax, lab in zip(axs.flat, 'abcdef'):
+    ax.text(0.02, 0.98, lab, transform=ax.transAxes, fontweight='bold', va='top', fontsize=8.5)
+    ax.set_xlim(-0.03, 1.03); ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+    for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
+fig.supxlabel('Lightness transfer λ  (0 = hue correction only; 1 = full transfer)', fontsize=7.5, y=0.085)
+fig.text(0.008, 0.5, 'Coefficient (AutoMorph units)', rotation=90, va='center', fontsize=7.5)
+leg = [Line2D([], [], color=OI['blue'], lw=1.4, label='corrected coefficient (95% CI)'),
+       Line2D([], [], color=OI['grey'], ls='--', lw=0.9, label='uncorrected (grey band: 95% CI)'),
+       Patch(color=OI['orange'], alpha=0.45, label='empirical λ (95% CI)'),
+       Line2D([], [], marker='s', ls='', color=OI['blue'], ms=4, label='λ = 1, pre-registered correction')]
+fig.legend(handles=leg, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.55, -0.01), columnspacing=2.5)
+fig.subplots_adjust(left=0.12, right=0.99, top=0.92, bottom=0.2, hspace=0.18, wspace=0.28)
+fig.savefig(OUT/'fig4_experiment_G.png'); fig.savefig(OUT/'fig4_experiment_G.pdf'); plt.close(fig)
+
+with open(OUT/'figures_3_4_values.txt', 'w') as f:
+    for s in SRC: f.write(' | '.join(map(str, s)) + '\n')
+print('plotted values:', len(SRC)); print('written:', sorted(p.name for p in OUT.glob('fig[34]_*')))
