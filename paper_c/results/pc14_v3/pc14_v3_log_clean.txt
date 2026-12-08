@@ -1,0 +1,55 @@
+10.1s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.1s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.1s	3	0.00s - to python to disable frozen modules.
+10.1s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+11.0s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.0s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.0s	7	0.00s - to python to disable frozen modules.
+11.0s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+96.9s	9	pc10_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc10-c-fives-m3-cpu/pc10_outputs']
+138.1s	10	pc03_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc03-fives-gpu/pc03_outputs']
+138.3s	11	PC10 per-image rows 800 | categories {'N': 200, 'A': 200, 'D': 200, 'G': 200}
+138.3s	12	Bland-Altman VD: {'n': 796.0, 'bias': -0.01965, 'loa_lo': -0.0332, 'loa_hi': -0.0061, 'prop_slope': 0.13837, 'prop_intercept': -0.02884}
+138.8s	13	VD error per SD of RPS, adjusted for category: -0.00133 [np.float64(-0.00195), np.float64(-0.00075)] | SD of RPS in FIVES 12.31228
+139.8s	14	images 800 | rejects 163 | by category {'A': {'sum': 12, 'size': 200}, 'D': {'sum': 48, 'size': 200}, 'G': {'sum': 87, 'size': 200}, 'N': {'sum': 16, 'size': 200}}
+142.3s	15	category-standardised reject probability by RPS tertile: [0.108, 0.1, 0.385] | 95% CI [[0.069, 0.152], [0.065, 0.136], [0.324, 0.452]]
+142.3s	16	N [(0, 36), (1, 76), (15, 88)]
+142.3s	17	D [(17, 90), (15, 78), (16, 32)]
+142.3s	18	G [(2, 11), (5, 51), (80, 138)]
+142.3s	19	A [(7, 130), (5, 61), (0, 9)]
+142.3s	20	all built-in checks passed | cell 1 minutes 2.1
+142.5s	21	(a) n plotted 796 | graded reject among plotted 159 | bias -0.019648 | LoA -0.033195 -0.0061 | proportional line: intercept -0.028841 slope 0.138368 | RPS colour range -1.21 48.0
+142.5s	22	(b) category A n 200 | fitted intercept at mean RPS -0.018197 | common slope -0.001331
+142.5s	23	(b) category D n 200 | fitted intercept at mean RPS -0.022563 | common slope -0.001331
+142.5s	24	(b) category N n 200 | fitted intercept at mean RPS -0.01791 | common slope -0.001331
+142.5s	25	(b) category G n 196 | fitted intercept at mean RPS -0.019975 | common slope -0.001331
+142.5s	26	(b) n in model 796
+142.5s	27	(c) A low 7 130 0.0538 Wilson 0.0263 0.107
+142.5s	28	(c) A mid 5 61 0.082 Wilson 0.0355 0.1779
+142.5s	29	(c) A high 0 9 0.0 Wilson 0.0 0.2992
+142.5s	30	(c) D low 17 90 0.1889 Wilson 0.1214 0.2818
+142.5s	31	(c) D mid 15 78 0.1923 Wilson 0.1202 0.2934
+142.5s	32	(c) D high 16 32 0.5 Wilson 0.3363 0.6637
+142.5s	33	(c) N low 0 36 0.0 Wilson 0.0 0.0964
+142.5s	34	(c) N mid 1 76 0.0132 Wilson 0.0023 0.0708
+142.5s	35	(c) N high 15 88 0.1705 Wilson 0.1061 0.2624
+142.5s	36	(c) G low 2 11 0.1818 Wilson 0.0514 0.477
+142.5s	37	(c) G mid 5 51 0.098 Wilson 0.0426 0.2098
+142.5s	38	(c) G high 80 138 0.5797 Wilson 0.4963 0.6588
+142.5s	39	(c) standardised low 0.1078 bootstrap CI 0.0693 0.1517
+142.5s	40	(c) standardised mid 0.0997 bootstrap CI 0.0651 0.1364
+142.5s	41	(c) standardised high 0.3851 bootstrap CI 0.324 0.4519
+147.7s	42	(c) sensitivity: equal-weight direct standardisation by RPS tertile [0.1061, 0.0964, 0.3125] | 95% CI [[0.0513, 0.1792], [0.0616, 0.1315], [0.2618, 0.3661]] | replicates with an empty cell 0 | high/low ratio 2.94 | model-based high/low ratio 3.57 | unadjusted high/low ratio 4.27
+147.7s	43	cell 2 saved | minutes 2.2
+191.4s	44	pc01_outputs 1 ['/kaggle/input/notebooks/samarthmishra208/pc01-pilot-gpu/pc01_outputs']
+191.4s	45	example image tr_552_N 552_N.png | RPS 22.91 | L* 19.9 | Dice 0.889 | sensitivity 0.81 | M1 grade 0
+196.6s	46	zoom box (y, x, side) 640 248 509 | missed pixels in box 13453 of 72210 | E10 luminance factor 0.577 | pixels: both 306276 missed 72210 AutoMorph only 4286
+206.1s	47	saved ['fig2_example_fives.png', 'fig5_experiment_C.pdf', 'fig5_experiment_C.png'] | TOTAL minutes 3.2
+210.1s	48	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+210.1s	49	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+210.3s	50	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+210.3s	51	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+211.4s	52	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+211.5s	53	[NbConvertApp] Writing 27441 bytes to __notebook__.ipynb
+215.3s	54	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+216.1s	55	[NbConvertApp] Writing 423187 bytes to __results__.html
