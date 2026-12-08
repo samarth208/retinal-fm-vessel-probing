@@ -55,7 +55,7 @@ with tempfile.TemporaryDirectory() as tmp:
     M = '{http://schemas.openxmlformats.org/officeDocument/2006/math}oMathPara'
     maths = [q._p.find('.//' + M) for q in docx.Document(ed).paragraphs]
     maths = [m for m in maths if m is not None]
-assert len(maths) == len(eqp) == 3, (len(maths), len(eqp))
+assert len(maths) == len(eqp) >= 1, (len(maths), len(eqp))
 for p, m in zip(eqp, maths):
     for r in list(p._p):
         if r.tag.endswith('}r'):

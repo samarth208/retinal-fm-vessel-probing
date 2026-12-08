@@ -62,7 +62,7 @@ def table(header,rows,widths,size=9,keep=False):
 p=para('Supplementary Materials',size=16); p.runs[0].bold=True
 para('Biology or Measurement? How Fundus Pigmentation Affects AI-Derived Retinal Vascular Biomarkers',italic=True,size=12)
 para('Samarth Mishra, Independent Researcher, Cupertino, CA, USA. Correspondence: samarthmishra208@gmail.com')
-para('Contents: Table S1, protocol amendments; Section S2, pilot of experiment B (Tables S2 and S3). Abbreviations and units follow the main text; widths are in AutoMorph units (AU).')
+para('Contents: Table S1, protocol amendments; Section S2, pilot of experiment B (Tables S2 and S3); Section S3, supplementary methods; Section S4, supplementary results (Tables S4 to S9). Abbreviations and units follow the main text; widths are in AutoMorph units (AU).')
 
 d.add_heading('Table S1. Protocol amendments',level=1)
 para('The protocol (version 1) was written on 5 December 2026 at 15:49 PST. Every amendment was added to the same document with its date, time and reason before the data it affects were analysed. All times are PST on 5 December 2026. The full text of each amendment is in preregistration.md in the project repository.')
@@ -107,4 +107,47 @@ print([ (A[(k,t)]['n']) for _,k in cond for t,_,_ in tg])
 para('At the realistic strength E, vessel density, fractal dimension and mean width were robust, and arteriolar and venular widths fell by 0.20 and 0.35 between-person SD, outside the repeatability margin. Under MEL3 and GAIN3, all A/V widths fell by 1.4 to 1.8 between-person SD, and vessel density and fractal dimension by up to 1.7 between-person SD. Over MEL1 to MEL3, the change per SD step of the chromatic melanin projection was −0.0095 for vessel density, −0.031 for fractal dimension, −0.58 AU for mean width, −6.59 AU for arteriolar width and −5.80 AU for venular width (−6.4, −7.7, −0.38, −2.6 and −2.1 repeatability margins).')
 d.add_heading('S2.5. Hypotheses under the pilot conditions',level=2)
 para('With MEL3, GAIN3, HUE3 and NOISE3 as contrasts K1 to K4, H-bin was not supported, because vessel density and fractal dimension were sensitive under GAIN3 and HUE3. H-AV was supported. H-pig was not supported: the difference between the A/V and binary families under MEL3 was −2.81 repeatability margins (95% CI −4.60 to −0.85), because the vessel-density margin is small (0.0015); in between-person SD units, vessel density, fractal dimension and both A/V widths each moved by about 1.5 to 1.7 SD (mean width by 0.17 SD). Without plausibility bounds the difference was −2.70 (−4.67 to −0.53). These conditions were far outside the natural range and are not used for the confirmatory tests, which come from the full run with the conditions of Amendment 4.')
+# Sections S3 and S4 (material moved from the main text), rendered from docs/supplement_S3_S4.md
+import copy, os, re, subprocess, tempfile
+S34 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'supplement_S3_S4.md')
+def runs(p, text, size=None):
+    text = text.replace('\\_', '_').replace('\\*', '*')
+    for k, part in enumerate(re.split(r'\*\*', text)):
+        if part:
+            r = p.add_run(part); r.bold = (k % 2 == 1)
+            if size: r.font.size = Pt(size)
+def omml(tex):
+    with tempfile.TemporaryDirectory() as tmp:
+        md = os.path.join(tmp, 'e.md'); ed = os.path.join(tmp, 'e.docx')
+        open(md, 'w').write('$$' + tex + '$$'); subprocess.run(['pandoc', md, '-o', ed], check=True)
+        M = '{http://schemas.openxmlformats.org/officeDocument/2006/math}oMathPara'
+        return [q._p.find('.//' + M) for q in docx.Document(ed).paragraphs if q._p.find('.//' + M) is not None][0]
+d.add_page_break()
+lines = open(S34).read().split('\n'); k = 0
+while k < len(lines):
+    ln = lines[k]
+    if ln.startswith('# '): d.add_heading(ln[2:], level=1)
+    elif ln.startswith('## '): d.add_heading(ln[3:], level=2)
+    elif ln.startswith('```latex'):
+        tex = lines[k + 1]; k += 2
+        p = d.add_paragraph(); p._p.append(copy.deepcopy(omml(tex))); p.alignment = 1
+    elif ln.startswith('|'):
+        rows = []
+        while k < len(lines) and lines[k].startswith('|'):
+            cells = [c.strip() for c in lines[k].strip().strip('|').split('|')]
+            if not all(set(c) <= set('- ') for c in cells): rows.append(cells)
+            k += 1
+        k -= 1
+        t = d.add_table(rows=0, cols=len(rows[0])); t.style = 'Table Grid'
+        for ri, row in enumerate(rows):
+            cs = t.add_row().cells
+            for ci, v in enumerate(row):
+                cs[ci].text = ''; pp = cs[ci].paragraphs[0]; pp.paragraph_format.space_after = Pt(0)
+                runs(pp, ('**' + v + '**') if ri == 0 else v, size=8.5)
+                pp.paragraph_format.keep_with_next = ri < len(rows) - 1
+        d.add_paragraph().paragraph_format.space_after = Pt(0)
+    elif ln.strip():
+        p = d.add_paragraph(); runs(p, ln)
+        if ln.startswith('**Table S'): p.paragraph_format.keep_with_next = True
+    k += 1
 d.save(OUT)
