@@ -191,6 +191,16 @@ for e in skids[7:]:
 idx = list(tbody).index(anchor) + 1
 for k, e in enumerate(body_out): tbody.insert(idx + k, e)
 
+# The first-page sidebar (academic editor, dates, copyright) is a table positioned
+# absolutely on the page (vertAnchor="page"), so Word places it identically whichever
+# page-1 paragraph anchors it. LibreOffice instead pushes the paragraphs that follow the
+# anchor below the sidebar, leaving page 1 nearly empty. Anchoring it after the line
+# under the keywords keeps the Word layout and lets other renderers show the front matter.
+sidebar = fm[3]
+assert sidebar.tag == W + 'tbl' and sidebar.find('.//' + W + 'tblpPr') is not None
+tbody.remove(sidebar)
+anchor.addnext(sidebar)
+
 # unique drawing ids
 for k, dp in enumerate(tbody.iter('{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}docPr')):
     dp.set('id', str(1000 + k))
