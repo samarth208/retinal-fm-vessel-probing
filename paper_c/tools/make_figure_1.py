@@ -20,8 +20,9 @@ def node(key, x, y, w, h, text, sub=None, kind='plain'):
     fc = {'plain': 'white', 'meas': '#FBE3D6', 'posthoc': 'white'}[kind]
     ls = '--' if kind == 'posthoc' else '-'
     ax.add_patch(FancyBboxPatch((x - w/2, y - h/2), w, h, boxstyle='round,pad=0.3,rounding_size=1.2', ec=ec, fc=fc, lw=1.0, ls=ls))
-    ax.text(x, y + (1.3 if sub else 0), text, ha='center', va='center', fontsize=FS, fontweight='bold' if kind != 'plain' or sub else 'normal')
-    if sub: ax.text(x, y - 2.0, sub, ha='center', va='center', fontsize=FS, color=OI['grey'])
+    two = bool(sub) and '\n' in sub
+    ax.text(x, y + (2.5 if two else 1.3 if sub else 0), text, ha='center', va='center', fontsize=FS, fontweight='bold' if kind != 'plain' or sub else 'normal')
+    if sub: ax.text(x, y - (1.5 if two else 2.0), sub, ha='center', va='center', fontsize=FS, color=OI['grey'], linespacing=1.15)
     N[key] = (x, y, w, h)
 def arrow(a, b, kind='plain', ls='-', rad=0.0, sa='bottom', ea='top', dx_a=0, dx_b=0):
     xa, ya, wa, ha = N[a]; xb, yb, wb, hb = N[b]
@@ -37,7 +38,7 @@ node('cam', 80, 52, 30, 5, 'Camera, exposure, image size')
 node('anat', 11, 31, 20, 8, 'Vessel anatomy', 'the biology')
 node('app', 38, 31, 24, 8, 'Fundus appearance', 'lightness and hue', kind='meas')
 node('qual', 66, 31, 24, 8, 'Quality grade', 'image quality assessment')
-node('scale', 89, 31, 19, 8, 'Width scale', 'image resolution', kind='posthoc')
+node('scale', 89, 31, 19, 8, 'Width scale', 'image resolution\nand calibration', kind='posthoc')
 # bottom row
 node('bio', 42, 7, 36, 8, 'AutoMorph biomarker', 'vessel density, FD, A/V widths')
 node('concl', 84, 7, 25, 8, 'Clinical conclusions', 'associations (G)')

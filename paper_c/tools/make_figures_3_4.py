@@ -198,10 +198,10 @@ for (r, c), let in zip([(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)], 'abcdef
 fig.supxlabel('Lightness transfer λ (0 = hue correction only; 1 = full transfer)', fontsize=FS, y=0.142)
 fig.text(0.005, 0.56, 'Coefficient (AutoMorph units, AU)', rotation=90, va='center', fontsize=FS)
 leg = [Line2D([], [], color=OI['blue'], lw=1.4, label='scenario-adjusted coefficient (95% CI)'),
-       Line2D([], [], color=OI['grey'], ls='--', lw=1.0, label='unadjusted (grey: 95% CI)'),
+       Line2D([], [], color=OI['grey'], ls='--', lw=1.0, label='no colour correction (grey: 95% CI)'),
        Line2D([], [], marker='D', ls='', color=OI['orange'], mec='k', mew=0.5, ms=4.5, label='empirically informed λ (strip: 95% CI)'),
        Line2D([], [], marker='o', ls='', color=OI['blue'], ms=4, label='λ = 0, hue correction only'),
-       Line2D([], [], marker='s', ls='', color=OI['blue'], ms=4.2, label='λ = 1, pre-registered correction')]
+       Line2D([], [], marker='s', ls='', color=OI['blue'], ms=4.2, label='λ = 1, full-transfer correction')]
 fig.legend(handles=leg, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.55, -0.005), columnspacing=2.0, handlelength=1.6)
 fig.subplots_adjust(left=0.135, right=0.99, top=0.9, bottom=0.215, hspace=0.22, wspace=0.32)
 fig.savefig(OUT/'fig4_experiment_G.png'); fig.savefig(OUT/'fig4_experiment_G.pdf'); plt.close(fig)
