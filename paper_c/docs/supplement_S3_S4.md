@@ -10,9 +10,9 @@ Every condition, including the control, went through the same steps: decode the 
 
 **Empirical direction E.** E is the difference in mean log linear background colour between the most and least pigmented RPS tertiles of the 300 control images, computed within camera and averaged with camera weights.
 
-**Optically motivated models.** Melanin: optical density proportional to (λ/500 nm)^−3.48 [15], applied as a double pass at effective wavelengths of 611, 549 and 464 nm (the dominant wavelengths of the sRGB primaries); in the full run its strength (d0 = 0.183) was set so that its darkening matched E10 (luminance factor 0.603). Lens yellowing: the lens density template of Stockman, MacLeod and Johnson [16], double pass, scaled by s = 0.803, which matched the mean chromatic difference between participants aged ≥ 70 and ≤ 40 years on the Canon camera.
+**Optically motivated models.** Melanin: optical density proportional to (λ/500 nm)^−3.48 [15], applied as a double pass at effective wavelengths of 611, 549 and 464 nm (the dominant wavelengths of the sRGB primaries); in the full run its strength (d0 = 0.183) was set so that its darkening matched E10 (luminance factor 0.603). Lens yellowing: the lens density template of Stockman, MacLeod and Johnson [16] (Colour & Vision Research Laboratory data file lenssmj.csv), double pass, scaled by s = 0.803, which matched the mean chromatic difference between participants aged ≥ 70 and ≤ 40 years on the Canon camera.
 
-**Manipulation check and processing.** For E05, E10 and E15, the median achieved change in log background colour had to lie within 10% (or 0.02) of the intended log transmittance in every channel; shifts in RPS and L\* were reported for every condition. The median share of clipped pixels was 0 in every condition. M0 to M2 ran on Kaggle with two NVIDIA T4 GPUs (16.6 to 18.1 s per input per GPU); M3 ran on CPU.
+**Manipulation check and processing.** For E05, E10 and E15, the median achieved change in log background colour had to lie within 10% (or 0.02) of the intended log transmittance in every channel; shifts in RPS and L\* were reported for every condition. The median share of clipped pixels was at most 0.03% in every condition. M0 to M2 ran on Kaggle with two NVIDIA T4 GPUs (16.6 to 18.1 s per input per GPU); M3 ran on CPU.
 
 ## S3.2. Why the Two Families Were Expected to Differ
 
@@ -114,9 +114,9 @@ The sensitivity model explained 40% (arteriolar) and 44% (venular) of the varian
 | Canon 2984 × 2304 | 755 | 744 | 60.1 | 25.40 | reference |
 | Canon 2390 × 1880 | 570 | 541 | 55.9 | 21.23 | 0.957 (0.933, 0.981) |
 | Canon 2420 × 1880 | 254 | 241 | 59.2 | 21.12 | 0.924 (0.896, 0.951) |
-| Canon 951 × 874 | 63 | 63 | 22.2 | 7.73 | 0.872 (0.838, 0.906) |
+| Canon 951 × 874 | 63 | 63 | 22.2 | 7.72 | 0.872 (0.838, 0.906) |
 | Canon 2672 × 2056 | 5 | 3 | 42.0 | 22.43 | 1.022 (0.729, 1.219) |
-| Nikon 2672 × 2056 | 766 | 66 | 53.6 | 21.90 | 0.897 (0.852, 0.941) |
+| Nikon 2672 × 2056 | 766 | 66 | 53.6 | 21.89 | 0.897 (0.852, 0.941) |
 | Nikon 2984 × 2304 | 9 | 6 | 47.5 | 25.26 | 0.937 (0.812, 1.146) |
 | Nikon 2390 × 1880 | 3 | 1 | 73.0 | 21.17 | too few |
 
@@ -135,7 +135,7 @@ The sensitivity model explained 40% (arteriolar) and 44% (venular) of the varian
 
 ## S4.3. Experiment C
 
-Mean width (secondary): bias −15.28 AU (−16.05 to −14.56), limits of agreement −36.46 to 5.89, r = 0.61; per SD within FIVES, adjusted for category, the error changed by −1.82 AU with RPS (−2.91 to −0.85) and +2.22 AU with L\* (1.32 to 3.16). Without rejected images (n = 637), these were +0.27 (−0.59 to 1.07) and +0.85 (0.12 to 1.60), and the association with proj\_E was +1.90 (1.17 to 2.60). These outputs are in results/pc10\_v1 and results/pc10b\_v1. Four glaucoma images had zero or undefined Dice: two AutoMorph segmentation failures, and two very dark images whose aligned manual mask was empty. The correlation between AutoMorph and manual values was r = 0.950 for VD and r = 0.929 for FD. The pre-registered Spearman correlations (unadjusted) with RPS were −0.21 for VD error, −0.14 for FD error and −0.23 for Dice, and with L\* +0.26, +0.14 and +0.24; VD and FD errors were not associated with proj\_E. Per SD of L\*, the category-adjusted odds ratio of rejection was 0.32 (0.19 to 0.47). Direct standardisation of rejection gave 0.106 (0.051 to 0.179), 0.096 (0.062 to 0.132) and 0.313 (0.262 to 0.366) in the low, middle and high RPS tertiles; the model-based and direct estimates differ in the highest tertile, where AMD had no rejects (0 of 9). Scale\_resolution was not related to RPS (Spearman −0.03) or L\* (0.00).
+Mean width (secondary): bias −15.28 AU (−16.05 to −14.56), limits of agreement −36.46 to 5.89, r = 0.61; per SD within FIVES, adjusted for category, the error changed by −1.82 AU with RPS (−2.91 to −0.85) and +2.22 AU with L\* (1.32 to 3.16). Without rejected images (n = 637), these were +0.27 (−0.59 to 1.07) and +0.85 (0.12 to 1.60), and the association with proj\_E was +1.90 (1.17 to 2.60). These outputs are in results/pc10\_v1 and results/pc10b\_v1. Four glaucoma images had zero or undefined Dice: two AutoMorph segmentation failures, and two very dark images whose aligned manual mask was empty. The correlation between AutoMorph and manual values was r = 0.950 for VD and r = 0.929 for FD. The pre-registered Spearman correlations (unadjusted) with RPS were −0.21 for VD error, −0.14 for FD error and −0.23 for Dice, and with L\* +0.26, +0.14 and +0.24; VD and FD errors were not associated with proj\_E. Per SD of L\*, the category-adjusted odds ratio of rejection was 0.315 (0.187 to 0.467). Direct standardisation of rejection gave 0.106 (0.051 to 0.179), 0.096 (0.062 to 0.132) and 0.313 (0.262 to 0.366) in the low, middle and high RPS tertiles; the model-based and direct estimates differ in the highest tertile, where AMD had no rejects (0 of 9). Scale\_resolution was not related to RPS (Spearman −0.03) or L\* (0.00).
 
 **Table S9.** Mean RPS and mean background L\* by disease category in FIVES (200 images per category).
 
