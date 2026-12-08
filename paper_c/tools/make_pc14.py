@@ -1,4 +1,4 @@
-"""Builds notebooks/pc14_fig5_fives_cpu.ipynb, version 3 (Figures 5 and 2, FIVES, CPU; second figure review, style unchanged). Plan logged before running (experiment log, 2026-12-07).
+"""Builds notebooks/pc14_fig5_fives_cpu.ipynb, version 4 (Figures 5 and 2, FIVES, CPU; v4 = v3 with two Figure 5 panel titles reworded). Plan logged before running (experiment log, 2026-12-07).
 Uses only FIVES-derived outputs (CC BY 4.0) and the FIVES images. No BRSET data.
 Cell 1 (unchanged from v1): load; M1 grades matched on file stems as PC11 cell 4; asserts that reproduce logged PC10 and PC11 numbers.
 Cell 2: Figure 5, v2. (a) Bland-Altman for vessel density, points coloured by RPS (cividis), reject-graded images as open circles with
@@ -77,7 +77,7 @@ for c, v in PC11.items():
     got = [tuple(ct.loc[(c, k)]) for k in ('low', 'mid', 'high')]; print(c, got); assert got == v, ('PC11 counts not reproduced', c, got, v)
 print('all built-in checks passed | cell 1 minutes', round((time.time()-T_START)/60, 1), flush=True)'''
 
-C2 = r'''# Cell 2 - Figure 5, version 3 (agreed style: Okabe-Ito categories, cividis for RPS, 17.0 cm, text >= 8 pt, 600 dpi PNG + PDF)
+C2 = r'''# Cell 2 - Figure 5, version 4 (agreed style: Okabe-Ito categories, cividis for RPS, 17.0 cm, text >= 8 pt, 600 dpi PNG + PDF)
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
@@ -116,7 +116,7 @@ for c in ORD:
     zs = np.linspace(z.min(), z.max(), 20); ax.plot(zs, beta[0] + off + beta[1]*(zs + mu0/sx0), color=CC[c], lw=1.6, label=CN[c])
     print('(b) category', c, 'n', int(m.sum()), '| fitted intercept at mean RPS', round(beta[0] + off + beta[1]*mu0/sx0, 6), '| common slope', round(beta[1], 6))
 ax.axhline(0, color=OI['grey'], lw=0.6, ls=':')
-ax.set_xlabel('RPS, standardised within FIVES (SD)'); ax.set_ylabel('Vessel-density error'); title(ax, 'b', 'Error versus retinal pigmentation score')
+ax.set_xlabel('RPS, standardised within FIVES (SD)'); ax.set_ylabel('Vessel-density error'); title(ax, 'b', 'Error versus retinal pigment score')
 nb = int((~np.isnan(e_all) & ~np.isnan(x)).sum()); print('(b) n in model', nb)
 ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.22), ncol=2, frameon=False, handlelength=1.4, columnspacing=1.2)
 ax.text(0.03, 0.03, f'n = {nb}; common slope {b_rps:.5f} per SD\n(95% CI {rps_lo:.5f} to {rps_hi:.5f})', transform=ax.transAxes, va='bottom', ha='left', bbox=dict(fc='white', ec='none', alpha=0.85, pad=1.5))
@@ -136,7 +136,7 @@ for j in range(3):
     ax.errorbar(xpos, 100*s0[j], yerr=[[100*(s0[j]-ci[0][j])], [100*(ci[1][j]-s0[j])]], color='k', lw=CI_LW, capsize=2)
     print('(c) standardised', ('low', 'mid', 'high')[j], round(s0[j], 4), 'bootstrap CI', round(ci[0][j], 4), round(ci[1][j], 4))
 ax.set_xticks(list(range(len(ORD))) + [i0]); ax.set_xticklabels([CN[c] for c in ORD] + ['All, category-\nstandardised'])
-ax.set_ylim(0, 100); ax.set_xlim(-0.55, i0 + 0.55); ax.set_ylabel('Graded reject (%)'); title(ax, 'c', f'Quality grading by RPS tertile (tertiles cut across all {N} FIVES images), by disease category')
+ax.set_ylim(0, 100); ax.set_xlim(-0.55, i0 + 0.55); ax.set_ylabel('Graded reject (%)'); title(ax, 'c', 'Quality grading by RPS tertile and disease category')
 ax.legend(handles=[Patch(color=TC[j], label=k) for j, k in enumerate(('lowest RPS tertile', 'middle RPS tertile', 'highest RPS tertile'))], loc='upper left', frameon=False, ncol=3)
 for a in fig.axes:
     for sp in ('top', 'right'): a.spines[sp].set_visible(False)
@@ -232,7 +232,7 @@ print('saved', sorted(p.name for p in OUT.iterdir()), '| TOTAL minutes', round((
 cells = []
 md = lambda s: cells.append({"cell_type": "markdown", "metadata": {}, "source": s})
 code = lambda s: cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s})
-md("""# PC14 v3 - Paper C Figures 5 and 2 (FIVES), CPU (second figure review; style unchanged)
+md("""# PC14 v4 - Paper C Figures 5 and 2 (FIVES), CPU (v3 with two Figure 5 panel titles reworded)
 Inputs: pc10-c-fives-m3-cpu outputs (FIVES per-image), pc03-fives-gpu outputs (AutoMorph M1 grades). FIVES is CC BY 4.0; no BRSET data.
 Cell 1 reproduces logged PC10 and PC11 numbers (asserts) before anything is drawn.""")
 code(C1); code(C2); code(C3)

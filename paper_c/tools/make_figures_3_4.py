@@ -140,7 +140,8 @@ for nm, G in (('PC09', G9), ('PC13', G13)):
     tb0, tb1 = a[('arteriolar_width', 'hue only')]['b'], a[('arteriolar_width', 'full transfer')]['b']
     assert abs(a[('arteriolar_width', 'empirical lambda')]['b'] - (tb0 + G['lam']['arteriolar_width']['est']*(tb1 - tb0))) < 2e-3, (nm, 'tertile')
 
-ROWS = [('Pre-registered sample\n(2,425 originals)', G9, 'pc09', '1,212'), ('Without 63 low-resolution\nimages (post hoc; 2,362)', G13, 'pc13', '1,149')]
+# regression n per panel (complete covariates and a valid width; PC12 log: same models, same n)
+ROWS = [('Pre-registered sample\n(2,425 originals)', G9, 'pc09', ('1,184', '1,163')), ('Without 63 low-resolution\nimages (post hoc; 2,362)', G13, 'pc13', ('1,148', '1,148'))]
 fig, axs = plt.subplots(2, 3, figsize=(W, 5.5), sharex=True)
 def marks(ax, x0, y0, x1, y1, xe, ye, elo=None, ehi=None, label=False):
     ax.plot([x0], [y0], 'o', color=OI['blue'], ms=4, zorder=4)
@@ -164,7 +165,7 @@ for r, (rlab, G, src, ncc) in enumerate(ROWS):
         ax.fill_between(g[:, 0], g[:, 2], g[:, 3], color=OI['blue'], alpha=0.2, lw=0)
         ax.plot(g[:, 0], g[:, 1], color=OI['blue'], lw=1.4)
         marks(ax, 0, g[0, 1], 1, g[-1, 1], lam['est'], e['b'])
-        ax.text(0.98, 0.98, f'complete cases, n = {ncc}', transform=ax.transAxes, fontsize=FS, color=OI['grey'], ha='right', va='top')
+        ax.text(0.98, 0.98, f'complete cases, n = {ncc[c]}', transform=ax.transAxes, fontsize=FS, color=OI['grey'], ha='right', va='top')
         for x in G['grid'][tg]: SRC.append(('Fig4', f'{src} {tg} age lambda {x[0]:.2f}', x[1], f'{src} line {x[4]}: CI [{x[2]}, {x[3]}]'))
         SRC.append(('Fig4', f'{src} {tg} age uncorrected', u['b'], f'{src} line {u["line"]}: CI [{u["lo"]}, {u["hi"]}]'))
         SRC.append(('Fig4', f'{src} {tg} empirical lambda', lam['est'], f'{src} line {lam["line"]}: CI [{lam["lo"]}, {lam["hi"]}]'))
