@@ -1,7 +1,7 @@
 """Paper C, Figure 1: conceptual measurement framework (no data). 17.0 cm wide, text >= 8 pt, Okabe-Ito colours, 600 dpi PNG + PDF.
 Biology route: age, pigmentation and disease -> vessel anatomy -> biomarker. Measurement routes: age, pigmentation, disease and camera ->
 fundus appearance -> biomarker (B, C) and -> quality grade -> which images count (C); camera and image size -> width scale -> width
-biomarkers (post hoc, dashed). Camera has no arrow to anatomy. Experiment G is described in the caption.
+biomarkers (post hoc, dashed). Camera has no arrow to anatomy. Pigmentation -> anatomy is dotted (hypothesised); biomarker -> clinical conclusions is experiment G.
 Usage: python make_figure_1.py <paper_c_root>"""
 import sys, pathlib
 import matplotlib
@@ -35,25 +35,30 @@ node('age', 9, 52, 13, 5, 'Age'); node('pig', 28, 52, 16, 5, 'Pigmentation'); no
 node('cam', 80, 52, 30, 5, 'Camera, exposure, image size')
 # middle row
 node('anat', 11, 31, 20, 8, 'Vessel anatomy', 'the biology')
-node('app', 38, 31, 26, 8, 'Fundus appearance', 'lightness and hue', kind='meas')
-node('qual', 65, 31, 21, 8, 'Quality grade', 'darker graded lower')
-node('scale', 89, 31, 19, 8, 'Width scale', 'pixel size', kind='posthoc')
+node('app', 38, 31, 24, 8, 'Fundus appearance', 'lightness and hue', kind='meas')
+node('qual', 66, 31, 24, 8, 'Quality grade', 'image quality assessment')
+node('scale', 89, 31, 19, 8, 'Width scale', 'image resolution', kind='posthoc')
 # bottom row
-node('bio', 45, 7, 36, 8, 'AutoMorph biomarker', 'vessel density, FD, A/V widths')
-for s in ('age', 'pig', 'dis'): arrow(s, 'anat')
+node('bio', 42, 7, 36, 8, 'AutoMorph biomarker', 'vessel density, FD, A/V widths')
+node('concl', 84, 7, 25, 8, 'Clinical conclusions', 'associations (G)')
+for s in ('age', 'dis'): arrow(s, 'anat')
+arrow('pig', 'anat', ls=':')  # hypothesised biological route
 for s, dx in (('age', -8), ('pig', -4), ('dis', 0), ('cam', 6)): arrow(s, 'app', dx_b=dx)
 arrow('cam', 'scale', ls='--', dx_a=9, dx_b=0)
 arrow('anat', 'bio', dx_b=-14)
 arrow('app', 'bio', kind='meas', dx_a=2, dx_b=-2)
-arrow('qual', 'bio', kind='meas', dx_a=-2, dx_b=8)
-arrow('scale', 'bio', kind='meas', ls='--', dx_a=-4, dx_b=16)
+arrow('qual', 'bio', kind='meas', dx_a=-2, dx_b=10)
+arrow('scale', 'bio', kind='meas', ls='--', dx_a=-4, dx_b=17)
+xb, yb, wb, hb = N['bio']; xc, yc, wc, hc = N['concl']
+ax.add_patch(FancyArrowPatch((xb + wb/2 + 0.4, yb), (xc - wc/2 - 0.6, yc), arrowstyle='-|>', mutation_scale=9, lw=0.9, color=OI['grey'], shrinkA=0, shrinkB=0))
 xa, ya, wa, ha = N['app']; xq, yq, wq, hq = N['qual']
 ax.add_patch(FancyArrowPatch((xa + wa/2 + 0.4, ya), (xq - wq/2 - 0.6, yq), arrowstyle='-|>', mutation_scale=9, lw=1.6, color=OI['verm'], shrinkA=0, shrinkB=0))
 lab = dict(fontsize=FS, ha='center', va='center')
 ax.text(15.5, 19.0, 'biology', color=OI['grey'], **lab)
-ax.text(32.0, 18.5, 'measurement\n(B, C)', color=OI['verm'], **lab)
-ax.text(50.0, 18.5, 'selection of\nimages (C)', color=OI['verm'], **lab)
-ax.text(84.5, 17.0, 'unit conversion\n(post hoc)', color=OI['verm'], **lab)
+ax.text(31.0, 18.5, 'measurement\nerror (B, C)', color=OI['verm'], **lab)
+ax.text(48.5, 18.5, 'which\nimages are\nanalysed (C)', color=OI['verm'], **lab)
+ax.text(85.5, 18.5, 'conversion to AU\n(post hoc)', color=OI['verm'], **lab)
+ax.text(1.0, 4.0, 'dotted: hypothesised\ndashed: post hoc', fontsize=FS, ha='left', va='center', color=OI['grey'])
 fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
 fig.savefig(OUT/'fig1_framework.png'); fig.savefig(OUT/'fig1_framework.pdf'); plt.close(fig)
 print('written', sorted(p.name for p in OUT.glob('fig1_*')))

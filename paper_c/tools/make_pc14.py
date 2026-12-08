@@ -1,4 +1,4 @@
-"""Builds notebooks/pc14_fig5_fives_cpu.ipynb, version 2 (Figures 5 and 2, FIVES, CPU). Plan logged before running (experiment log, 2026-12-07).
+"""Builds notebooks/pc14_fig5_fives_cpu.ipynb, version 3 (Figures 5 and 2, FIVES, CPU; second figure review, style unchanged). Plan logged before running (experiment log, 2026-12-07).
 Uses only FIVES-derived outputs (CC BY 4.0) and the FIVES images. No BRSET data.
 Cell 1 (unchanged from v1): load; M1 grades matched on file stems as PC11 cell 4; asserts that reproduce logged PC10 and PC11 numbers.
 Cell 2: Figure 5, v2. (a) Bland-Altman for vessel density, points coloured by RPS (cividis), reject-graded images as open circles with
@@ -8,6 +8,8 @@ Cell 2: Figure 5, v2. (a) Bland-Altman for vessel density, points coloured by RP
 Cell 3: Figure 2, v2. Same image rule as PC11 cell 5 (asserted tr_552_N); panels original, E10, EG, EH (no noise) and the error overlay in
   Okabe-Ito colours (white both, orange manual only, sky blue AutoMorph only) with a legend; second row = zoom of one square (side 1/4
   of the image) chosen by a fixed rule: inside the field of view, most manual-only pixels.
+v3 changes: Figure 5 panel titles with valid n, panel b renamed, panel c in percent with tertiles named as cut over all 800 FIVES images,
+  equal-weight direct standardisation printed as a sensitivity check (image bootstrap, same replicates); Figure 2 panel e renamed.
 Style: 17.0 cm wide, text >= 8 pt, bold lowercase panel letters, 600 dpi PNG (+ PDF for Figure 5). Plotted values are printed."""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -75,7 +77,7 @@ for c, v in PC11.items():
     got = [tuple(ct.loc[(c, k)]) for k in ('low', 'mid', 'high')]; print(c, got); assert got == v, ('PC11 counts not reproduced', c, got, v)
 print('all built-in checks passed | cell 1 minutes', round((time.time()-T_START)/60, 1), flush=True)'''
 
-C2 = r'''# Cell 2 - Figure 5, version 2 (agreed style: Okabe-Ito categories, cividis for RPS, 17.0 cm, text >= 8 pt, 600 dpi PNG + PDF)
+C2 = r'''# Cell 2 - Figure 5, version 3 (agreed style: Okabe-Ito categories, cividis for RPS, 17.0 cm, text >= 8 pt, 600 dpi PNG + PDF)
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
@@ -95,7 +97,7 @@ ax.scatter(P.mean_vessel_density[rej], P.err_vessel_density[rej], facecolors='no
 ax.axhline(BA['bias'], color='k', lw=1.0); [ax.axhline(v, color='k', lw=0.9, ls='--') for v in (BA['loa_lo'], BA['loa_hi'])]
 ax.axhline(0, color=OI['grey'], lw=0.6, ls=':')
 xx = np.linspace(np.nanmin(P.mean_vessel_density), np.nanmax(P.mean_vessel_density), 50); ax.plot(xx, BA['prop_intercept'] + BA['prop_slope']*xx, color=OI['verm'], lw=1.3)
-ax.set_xlabel('Mean of AutoMorph and manual'); ax.set_ylabel('AutoMorph minus manual'); title(ax, 'a', 'Vessel density')
+ax.set_xlabel('Mean of AutoMorph and manual'); ax.set_ylabel('AutoMorph minus manual'); title(ax, 'a', f'Vessel density (n = {len(P)})')
 cb = fig.colorbar(sc, ax=ax, fraction=0.06, pad=0.03); cb.set_label('RPS')
 print('(a) n plotted', len(P), '| graded reject among plotted', int(rej.sum()), '| bias', round(BA['bias'], 6), '| LoA', round(BA['loa_lo'], 6), round(BA['loa_hi'], 6),
       '| proportional line: intercept', round(BA['prop_intercept'], 6), 'slope', round(BA['prop_slope'], 6), '| RPS colour range', round(vmin, 2), round(vmax, 2))
@@ -114,9 +116,10 @@ for c in ORD:
     zs = np.linspace(z.min(), z.max(), 20); ax.plot(zs, beta[0] + off + beta[1]*(zs + mu0/sx0), color=CC[c], lw=1.6, label=CN[c])
     print('(b) category', c, 'n', int(m.sum()), '| fitted intercept at mean RPS', round(beta[0] + off + beta[1]*mu0/sx0, 6), '| common slope', round(beta[1], 6))
 ax.axhline(0, color=OI['grey'], lw=0.6, ls=':')
-ax.set_xlabel('RPS, standardised within FIVES (SD)'); ax.set_ylabel('Vessel-density error'); title(ax, 'b', 'Error against pigmentation')
+ax.set_xlabel('RPS, standardised within FIVES (SD)'); ax.set_ylabel('Vessel-density error'); title(ax, 'b', 'Error versus retinal pigmentation score')
+nb = int((~np.isnan(e_all) & ~np.isnan(x)).sum()); print('(b) n in model', nb)
 ax.legend(loc='upper center', bbox_to_anchor=(0.5, -0.22), ncol=2, frameon=False, handlelength=1.4, columnspacing=1.2)
-ax.text(0.03, 0.03, f'common slope {b_rps:.5f} per SD\n(95% CI {rps_lo:.5f} to {rps_hi:.5f})', transform=ax.transAxes, va='bottom', ha='left', bbox=dict(fc='white', ec='none', alpha=0.85, pad=1.5))
+ax.text(0.03, 0.03, f'n = {nb}; common slope {b_rps:.5f} per SD\n(95% CI {rps_lo:.5f} to {rps_hi:.5f})', transform=ax.transAxes, va='bottom', ha='left', bbox=dict(fc='white', ec='none', alpha=0.85, pad=1.5))
 # (c) share graded reject by RPS third within category (Wilson 95% CI) and category-standardised shares (bootstrap 95% CI)
 ax = fig.add_subplot(gs[1, :]); TC = [CMAP(0.12), CMAP(0.5), CMAP(0.88)]; w = 0.26
 def wilson(k, n, zz=1.96):
@@ -124,24 +127,40 @@ def wilson(k, n, zz=1.96):
 for i, c in enumerate(ORD):
     for j, k in enumerate(('low', 'mid', 'high')):
         kk, nn = ct.loc[(c, k)]; p = kk/nn; lo, hi = wilson(kk, nn); xpos = i + (j-1)*w
-        ax.bar(xpos, p, width=w*0.92, color=TC[j], edgecolor='none'); ax.errorbar(xpos, p, yerr=[[p-lo], [hi-p]], color='k', lw=CI_LW, capsize=2)
-        ax.text(xpos, hi + 0.02, f'{kk}/{nn}', rotation=90, ha='center', va='bottom')
+        ax.bar(xpos, 100*p, width=w*0.92, color=TC[j], edgecolor='none'); ax.errorbar(xpos, 100*p, yerr=[[100*(p-lo)], [100*(hi-p)]], color='k', lw=CI_LW, capsize=2)
+        ax.text(xpos, 100*hi + 2, f'{kk}/{nn}', rotation=90, ha='center', va='bottom')
         print('(c)', c, k, kk, nn, round(p, 4), 'Wilson', round(lo, 4), round(hi, 4))
 i0 = len(ORD) + 0.3
 for j in range(3):
-    xpos = i0 + (j-1)*w; ax.bar(xpos, s0[j], width=w*0.92, color=TC[j], edgecolor='k', lw=0.6, hatch='///')
-    ax.errorbar(xpos, s0[j], yerr=[[s0[j]-ci[0][j]], [ci[1][j]-s0[j]]], color='k', lw=CI_LW, capsize=2)
+    xpos = i0 + (j-1)*w; ax.bar(xpos, 100*s0[j], width=w*0.92, color=TC[j], edgecolor='k', lw=0.6, hatch='///')
+    ax.errorbar(xpos, 100*s0[j], yerr=[[100*(s0[j]-ci[0][j])], [100*(ci[1][j]-s0[j])]], color='k', lw=CI_LW, capsize=2)
     print('(c) standardised', ('low', 'mid', 'high')[j], round(s0[j], 4), 'bootstrap CI', round(ci[0][j], 4), round(ci[1][j], 4))
 ax.set_xticks(list(range(len(ORD))) + [i0]); ax.set_xticklabels([CN[c] for c in ORD] + ['All, category-\nstandardised'])
-ax.set_ylim(0, 1.0); ax.set_xlim(-0.55, i0 + 0.55); ax.set_ylabel('Share graded reject'); title(ax, 'c', 'Quality grading by RPS third within disease category')
-ax.legend(handles=[Patch(color=TC[j], label=k) for j, k in enumerate(('lowest RPS third', 'middle RPS third', 'highest RPS third'))], loc='upper left', frameon=False, ncol=3)
+ax.set_ylim(0, 100); ax.set_xlim(-0.55, i0 + 0.55); ax.set_ylabel('Graded reject (%)'); title(ax, 'c', f'Quality grading by RPS tertile (tertiles cut across all {N} FIVES images), by disease category')
+ax.legend(handles=[Patch(color=TC[j], label=k) for j, k in enumerate(('lowest RPS tertile', 'middle RPS tertile', 'highest RPS tertile'))], loc='upper left', frameon=False, ncol=3)
 for a in fig.axes:
     for sp in ('top', 'right'): a.spines[sp].set_visible(False)
 fig.subplots_adjust(left=0.1, right=0.98, top=0.95, bottom=0.09)
 fig.savefig(OUT/'fig5_experiment_C.png'); fig.savefig(OUT/'fig5_experiment_C.pdf'); plt.close(fig)
+# sensitivity check (v3): equal-weight direct standardisation of the observed category x tertile shares, same image-bootstrap replicates
+cat_ = D.category.values
+def direct(idx):
+    out = []
+    for k in range(3):
+        ps = []
+        for c in ORD:
+            m = (cat_[idx] == c) & (t[idx] == k)
+            ps.append(y[idx][m].mean() if m.sum() > 0 else np.nan)
+        out.append(float(np.mean(ps)))
+    return out
+d0 = direct(np.arange(N)); db = np.array([direct(j) for j in REPS]); dci = np.nanpercentile(db, [2.5, 97.5], axis=0)
+print('(c) sensitivity: equal-weight direct standardisation by RPS tertile', [round(v, 4) for v in d0], '| 95% CI', dci.round(4).T.tolist(),
+      '| replicates with an empty cell', int(np.isnan(db).any(1).sum()), '| high/low ratio', round(d0[2]/d0[0], 2), '| model-based high/low ratio', round(s0[2]/s0[0], 2),
+      '| unadjusted high/low ratio', round(float(y[t == 2].mean()/y[t == 0].mean()), 2))
+assert [round(v, 3) for v in d0] == [0.106, 0.096, 0.313], d0
 print('cell 2 saved | minutes', round((time.time()-T_START)/60, 1), flush=True)'''
 
-C3 = r'''# Cell 3 - Figure 2, version 2: the FIVES example image (CC BY 4.0), same image rule as PC11 cell 5, redrawn to the agreed style
+C3 = r'''# Cell 3 - Figure 2, version 3: the FIVES example image (CC BY 4.0), same image rule as PC11 cell 5, redrawn to the agreed style
 import subprocess, sys, types
 from PIL import Image
 WORK = pathlib.Path('/kaggle/working/tmp'); WORK.mkdir(parents=True, exist_ok=True)
@@ -185,7 +204,7 @@ def rend(T):
     o = render(lin, T); o[~fov] = crop[~fov]; return o
 OKO, OKS = np.array([230, 159, 0]), np.array([86, 180, 233])   # Okabe-Ito orange (missed) and sky blue (AutoMorph only)
 ov = np.zeros(am.shape + (3,), np.uint8); ov[am & man] = 255; ov[man & ~am] = OKO; ov[am & ~man] = OKS
-PAN = [('Original', crop), ('E10 colour', rend(TE)), ('EG darkening', rend(np.full(3, gE))), ('EH hue', rend(TE/gE)), ('Errors', ov)]
+PAN = [('Original', crop), ('E10 colour', rend(TE)), ('EG darkening', rend(np.full(3, gE))), ('EH hue', rend(TE/gE)), ('Segmentation\nagreement', ov)]
 # zoom region, rule fixed here: square of side 1/4 of the image, inside the field of view, with the most missed (manual-only) vessel pixels
 Hh, Ww = am.shape; S = Hh//4; miss = (man & ~am).astype(np.int64); cs = miss.cumsum(0).cumsum(1); cs = np.pad(cs, ((1, 0), (1, 0)))
 best, by, bx = -1, 0, 0
@@ -206,14 +225,14 @@ for k, (tt, im) in enumerate(PAN):
 axs[1, 0].set_ylabel('zoom', fontsize=FS)
 fig.legend(handles=[Patch(fc='white', ec='k', lw=0.6, label='vessel in both'), Patch(color=OI['orange'], label='manual only (missed by AutoMorph)'),
                     Patch(color=OI['sky'], label='AutoMorph only')], loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.01))
-fig.subplots_adjust(left=0.04, right=0.995, top=0.92, bottom=0.12, wspace=0.05, hspace=0.06)
+fig.subplots_adjust(left=0.04, right=0.995, top=0.885, bottom=0.12, wspace=0.05, hspace=0.06)
 fig.savefig(OUT/'fig2_example_fives.png'); plt.close(fig)
 print('saved', sorted(p.name for p in OUT.iterdir()), '| TOTAL minutes', round((time.time()-T_START)/60, 1))'''
 
 cells = []
 md = lambda s: cells.append({"cell_type": "markdown", "metadata": {}, "source": s})
 code = lambda s: cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s})
-md("""# PC14 v2 - Paper C Figures 5 and 2 (FIVES), CPU
+md("""# PC14 v3 - Paper C Figures 5 and 2 (FIVES), CPU (second figure review; style unchanged)
 Inputs: pc10-c-fives-m3-cpu outputs (FIVES per-image), pc03-fives-gpu outputs (AutoMorph M1 grades). FIVES is CC BY 4.0; no BRSET data.
 Cell 1 reproduces logged PC10 and PC11 numbers (asserts) before anything is drawn.""")
 code(C1); code(C2); code(C3)

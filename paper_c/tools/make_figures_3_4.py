@@ -1,4 +1,4 @@
-"""Paper C, Figures 3 and 4 (version 2, revised style), drawn only from logged outputs (no image or per-image data).
+"""Paper C, Figures 3 and 4 (version 3: second figure review; style unchanged), drawn only from logged outputs (no image or per-image data).
 
 Style (agreed): Okabe-Ito colours for categories; DejaVu Sans; 17.0 cm wide; text >= 8 pt at final size; bold lowercase
 panel letters with a short identifier; PNG at 600 dpi plus vector PDF; units named on every axis.
@@ -57,42 +57,43 @@ CONDS = [('E05', 'E05, 0.5×', 'dose'), ('E10', 'E10, 1×', 'dose'), ('E15', 'E1
          ('LY', 'LY, lens', 'phys'), ('MR', 'MR, melanin', 'phys')]
 assert len(B) == 40, len(B)
 GCOL = {'dose': OI['blue'], 'dec': OI['verm'], 'phys': OI['purple']}
-YPOS = {'E05': 0, 'E10': 1, 'E15': 2, 'EG': 3.7, 'EH': 4.7, 'NE': 5.7, 'LY': 7.4, 'MR': 8.4}
+YPOS = {'E05': 0, 'E10': 1, 'E15': 2, 'EG': 3.7, 'EH': 4.7, 'NE': 5.7, 'LY': 7.6, 'MR': 8.6}
 TITLES = ['Vessel density', 'Fractal dim.', 'Mean width', 'Arteriolar width', 'Venular width']
-XL = (-2.8, 1.6)
-fig, axs = plt.subplots(1, 5, figsize=(W, 3.55), sharey=True, sharex=True)
+XL = (-2.8, 2.3)  # symmetric enough to show both m_bio lines in every panel
+fig, axs = plt.subplots(1, 5, figsize=(W, 3.35), sharey=True, sharex=True)
 for ax, tg, ttl, let in zip(axs, TG, TITLES, 'abcde'):
     mrep, mbio = B[('E10', tg)]['mrep'], B[('E10', tg)]['mbio']
     ax.axvspan(-1, 1, color='#E6E6E6', lw=0, zorder=0)
-    for s in (-1, 1): ax.axvline(s*mbio/mrep, color=OI['grey'], lw=0.8, ls=':', zorder=1)
+    for s in (-1, 1):
+        assert XL[0] < s*mbio/mrep < XL[1], ('m_bio outside axis', tg)
+        ax.axvline(s*mbio/mrep, color=OI['grey'], lw=0.8, ls=':', zorder=1)
     ax.axvline(0, color=OI['black'], lw=0.5, zorder=1)
     for c, lab, g in CONDS:
         r = B[(c, tg)]; y = YPOS[c]; col = GCOL[g]
         x, lo, hi = r['mean']/mrep, r['lo']/mrep, r['hi']/mrep
         assert XL[0] < lo and hi < XL[1], ('clipped CI', c, tg, lo, hi)
         ax.plot([lo, hi], [y, y], color=col, lw=CI_LW, zorder=2, solid_capstyle='butt')
-        fs = {'sensitive': 'full', 'robust': 'none', 'inconclusive': 'left'}[r['cls']]
-        ax.plot([x], [y], marker='o', ms=4.0, color=col, mfc=col if fs != 'none' else 'white', fillstyle=fs if fs == 'left' else 'full',
-                mec=col, mew=0.9, zorder=3, **({'markerfacecoloralt': 'white'} if fs == 'left' else {}))
+        mk, mfc = {'sensitive': ('o', col), 'robust': ('o', 'white'), 'inconclusive': ('D', 'white')}[r['cls']]
+        ax.plot([x], [y], marker=mk, ms=3.0 if mk == 'o' else 2.8, color=col, mfc=mfc, mec=col, mew=0.8, zorder=3)
         SRC.append(('Fig3', f'{c} {tg} mean/m_rep', round(x, 3), f'pc06 line {r["line"]}: mean {r["mean"]} CI [{r["lo"]}, {r["hi"]}] m_rep {mrep} class {r["cls"]}'))
     SRC.append(('Fig3', f'{tg} m_bio/m_rep', round(mbio/mrep, 3), f'pc06: m_bio {mbio} m_rep {mrep}'))
     title(ax, let, ttl)
-    ax.set_xlim(*XL); ax.set_xticks([-2, -1, 0, 1])
+    ax.set_xlim(*XL); ax.set_xticks([-2, -1, 0, 1, 2])
     ax.tick_params(axis='y', length=0)
     for sp in ('top', 'right', 'left'): ax.spines[sp].set_visible(False)
 axs[0].set_yticks([YPOS[c] for c, _, _ in CONDS]); axs[0].set_yticklabels([lab for _, lab, _ in CONDS])
-axs[0].set_ylim(9.0, -0.7)
-for (yl, txt) in ((-0.55, 'Pigmentation colour'), (3.2, 'Decomposition of E10'), (6.9, 'Physical models')):
+axs[0].set_ylim(9.15, -1.45)
+for (yl, txt) in ((-0.8, 'Pigmentation-\nassociated colour'), (3.2, 'Decomposition of E10'), (6.85, 'Optically\nmotivated models')):
     axs[0].annotate(txt, xy=(0, yl), xycoords=('axes fraction', 'data'), xytext=(-96, 0), textcoords='offset points', fontsize=FS,
                     fontweight='bold', ha='left', va='center', annotation_clip=False)
-fig.supxlabel('Mean change from control, in repeatability margins (m_rep)', fontsize=FS, y=0.115)
-leg = [Patch(color='#E6E6E6', label='within ±1 m_rep'), Line2D([], [], color=OI['grey'], ls=':', lw=0.9, label='±0.2 between-person SD (m_bio)'),
+fig.supxlabel('Mean change from control, in repeatability margins (m_rep)', fontsize=FS, y=0.135)
+leg = [Patch(color='#E6E6E6', label='within ±1 m_rep'), Line2D([], [], color=OI['grey'], ls=':', lw=0.9, label='±between-person variability margin (m_bio)'),
        Line2D([], [], color='k', lw=CI_LW, label='95% CI'),
-       Line2D([], [], marker='o', ls='', color='k', mfc='white', ms=4, label='robust'),
-       Line2D([], [], marker='o', ls='', color='k', fillstyle='left', markerfacecoloralt='white', ms=4, label='inconclusive'),
-       Line2D([], [], marker='o', ls='', color='k', ms=4, label='sensitive')]
+       Line2D([], [], marker='o', ls='', color='k', mfc='white', ms=3.0, mew=0.8, label='robust'),
+       Line2D([], [], marker='D', ls='', color='k', mfc='white', ms=2.8, mew=0.8, label='inconclusive'),
+       Line2D([], [], marker='o', ls='', color='k', ms=3.0, label='sensitive')]
 fig.legend(handles=leg, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.55, -0.015), columnspacing=1.2, handlelength=1.6)
-fig.subplots_adjust(left=0.205, right=0.99, top=0.9, bottom=0.3, wspace=0.14)
+fig.subplots_adjust(left=0.205, right=0.99, top=0.92, bottom=0.265, wspace=0.14)
 fig.savefig(OUT/'fig3_experiment_B.png'); fig.savefig(OUT/'fig3_experiment_B.pdf'); plt.close(fig)
 
 # ---------------------------------------------------------------- Figure 4
@@ -139,7 +140,7 @@ for nm, G in (('PC09', G9), ('PC13', G13)):
     tb0, tb1 = a[('arteriolar_width', 'hue only')]['b'], a[('arteriolar_width', 'full transfer')]['b']
     assert abs(a[('arteriolar_width', 'empirical lambda')]['b'] - (tb0 + G['lam']['arteriolar_width']['est']*(tb1 - tb0))) < 2e-3, (nm, 'tertile')
 
-ROWS = [('All 2,425 originals\n(pre-registered sample)', G9, 'pc09'), ('Without 63 low-resolution\nimages (post hoc)', G13, 'pc13')]
+ROWS = [('Pre-registered sample\n(2,425 originals)', G9, 'pc09', '1,212'), ('Without 63 low-resolution\nimages (post hoc; 2,362)', G13, 'pc13', '1,149')]
 fig, axs = plt.subplots(2, 3, figsize=(W, 5.5), sharex=True)
 def marks(ax, x0, y0, x1, y1, xe, ye, elo=None, ehi=None, label=False):
     ax.plot([x0], [y0], 'o', color=OI['blue'], ms=4, zorder=4)
@@ -153,7 +154,7 @@ def marks(ax, x0, y0, x1, y1, xe, ye, elo=None, ehi=None, label=False):
                     arrowprops=dict(arrowstyle='-', color=OI['blue'], lw=0.6))
         ax.annotate('pre-registered', xy=(x1, y1), xytext=(-2, -22), textcoords='offset points', fontsize=FS, ha='right', va='top', color=OI['blue'],
                     arrowprops=dict(arrowstyle='-', color=OI['blue'], lw=0.6))
-for r, (rlab, G, src) in enumerate(ROWS):
+for r, (rlab, G, src, ncc) in enumerate(ROWS):
     for c, tg in enumerate(['arteriolar_width', 'venular_width']):
         ax = axs[r, c]; g = np.array([x[:4] for x in G['grid'][tg]]); u = G['scen'][(tg, 'no correction')]; lam = G['lam'][tg]; e = G['scen'][(tg, EMP)]
         ax.axvspan(lam['lo'], max(lam['hi'], lam['lo'] + 0.008), color=OI['orange'], alpha=0.25, lw=0)
@@ -162,7 +163,8 @@ for r, (rlab, G, src) in enumerate(ROWS):
         ax.axhline(0, color='k', lw=0.6)
         ax.fill_between(g[:, 0], g[:, 2], g[:, 3], color=OI['blue'], alpha=0.2, lw=0)
         ax.plot(g[:, 0], g[:, 1], color=OI['blue'], lw=1.4)
-        marks(ax, 0, g[0, 1], 1, g[-1, 1], lam['est'], e['b'], label=(r == 0 and c == 0))
+        marks(ax, 0, g[0, 1], 1, g[-1, 1], lam['est'], e['b'])
+        ax.text(0.98, 0.98, f'complete cases, n = {ncc}', transform=ax.transAxes, fontsize=FS, color=OI['grey'], ha='right', va='top')
         for x in G['grid'][tg]: SRC.append(('Fig4', f'{src} {tg} age lambda {x[0]:.2f}', x[1], f'{src} line {x[4]}: CI [{x[2]}, {x[3]}]'))
         SRC.append(('Fig4', f'{src} {tg} age uncorrected', u['b'], f'{src} line {u["line"]}: CI [{u["lo"]}, {u["hi"]}]'))
         SRC.append(('Fig4', f'{src} {tg} empirical lambda', lam['est'], f'{src} line {lam["line"]}: CI [{lam["lo"]}, {lam["hi"]}]'))
@@ -182,25 +184,26 @@ for r, (rlab, G, src) in enumerate(ROWS):
     marks(ax, 0, G['tert'][(tg, 'hue only')]['b'], 1, G['tert'][(tg, 'full transfer')]['b'], lam['est'] + 0.015, ev['b'], ev['lo'], ev['hi'])
     SRC.append(('Fig4', f'{src} tertile empirical lambda', ev['b'], f'{src} line {ev["line"]}: CI [{ev["lo"]}, {ev["hi"]}] (drawn 0.015 right of lambda {lam["est"]} for visibility)'))
     SRC.append(('Fig4', f'{src} tertile uncorrected', u['b'], f'{src} line {u["line"]}: CI [{u["lo"]}, {u["hi"]}]'))
+    ax.text(0.98, 0.98, 'all originals', transform=ax.transAxes, fontsize=FS, color=OI['grey'], ha='right', va='top')
     axs[r, 0].set_ylabel(rlab, fontsize=FS, labelpad=4)
-TT = ['Arteriolar width,\nage per 10 years', 'Venular width,\nage per 10 years', 'Arteriolar width, most\nminus least pigmented third']
+TT = ['Arteriolar width,\nage per 10 years', 'Venular width,\nage per 10 years', 'Arteriolar width, highest\nminus lowest RPS tertile']
 for c in range(3):
     lo = min(axs[0, c].get_ylim()[0], axs[1, c].get_ylim()[0]); hi = max(axs[0, c].get_ylim()[1], axs[1, c].get_ylim()[1])
-    for r in range(2): axs[r, c].set_ylim(lo, hi + 0.12*(hi - lo))
+    for r in range(2): axs[r, c].set_ylim(lo, hi + 0.16*(hi - lo))
 for (r, c), let in zip([(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)], 'abcdef'):
     ax = axs[r, c]
     title(ax, let, TT[c] if r == 0 else '')
     ax.set_xlim(-0.04, 1.04); ax.set_xticks([0, 0.25, 0.5, 0.75, 1]); ax.set_xticklabels(['0', '0.25', '0.5', '0.75', '1'])
     for sp in ('top', 'right'): ax.spines[sp].set_visible(False)
-fig.supxlabel('Lightness transfer λ (0 = hue correction only; 1 = full transfer)', fontsize=FS, y=0.14)
+fig.supxlabel('Lightness transfer λ (0 = hue correction only; 1 = full transfer)', fontsize=FS, y=0.142)
 fig.text(0.005, 0.56, 'Coefficient (AutoMorph units, AU)', rotation=90, va='center', fontsize=FS)
-leg = [Line2D([], [], color=OI['blue'], lw=1.4, label='corrected coefficient (95% CI)'),
-       Line2D([], [], color=OI['grey'], ls='--', lw=1.0, label='uncorrected (grey: 95% CI)'),
+leg = [Line2D([], [], color=OI['blue'], lw=1.4, label='scenario-adjusted coefficient (95% CI)'),
+       Line2D([], [], color=OI['grey'], ls='--', lw=1.0, label='unadjusted (grey: 95% CI)'),
+       Line2D([], [], marker='D', ls='', color=OI['orange'], mec='k', mew=0.5, ms=4.5, label='empirically informed λ (strip: 95% CI)'),
        Line2D([], [], marker='o', ls='', color=OI['blue'], ms=4, label='λ = 0, hue correction only'),
-       Line2D([], [], marker='D', ls='', color=OI['orange'], mec='k', mew=0.5, ms=4.5, label='empirical λ (strip: 95% CI)'),
        Line2D([], [], marker='s', ls='', color=OI['blue'], ms=4.2, label='λ = 1, pre-registered correction')]
-fig.legend(handles=leg, loc='lower center', ncol=3, frameon=False, bbox_to_anchor=(0.55, -0.005), columnspacing=1.2, handlelength=1.6)
-fig.subplots_adjust(left=0.135, right=0.99, top=0.9, bottom=0.2, hspace=0.22, wspace=0.32)
+fig.legend(handles=leg, loc='lower center', ncol=2, frameon=False, bbox_to_anchor=(0.55, -0.005), columnspacing=2.0, handlelength=1.6)
+fig.subplots_adjust(left=0.135, right=0.99, top=0.9, bottom=0.215, hspace=0.22, wspace=0.32)
 fig.savefig(OUT/'fig4_experiment_G.png'); fig.savefig(OUT/'fig4_experiment_G.pdf'); plt.close(fig)
 
 with open(OUT/'figures_3_4_values.txt', 'w') as f:

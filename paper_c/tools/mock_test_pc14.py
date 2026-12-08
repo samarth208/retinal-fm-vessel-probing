@@ -1,4 +1,4 @@
-"""Mock test of PC14 v2 on synthetic FIVES-like data (structure as PC10/PC03/PC01 outputs and the FIVES folders). Asserts on real logged
+"""Mock test of PC14 v3 on synthetic FIVES-like data (structure as PC10/PC03/PC01 outputs and the FIVES folders). Asserts on real logged
 values (and the real example-image id) are turned into recorded checks; the mock checks parsing, M1 stem matching, the adjusted-model
 lines, tertile counts, the zoom rule and that both figures are written."""
 import json, pathlib, shutil, sys, types
