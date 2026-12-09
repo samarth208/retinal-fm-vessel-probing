@@ -89,5 +89,31 @@ for ppr in d.styles.element.iter(qn('w:pPr')):
     kids.sort(key=lambda e: ORDER.index(e.tag.split('}')[1]) if e.tag.split('}')[1] in ORDER else len(ORDER))
     for e in kids: ppr.append(e)
 
+# 7. Subscripts for symbols written as x_y in the text (m_rep, b_L, T_R, ...)
+import copy as _copy
+from docx.text.run import Run as _Run
+SUBRE = re.compile(r'(?<![\w])(m|b|T|B|λ)_(rep|bio|hue|light|L|H|R|G|B|E|i)(?!\w)')
+def subscripts(p):
+    n = 0
+    for r in list(p.runs):
+        t = r.text
+        if not SUBRE.search(t): continue
+        parts, last = [], 0
+        for m in SUBRE.finditer(t):
+            parts.append((t[last:m.start()] + m.group(1), False)); parts.append((m.group(2), True)); last = m.end(); n += 1
+        parts.append((t[last:], False))
+        parts = [x for x in parts if x[0]]
+        r.text = parts[0][0]; r.font.subscript = parts[0][1] or None; prev = r._r
+        for txt, sub in parts[1:]:
+            nr = _copy.deepcopy(r._r); prev.addnext(nr); prev = nr
+            rr = _Run(nr, p); rr.text = txt; rr.font.subscript = True if sub else None
+    return n
+n_sub = 0
+for p in d.paragraphs: n_sub += subscripts(p)
+for t in d.tables:
+    for row in t.rows:
+        for c in row.cells:
+            for q in c.paragraphs: n_sub += subscripts(q)
+
 d.save(out)
-print('saved', out, '| figures', n_fig, '| equations', len(eqp))
+print('saved', out, '| figures', n_fig, '| equations', len(eqp), '| subscripts', n_sub)

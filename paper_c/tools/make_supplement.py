@@ -60,9 +60,9 @@ def table(header,rows,widths,size=9,keep=False):
     return t
 
 p=para('Supplementary Materials',size=16); p.runs[0].bold=True
-para('Biology or Measurement? How Fundus Pigmentation Affects AI-Derived Retinal Vascular Biomarkers',italic=True,size=12)
+para('Biology or Measurement? How Pigmentation-Associated Fundus Colour Affects AI-Derived Retinal Vascular Biomarkers',italic=True,size=12)
 para('Samarth Mishra, Independent Researcher, Cupertino, CA, USA. Correspondence: samarthmishra208@gmail.com')
-para('Contents: Table S1, protocol amendments; Section S2, pilot of experiment B (Tables S2 and S3); Section S3, supplementary methods; Section S4, supplementary results (Tables S4 to S9). Abbreviations and units follow the main text; widths are in AutoMorph units (AU).')
+para('Contents: Table S1, protocol amendments; Section S2, pilot of experiment B (Tables S2 and S3); Section S3, supplementary methods; Section S4, supplementary results (Tables S4 to S10). Abbreviations and units follow the main text; widths are in AutoMorph units (AU).')
 
 d.add_heading('Table S1. Protocol amendments',level=1)
 para('The protocol (version 1) was written on 5 December 2026 at 15:49 PST. Every amendment was added to the same document with its date, time and reason before the data it affects were analysed. All times are PST on 5 December 2026. The full text of each amendment is in preregistration.md in the project repository. The third column was reworded on 8 December 2026 to distinguish recoloured and pilot copies from the unmodified originals, whose AutoMorph features existed from earlier work (main text, Section 2.1); the amendments themselves are unchanged.')
@@ -101,7 +101,7 @@ for lab,key in cond:
         r.append(f"{f(v['mean']*sc,dp)} ({f(v['lo']*sc,dp)}, {f(v['hi']*sc,dp)}) {C[v['crep']]}")
     rows.append(r)
 para('Table S3. ').runs[0].bold=True; d.paragraphs[-1].paragraph_format.keep_with_next=True
-d.paragraphs[-1].add_run('Mean change from the control (95% CI) in the pilot, with plausibility bounds applied; n = 44 to 50 images per cell. R = robust, S = sensitive, I = inconclusive (against m_rep). The analysis without bounds gave the same classification in every cell.')
+d.paragraphs[-1].add_run('Mean change from the control (95% CI) in the pilot, with plausibility bounds applied; n = 44 to 50 images per cell. R = robust, S = sensitive, I = inconclusive (against m'); d.paragraphs[-1].add_run('rep').font.subscript=True; d.paragraphs[-1].add_run('). The analysis without bounds gave the same classification in every cell.')
 table(['Condition','Vessel density (×10⁻³)','Fractal dimension (×10⁻³)','Mean width (AU)','Arteriolar width (AU)','Venular width (AU)'],rows,[1.7,3.0,3.0,2.9,3.0,3.0],size=8,keep=True)
 print([ (A[(k,t)]['n']) for _,k in cond for t,_,_ in tg])
 para('At the realistic strength E, vessel density, fractal dimension and mean width were robust, and arteriolar and venular widths fell by 0.20 and 0.35 between-image SD, outside the repeatability margin. Under MEL3 and GAIN3, all A/V widths fell by 1.4 to 1.8 between-image SD, and vessel density and fractal dimension by up to 1.7 between-image SD. Over MEL1 to MEL3, the change per SD step of the chromatic melanin projection was −0.0095 for vessel density, −0.031 for fractal dimension, −0.58 AU for mean width, −6.59 AU for arteriolar width and −5.80 AU for venular width (−6.4, −7.7, −0.38, −2.6 and −2.1 repeatability margins).')
@@ -110,11 +110,19 @@ para('With MEL3, GAIN3, HUE3 and NOISE3 as contrasts K1 to K4, H-bin was not sup
 # Sections S3 and S4 (material moved from the main text), rendered from docs/supplement_S3_S4.md
 import copy, os, re, subprocess, tempfile
 S34 = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'supplement_S3_S4.md')
+SUBRE = re.compile(r'(?<![\w])(m|b|T|B|λ)_(rep|bio|hue|light|L|H|R|G|B|E|i)(?!\w)')
 def runs(p, text, size=None):
     text = text.replace('\\_', '_').replace('\\*', '*')
     for k, part in enumerate(re.split(r'\*\*', text)):
-        if part:
-            r = p.add_run(part); r.bold = (k % 2 == 1)
+        if not part: continue
+        pieces, last = [], 0
+        for mm in SUBRE.finditer(part):
+            pieces += [(part[last:mm.start()] + mm.group(1), False), (mm.group(2), True)]; last = mm.end()
+        pieces.append((part[last:], False))
+        for txt, sub in pieces:
+            if not txt: continue
+            r = p.add_run(txt); r.bold = (k % 2 == 1)
+            if sub: r.font.subscript = True
             if size: r.font.size = Pt(size)
 def omml(tex):
     with tempfile.TemporaryDirectory() as tmp:
