@@ -116,6 +116,19 @@ def keep_next(par):
         kn = etree.Element(W + 'keepNext'); ps = ppr.find(W + 'pStyle')
         (ps.addnext(kn) if ps is not None else ppr.insert(0, kn))
 
+PPR_ORDER = ['pStyle','keepNext','keepLines','pageBreakBefore','framePr','widowControl','numPr','suppressLineNumbers',
+             'pBdr','shd','tabs','suppressAutoHyphens','kinsoku','wordWrap','overflowPunct','topLinePunct','autoSpaceDE',
+             'autoSpaceDN','bidi','adjustRightInd','snapToGrid','spacing','ind','contextualSpacing','mirrorIndents',
+             'suppressOverlap','jc','textDirection','textAlignment','textboxTightWrap','outlineLvl','divId','cnfStyle',
+             'rPr','sectPr','pPrChange']
+def add_ppr(par, name):
+    # add an empty paragraph property in schema order
+    ppr = par.find(W + 'pPr')
+    if ppr is None: ppr = etree.Element(W + 'pPr'); par.insert(0, ppr)
+    if ppr.find(W + name) is None: ppr.append(etree.Element(W + name))
+    kids = sorted(ppr, key=lambda e: PPR_ORDER.index(e.tag.split('}')[1]) if e.tag.split('}')[1] in PPR_ORDER else len(PPR_ORDER))
+    for e in kids: ppr.append(e)
+
 # ---- body mapping ----
 body_out = []
 prev_math = False
@@ -159,7 +172,10 @@ for e in skids[7:]:
             runs = clean_runs(p); keep_jc = p.find(W + 'pPr/' + W + 'jc')
             for ch in list(p): p.remove(ch)
             ppr = etree.SubElement(p, W + 'pPr'); etree.SubElement(ppr, W + 'pStyle').set(W + 'val', 'MDPI42tablebody')
+            etree.SubElement(ppr, W + 'suppressAutoHyphens')   # table labels wrap at spaces, never hyphenated
             for r in runs: p.append(r)
+            for tt in p.iter(W + 't'):
+                if tt.text and 'per 10 y' in tt.text: tt.text = tt.text.replace('per 10 y', 'per 10\u00a0y')
         # pagination: rows never split across pages, and every row except the last is kept
         # with the next, so these short tables stay on one page with their caption
         trs = t.findall(W + 'tr')
@@ -206,6 +222,8 @@ for e in skids[7:]:
     else:
         p = new_p('MDPI32textnoindent' if prev_math else 'MDPI31text', runs)
     if has_draw or re.match(r'^Table \d+\.', tx): keep_next(p)   # figure stays with its caption; table caption with its table
+    if re.match(r'^Table \d+\.', tx): add_ppr(p, 'keepLines')       # a table caption is never split across pages
+    if 'http' in tx: add_ppr(p, 'suppressAutoHyphens')                # no hyphens inserted into URLs
     body_out.append(p); prev_math = has_math
 
 idx = list(tbody).index(anchor) + 1
