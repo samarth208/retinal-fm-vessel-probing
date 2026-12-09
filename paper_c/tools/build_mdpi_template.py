@@ -109,6 +109,13 @@ for rel in srels.getroot():
         rid_map[rel.get('Id')] = new_id
 trels.write(trels_path, xml_declaration=True, encoding='UTF-8', standalone=True)
 
+def keep_next(par):
+    ppr = par.find(W + 'pPr')
+    if ppr is None: ppr = etree.Element(W + 'pPr'); par.insert(0, ppr)
+    if ppr.find(W + 'keepNext') is None:
+        kn = etree.Element(W + 'keepNext'); ps = ppr.find(W + 'pStyle')
+        (ps.addnext(kn) if ps is not None else ppr.insert(0, kn))
+
 # ---- body mapping ----
 body_out = []
 prev_math = False
@@ -153,6 +160,18 @@ for e in skids[7:]:
             for ch in list(p): p.remove(ch)
             ppr = etree.SubElement(p, W + 'pPr'); etree.SubElement(ppr, W + 'pStyle').set(W + 'val', 'MDPI42tablebody')
             for r in runs: p.append(r)
+        # pagination: rows never split across pages, and every row except the last is kept
+        # with the next, so these short tables stay on one page with their caption
+        trs = t.findall(W + 'tr')
+        for k, tr in enumerate(trs):
+            trpr = tr.find(W + 'trPr')
+            if trpr is None:
+                trpr = etree.Element(W + 'trPr')
+                tcpr0 = tr.find(W + 'tblPrEx')
+                (tcpr0.addnext(trpr) if tcpr0 is not None else tr.insert(0, trpr))
+            etree.SubElement(trpr, W + 'cantSplit')
+            if k < len(trs) - 1:
+                for pp in tr.iter(W + 'p'): keep_next(pp)
         # header row bold
         first = t.find(W + 'tr')
         if first is not None:
@@ -186,6 +205,7 @@ for e in skids[7:]:
         p = new_p('MDPI62backmatter', runs)
     else:
         p = new_p('MDPI32textnoindent' if prev_math else 'MDPI31text', runs)
+    if has_draw or re.match(r'^Table \d+\.', tx): keep_next(p)   # figure stays with its caption; table caption with its table
     body_out.append(p); prev_math = has_math
 
 idx = list(tbody).index(anchor) + 1

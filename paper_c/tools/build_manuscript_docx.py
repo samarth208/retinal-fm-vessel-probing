@@ -64,5 +64,30 @@ for p, m in zip(eqp, maths):
     p._p.append(copy.deepcopy(m))
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
+# 5. Pagination: table captions stay with their table; table rows do not split across pages
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+for p in d.paragraphs:
+    if re.match(r'^Table \d+\.', p.text.strip()):
+        p.paragraph_format.keep_with_next = True
+for t in d.tables:
+    for k, row in enumerate(t.rows):
+        trpr = row._tr.get_or_add_trPr()
+        trpr.append(OxmlElement('w:cantSplit'))
+        if k < len(t.rows) - 1:
+            for c in row.cells:
+                for q in c.paragraphs: q.paragraph_format.keep_with_next = True
+
+# 6. Schema order of paragraph properties in styles.xml (the export writes pBdr/shd after spacing)
+ORDER = ['pStyle','keepNext','keepLines','pageBreakBefore','framePr','widowControl','numPr','suppressLineNumbers',
+         'pBdr','shd','tabs','suppressAutoHyphens','kinsoku','wordWrap','overflowPunct','topLinePunct','autoSpaceDE',
+         'autoSpaceDN','bidi','adjustRightInd','snapToGrid','spacing','ind','contextualSpacing','mirrorIndents',
+         'suppressOverlap','jc','textDirection','textAlignment','textboxTightWrap','outlineLvl','divId','cnfStyle',
+         'rPr','sectPr','pPrChange']
+for ppr in d.styles.element.iter(qn('w:pPr')):
+    kids = list(ppr)
+    kids.sort(key=lambda e: ORDER.index(e.tag.split('}')[1]) if e.tag.split('}')[1] in ORDER else len(ORDER))
+    for e in kids: ppr.append(e)
+
 d.save(out)
 print('saved', out, '| figures', n_fig, '| equations', len(eqp))

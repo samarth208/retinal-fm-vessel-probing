@@ -87,7 +87,7 @@ for (yl, txt) in ((-0.8, 'Pigmentation-\nassociated colour'), (3.2, 'Decompositi
     axs[0].annotate(txt, xy=(0, yl), xycoords=('axes fraction', 'data'), xytext=(-96, 0), textcoords='offset points', fontsize=FS,
                     fontweight='bold', ha='left', va='center', annotation_clip=False)
 fig.supxlabel('Mean change from control, in repeatability margins (m_rep)', fontsize=FS, y=0.135)
-leg = [Patch(color='#E6E6E6', label='within ±1 m_rep'), Line2D([], [], color=OI['grey'], ls=':', lw=0.9, label='±between-person variability margin (m_bio)'),
+leg = [Patch(color='#E6E6E6', label='within ±1 m_rep'), Line2D([], [], color=OI['grey'], ls=':', lw=0.9, label='±between-image variability margin (m_bio)'),
        Line2D([], [], color='k', lw=CI_LW, label='95% CI'),
        Line2D([], [], marker='o', ls='', color='k', mfc='white', ms=3.0, mew=0.8, label='robust'),
        Line2D([], [], marker='D', ls='', color='k', mfc='white', ms=2.8, mew=0.8, label='inconclusive'),
