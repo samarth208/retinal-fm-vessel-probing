@@ -673,3 +673,10 @@ Decision pending (user): the pre-registration pilot rule says continue if the te
 - Build: subscripts now rendered for m_rep, m_bio, b_L, b_H, T_R/G/B/E, B_i (main text) and also B_hue, B_light, lambda_H, lambda_L (supplement). Figure 3 regenerated with subscript labels only; figures_3_4_values.txt unchanged and Figure 4 pixel-identical.
 - Checks: body text +13 words (5,231 to 5,244, Introduction to Conclusions, excluding headings, tables, captions and equations); abstract 198; doc export matches the intended text exactly; no em dashes; no proj_E or b_P in the main text; MDPI and preprint body text identical; all docx pass schema validation. LibreOffice renders: Bioengineering 19 pages, preprint 22, supplement 11.
 - Files (sha256, first 16): Bioengineering docx 1d3ae6419f61e90c, pdf 2ba15a3121869c55; preprint docx 601edbae6ba15361, pdf af10a706d2621cd2; Supplementary docx 6ce2f5011e41c1d3, pdf c57a1c815b191340; docs/supplement_S3_S4.md b20effcb3e0a7874; tools/build_manuscript_docx.py 21b635a7e61ac10a; tools/make_supplement.py fba276aa77fc1780; tools/make_figures_3_4.py d5857399cf82f3d6.
+
+## 2026-12-09 17:23 PST: three scientific wording corrections (doc rev 508 -> 512)
+- Limitation 8: removed the unsupported claim that tracing conventions explain the size of the FIVES bias "but not its increase with RPS"; now states that tracing conventions may contribute to the bias and that whether they contribute to the association with RPS is unknown.
+- Abstract and 4.1: "hue correction attenuated" restored to "a hue-only correction scenario attenuated" (Conclusions already used this wording).
+- 3.2: proportionality to the hue share now stated as holding with lightness transfer fixed at zero.
+- Supplement unchanged: Table S9 reports point estimates only; the only CI given is for the hue-only change along lightness share 0, obtained by scaling the logged paired-change CI.
+- Checks: abstract 200 words; main text 5,255 words (+11); no em dashes; docx validation passed. Files (sha256, first 16): Bioengineering docx ebdd385a456c537b, pdf 8a765d40f85edd0a; preprint docx 52d9e6bc3b1acca7, pdf f3a9658217120ba3.
