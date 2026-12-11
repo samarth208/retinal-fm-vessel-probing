@@ -1,4 +1,4 @@
-# Builds the submission DOCX of Paper C from the Claude Doc export.
+# Builds the submission DOCX of Paper C from the manuscript text export.
 # Usage: python3 tools/build_manuscript_docx.py export.docx figures/ submission/Paper_C_manuscript.docx
 # Steps: clean title; author block; replace "[Figure N image: ...]" placeholders with the figure PNGs;
 # convert LaTeX equation paragraphs (style "Code") to native Word equations via pandoc.
