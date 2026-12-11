@@ -7,7 +7,7 @@ Code, protocol and logged outputs for the pre-registered study of the AutoMorph 
 | Folder | What it holds |
 | --- | --- |
 | `paper_c/docs/preregistration.md` | The protocol (version 1, 5 December 2026, 15:49 PST) and all four amendments. The version history of this file shows that amendments were only appended. |
-| `paper_c/docs/Paper_C_Experiment_Log.md` | Time-stamped log of every run, decision and manuscript revision. |
+| `paper_c/docs/Paper_C_Experiment_Log.md` | Time-stamped log of the source checks and every run. |
 | `paper_c/docs/supplement_S3_S4.md` | Source of Supplementary Sections S3 and S4. |
 | `paper_c/notebooks/` | The Kaggle notebooks that produced every result (pc01 to pc14), saved without outputs. |
 | `notebooks/` | The notebooks that segmented the BRSET analysis set with AutoMorph and measured the original features (pb02v3, pb02d), which the Paper C notebooks read as inputs. |
