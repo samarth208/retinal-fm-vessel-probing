@@ -7,35 +7,12 @@ Started: 2026-12-05 15:37 PST (log created). Author: Samarth Mishra (independent
 
 ## START HERE (read first in every new session)
 
-### 1. What this project is
+What this project is
 We test whether fundus colour (melanin pigmentation, lens yellowing) changes AutoMorph's vessel measurements when the vessels themselves are held fixed, and whether any error is big enough to change scientific conclusions. Three essential experiments:
 - **B (recolouring, anatomy fixed):** ~300 BRSET images x conditions, re-run AutoMorph, measure change.
 - **C (manual tracing):** FIVES + DR HAGIS, does AutoMorph's error against manual vessel tracing change with pigment score (RPS)?
 - **G (consequences):** apply the per-unit-colour sensitivity from B to real BRSET colour, recompute vessel associations (age, diabetes, DR) and a simulated two-population comparison.
 Supporting: A (RPS vs features in BRSET), quality-rejection by pigment, optional D/E/F.
-
-### 2. User preferences (carried over from Paper B, still binding)
-- Never wait or poll on Kaggle: launch, then stop; the user reports when a run is done.
-- Log EVERY notebook's exact outputs here, every time, including small fix-up runs.
-- Push to GitHub after basically every update. Repo stays PRIVATE until the user says otherwise.
-- No BRSET per-image data on GitHub (PhysioNet DUA). Aggregates only.
-- User email is private. Never enter passwords.
-- No em dashes in any writing. Be honest about mistakes and novelty; never overstate.
-- GPU hours are limited (Kaggle ~45 GPU-h/week, 12 h session cap; plan for <= 9.5 h per notebook).
-- Ask before stopping user-visible runs. Use `date` (PST) for log timestamps. Compute counts with code, not by hand.
-- Time estimates must come from real timings (Paper B mistake #12).
-
-### 3. Decision record
-- 2026-12-05 ~15:30 PST: user decided Paper B will NOT be a standalone paper ("I dont want paper b to be its own paper. Just focus on doing paper C"). Paper B assets (BRSET pipeline, AutoMorph outputs for 2,425 images, 145-image perturbation reliability set, bootstrap code, embeddings) are reused here. Consequence: Paper C must describe the repeatability set and its method in full (Methods or Supplement), because there is no Paper B to cite.
-- GitHub: Paper C lives in the same private repo (samarth208/retinal-fm-vessel-probing) under `paper_c/` for now. Can be split into its own private repo later if the user wants.
-
-### 4. Assets reused from Paper B (paths in Paper_B/ and on Kaggle user samarthmishra208)
-- BRSET v1.0.1 on Kaggle: /kaggle/input/datasets/samarthmishra208/brset-brazilian-multilabel-ophthalmological/a-brazilian-multilabel-ophthalmological-dataset-brset-1.0.1/fundus_photos
-- Superset rule: adequate.sample(n=6000, random_state=2026); analysis set = first 2,500; 2,425 with AutoMorph macula-centred features (train 1,732 / val 350 / test 343).
-- AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05 (= current main, checked 2026-12-05).
-- Real timings: AutoMorph M0 to M2 on GPU 12.3 s per input (T4); M3 features 4 to 7 s per image on 4 CPUs.
-- Reliability set: first 150 analysis images x (original, JPEG q95 re-encode, hflip, rot3); 145 usable originals. Mean r per target in Paper_B/results/pb04_v1/pb04_v1_log_clean.txt (vessel density 0.9857, fractal dimension 0.9892, arteriolar width 0.9511, arteriolar tortuosity 0.7343).
-- Kaggle notebooks for AutoMorph (pb02v3-segmentation-full-save-gpu, pb02d-v3-features-cpu-shard0..3) and patient-clustered bootstrap (pb04-analysis-cpu).
 
 ---
 
