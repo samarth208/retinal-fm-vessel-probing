@@ -1,4 +1,4 @@
-PC01 pc01-pilot-gpu v1 - Kaggle log as pasted by the user (verbatim message text; Kaggle time stamp, line number, message)
+PC01 pc01-pilot-gpu v1 - Kaggle log (verbatim message text; Kaggle time stamp, line number, message)
 7.1s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
 7.1s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
 7.1s	3	0.00s - to python to disable frozen modules.
