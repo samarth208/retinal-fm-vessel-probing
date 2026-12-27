@@ -1,6 +1,0 @@
-Summary of the pd06-r1-features-0-cpu and -1-cpu v1 logs (both successful). Counts only.
-part 0: Kaggle run time 7,443.8 s, 8 chunks, 800 rows, 123.6 min | part 1: 4,346.7 s, 7 chunks, 697 rows, 72.0 min
-rows (vessel density, fractal dimension and the three widths all non-missing in every row), part 0 + part 1:
-c100 160 + 140 | s50 160 + 139 | s880 160 + 140 | s25 160 + 139 | s18 160 + 139
-CRAE (Knudtson, zone B) non-missing, part 0 + part 1:
-c100 27 + 18 | s50 29 + 19 | s880 32 + 19 | s25 40 + 22 | s18 34 + 20
