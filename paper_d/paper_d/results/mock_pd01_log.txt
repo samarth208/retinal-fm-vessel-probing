@@ -1,0 +1,29 @@
+python 3.10.12 | numpy 2.2.6 | pandas 2.3.3
+{'fundus_photos': 1, 'pb02crel_outputs': 1, 'pb02rel_outputs': 1, 'pb02_outputs': 1, 'pb02c_outputs': 1}
+Paper 1 set 2425 | held-out 2284 images 1738 patients
+                   n    crop  n_disc    disc_px    px_mm  rule  px_mm_size_only
+grp                                                                            
+Canon 2390x1880  768  2420.0     768  414.25434  0.01013  disc          0.00957
+Canon 2984x2304  822  2896.0     822  524.58209  0.00800  disc          0.00800
+Canon 951x874    104   880.0     104  133.08834  0.03153  disc          0.02633
+Nikon 2672x2056  731  2492.0     731  413.87867  0.01014  disc          0.00930
+S880 scale 0.303867 | median crop of the 951x874 group 880.0
+repeatability rows 580 | with a scale factor 580
+AutoMorph units (check against Paper 1):
+                           lo          hi     m_rep  n_diffs  sd_between
+vessel_density      0.029177    0.130980  0.001354    435.0    0.010144
+fractal_dimension   1.193978    1.605296  0.003464    435.0    0.040608
+mean_width         37.192672  142.152901  1.647825    408.0    9.980043
+arteriolar_width   28.287528  177.464166  2.411322    435.0   19.719744
+venular_width      33.005741  191.111614  3.284236    426.0   20.818221
+used in Paper 2 (widths in grid units):
+                          lo        hi     m_rep  n_diffs  sd_between
+vessel_density     0.029177  0.130980  0.001354    435.0    0.010144
+fractal_dimension  1.193978  1.605296  0.003464    435.0    0.040608
+mean_width         2.516471  5.484880  0.070506    435.0    0.300535
+arteriolar_width   2.167507  7.010672  0.107745    435.0    0.503080
+venular_width      2.491020  7.468071  0.144610    435.0    0.512795
+R1 300 images 296 patients | from patients outside R6: 203
+R6 1050 images 1000 patients | {'heldout': {'images': 553, 'patients': 522}, 'paper1': {'images': 497, 'patients': 478}}
+written ['freeze.json', 'heldout.csv', 'paper1_set.csv', 'r1_sample.csv', 'r6_set.csv'] (image lists stay on Kaggle)
+MOCK TEST PASSED
