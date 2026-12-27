@@ -222,4 +222,15 @@ Paper 1 reported the 63-image effect and the unit reversal post hoc, in one samp
 
 ## 17. Amendments
 
-None.
+**Amendment 1, 2026-12-26.** The commit that adds this section gives the time of posting.
+
+**Part A. The survey (R7).** R7, the survey of published studies (Section 11), will not be reported in the resolution paper. It will be reported separately.
+
+- **When this was decided:** after experiments R1 to R6 were completed and after preliminary findings of R7 had been examined.
+- **Why:** the survey answers a different question from the experiments. It also needs a wider scope than one tool, and two people who read every paper.
+- **What was known:** the survey was incomplete. Of the records read so far, 27 were judged eligible and 8 met the definition of the main outcome. These counts are preliminary: 15 full texts had not been reached, three records were unresolved, five records had not been checked by the author, and the second reader had not started. No proportion or confidence interval had been calculated.
+- **What does not change:** R1 to R6, their hypotheses, margins, outcomes and analyses. Section 11 is kept as first published.
+- **What the resolution paper will say:** that a survey was planned in this protocol, that it was moved to a separate report, when this was decided, and that preliminary findings were known.
+- **What follows:** the separate survey will have its own protocol, published before any further literature search, screening or data extraction. It will not be fully prospective. Its protocol will describe the work already done and the preliminary findings known when it was written. All existing survey records will be kept.
+
+**Part B. Secondary measurements that were not analyzed.** Section 4 lists the fractal dimension and tortuosity of arteries and veins separately as secondary measurements. They were left out of the analysis code of R1, R5 and R6. This was noticed on 2026-12-26, when the results were compared with this protocol. No result for them in reduced copies has been seen. No hypothesis, margin or primary outcome depends on them. The resolution paper says that they were not analyzed.

@@ -1,0 +1,70 @@
+7.0s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.0s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.0s	3	0.00s - to python to disable frozen modules.
+7.0s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.5s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s	7	0.00s - to python to disable frozen modules.
+7.5s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.9s	9	common | inputs 2971 | images 2971 | scales {'0.35313': 992, '0.30534': 913, '0.36244': 650, '0.36379': 322, '0.9607': 85} (two groups with fewer than 10 images not shown)
+79.9s	10	clone 0 2/160)
+79.9s	11	Updating files:  96% (154/160)
+79.9s	12	Updating files:  97% (156/160)
+79.9s	13	Updating files:  98% (157/160)
+79.9s	14	Updating files:  99% (159/160)
+79.9s	15	Updating files: 100% (160/160)
+79.9s	16	Updating files: 100% (160/160), done.
+79.9s	17	
+121.2s	18	AutoMorph 9a953e5 | GPUs ['Tesla T4', 'Tesla T4']
+901.3s	19	{'chunk': 'chunk00', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 780.1} | 0.25 h
+959.1s	20	{'chunk': 'chunk01', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 817.9} | 0.26 h
+1669.7s	21	{'chunk': 'chunk02', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 768.4} | 0.46 h
+1795.3s	22	{'chunk': 'chunk03', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 836.2} | 0.50 h
+2451.4s	23	{'chunk': 'chunk04', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 781.7} | 0.68 h
+2614.7s	24	{'chunk': 'chunk05', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 819.4} | 0.72 h
+3239.1s	25	{'chunk': 'chunk06', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 787.6} | 0.90 h
+3426.1s	26	{'chunk': 'chunk07', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 811.3} | 0.95 h
+4016.1s	27	{'chunk': 'chunk08', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 777.1} | 1.11 h
+4239.3s	28	{'chunk': 'chunk09', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 813.2} | 1.17 h
+4789.6s	29	{'chunk': 'chunk10', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 773.5} | 1.33 h
+5055.1s	30	{'chunk': 'chunk11', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 815.8} | 1.40 h
+5564.3s	31	{'chunk': 'chunk12', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 774.7} | 1.54 h
+5870.1s	32	{'chunk': 'chunk13', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 815.0} | 1.63 h
+6349.7s	33	{'chunk': 'chunk14', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 785.3} | 1.76 h
+6685.4s	34	{'chunk': 'chunk15', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 815.3} | 1.85 h
+7130.7s	35	{'chunk': 'chunk16', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 99, 'artery': 99, 'disc': 100, 'sec': 781.0} | 1.98 h
+7499.6s	36	{'chunk': 'chunk17', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 814.2} | 2.08 h
+7908.4s	37	{'chunk': 'chunk18', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 777.7} | 2.19 h
+8317.0s	38	{'chunk': 'chunk19', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 817.3} | 2.31 h
+8683.2s	39	{'chunk': 'chunk20', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 774.8} | 2.41 h
+9125.0s	40	{'chunk': 'chunk21', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 808.1} | 2.53 h
+9462.5s	41	{'chunk': 'chunk22', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 779.3} | 2.63 h
+9931.9s	42	{'chunk': 'chunk23', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 806.8} | 2.76 h
+10226.4s	43	{'chunk': 'chunk24', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 763.9} | 2.84 h
+10738.5s	44	{'chunk': 'chunk25', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 806.6} | 2.98 h
+10996.0s	45	{'chunk': 'chunk26', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 769.6} | 3.05 h
+11556.1s	46	{'chunk': 'chunk27', 'gpu': 1, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 817.5} | 3.21 h
+11760.7s	47	{'chunk': 'chunk28', 'gpu': 0, 'n': 100, 'rc': 0, 'cropped': 100, 'graded': 100, 'skeleton': 100, 'artery': 100, 'disc': 100, 'sec': 764.8} | 3.26 h
+12132.9s	48	{'chunk': 'chunk29', 'gpu': 1, 'n': 71, 'rc': 0, 'cropped': 71, 'graded': 71, 'skeleton': 70, 'artery': 70, 'disc': 71, 'sec': 576.9} | 3.37 h
+12132.9s	49	
+12132.9s	50	chunks 30 of 30 | not run [] | inputs 2971 | GPU s per input per GPU 7.95 | session s per input 4.08
+12133.2s	51	       vessel       artery         vein       disc      
+12133.2s	52	         mean   sum   mean   sum   mean   sum mean   sum
+12133.2s	53	cond                                                    
+12133.2s	54	common  0.999  2969  0.999  2969  0.999  2969  1.0  2971
+12133.2s	55	
+12133.2s	56	median crop diameter (px): {'common': 880.0}
+12133.2s	57	
+12133.2s	58	quality grade (2 = reject):
+12133.2s	59	grade      0    1   2
+12133.2s	60	cond                 
+12133.2s	61	common  2367  560  44
+12134.4s	62	output GB 0.85 | session h 3.37
+12137.6s	63	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+12137.6s	64	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+12137.7s	65	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+12137.7s	66	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+12138.5s	67	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+12138.5s	68	[NbConvertApp] Writing 20527 bytes to __notebook__.ipynb
+12141.0s	69	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+12141.6s	70	[NbConvertApp] Writing 341582 bytes to __results__.html

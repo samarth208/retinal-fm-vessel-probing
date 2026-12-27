@@ -1,0 +1,147 @@
+9.2s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.2s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.2s	3	0.00s - to python to disable frozen modules.
+9.2s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+10.0s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+10.0s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+10.0s	7	0.00s - to python to disable frozen modules.
+10.0s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.8s	9	python 3.13.18 | numpy 2.1.3 | pandas 2.3.3
+42.1s	10	{'pd01_outputs': 1, 'm3_pd02_outputs_0': 1, 'pd02_outputs': 1, 'm3_pd02_outputs_1': 1, 'pb02c_outputs': 4}
+44.0s	11	images 300 | patients 283 | rows with features 1497
+44.0s	12	values outside the frozen bounds, by size:
+44.0s	13	       vessel_density  fractal_dimension  mean_width  arteriolar_width  venular_width
+44.0s	14	cond                                                                                
+44.0s	15	c100               0                  0           0                 0              0
+44.0s	16	s50                0                  0           0                 0              0
+44.0s	17	s880               0                  0           0                 0              0
+44.0s	18	s25                0                  0           0                 0              0
+44.0s	19	s18                0                  0           0                 0              0
+44.5s	20	Change from the full-size control:
+44.5s	21	cond         biomarker   n  patients  mean_control     change         lo         hi  change_pct    m_rep     p  p_holm     class
+44.5s	22	 s50    vessel_density 299       282       0.07342 -0.0005452 -0.0006446 -0.0004537     -0.7426 0.001492     0       0    robust
+44.5s	23	 s50 fractal_dimension 299       282         1.494 -0.0003968 -0.0007534 -6.896e-05    -0.02655  0.00403 0.023   0.023    robust
+44.5s	24	 s50        mean_width 299       282         4.967   -0.03337   -0.03677   -0.03001     -0.6718  0.05912     0       0    robust
+44.5s	25	 s50  arteriolar_width 299       282          4.43    0.01229   0.007631    0.01707      0.2774  0.05806     0       0    robust
+44.5s	26	 s50     venular_width 299       282         5.012   0.007888   0.001866    0.01366      0.1574  0.06473 0.011   0.022    robust
+44.5s	27	s880    vessel_density 300       283       0.07341  8.641e-05 -3.229e-05   0.000187      0.1177 0.001492 0.153   0.153    robust
+44.5s	28	s880 fractal_dimension 300       283         1.494   -0.00135  -0.001748  -0.000969    -0.09035  0.00403     0       0    robust
+44.5s	29	s880        mean_width 300       283         4.966    0.05108    0.04663    0.05549       1.029  0.05912     0       0    robust
+44.5s	30	s880  arteriolar_width 300       283         4.429    0.07419    0.06769    0.08095       1.675  0.05806     0       0 sensitive
+44.5s	31	s880     venular_width 300       283         5.012    0.06806    0.06131    0.07492       1.358  0.06473     0       0 sensitive
+44.5s	32	 s25    vessel_density 299       282       0.07342  0.0008145  0.0006849  0.0009355       1.109 0.001492     0       0    robust
+44.5s	33	 s25 fractal_dimension 299       282         1.494  -0.002171  -0.002593   -0.00179     -0.1452  0.00403     0       0    robust
+44.5s	34	 s25        mean_width 299       282         4.967     0.1328     0.1265     0.1394       2.674  0.05912     0       0 sensitive
+44.5s	35	 s25  arteriolar_width 299       282          4.43    0.09725    0.08947     0.1049       2.195  0.05806     0       0 sensitive
+44.5s	36	 s25     venular_width 299       282         5.012    0.09281    0.08364     0.1017       1.852  0.06473     0       0 sensitive
+44.5s	37	 s18    vessel_density 299       282       0.07342    0.00314   0.002903   0.003376       4.277 0.001492     0       0 sensitive
+44.5s	38	 s18 fractal_dimension 299       282         1.494  -0.008128  -0.008721  -0.007563     -0.5439  0.00403     0       0 sensitive
+44.5s	39	 s18        mean_width 299       282         4.967     0.5012     0.4871      0.515       10.09  0.05912     0       0 sensitive
+44.5s	40	 s18  arteriolar_width 299       282          4.43     0.3239     0.3112     0.3369       7.312  0.05806     0       0 sensitive
+44.5s	41	 s18     venular_width 299       282         5.012     0.3711     0.3578     0.3837       7.404  0.06473     0       0 sensitive
+44.5s	42	
+44.5s	43	Agreement with the full-size control:
+44.5s	44	cond         biomarker    icc  icc_lo  icc_hi     change    loa_lo              loa_lo_ci   loa_hi             loa_hi_ci
+44.5s	45	 s50    vessel_density 0.9965  0.9951  0.9975 -0.0005452 -0.002319 -0.003343 to -0.001918 0.001229 0.0008812 to 0.002204
+44.5s	46	 s50 fractal_dimension 0.9971   0.996  0.9979 -0.0003968 -0.006778 -0.009272 to -0.005459 0.005984  0.004713 to 0.008456
+44.5s	47	 s50        mean_width 0.9959  0.9946  0.9969   -0.03337  -0.09224     -0.1015 to -0.0831   0.0255    0.01732 to 0.03486
+44.5s	48	 s50  arteriolar_width 0.9944  0.9927  0.9956    0.01229   -0.0697   -0.08719 to -0.06207  0.09428       0.08589 to 0.11
+44.5s	49	 s50     venular_width 0.9945  0.9924  0.9959   0.007888  -0.09247    -0.1093 to -0.07975   0.1082      0.0949 to 0.1267
+44.5s	50	s880    vessel_density 0.9968  0.9955  0.9978  8.641e-05 -0.001859  -0.002675 to -0.00151 0.002032   0.001713 to 0.00282
+44.5s	51	s880 fractal_dimension 0.9954  0.9939  0.9966   -0.00135 -0.008194   -0.01111 to -0.00733 0.005494  0.004737 to 0.008474
+44.5s	52	s880        mean_width 0.9915  0.9886  0.9936    0.05108  -0.02393   -0.03314 to -0.01462   0.1261       0.119 to 0.1332
+44.5s	53	s880  arteriolar_width 0.9736  0.9673  0.9784    0.07419  -0.04137   -0.05831 to -0.02456   0.1898      0.1776 to 0.2023
+44.5s	54	s880     venular_width  0.983  0.9783  0.9864    0.06806  -0.06625    -0.1034 to -0.03819   0.2024       0.177 to 0.2365
+44.5s	55	 s25    vessel_density 0.9934  0.9915  0.9949  0.0008145 -0.001438  -0.00215 to -0.001161 0.003067  0.002849 to 0.003724
+44.5s	56	 s25 fractal_dimension 0.9943  0.9924  0.9957  -0.002171 -0.009181   -0.01083 to -0.00815  0.00484   0.004063 to 0.00637
+44.5s	57	 s25        mean_width 0.9575  0.9442   0.967     0.1328   0.02437     0.01191 to 0.03771   0.2412      0.2306 to 0.2507
+44.5s	58	 s25  arteriolar_width  0.959  0.9488  0.9668    0.09725  -0.03775   -0.06359 to -0.02198   0.2322      0.2177 to 0.2572
+44.5s	59	 s25     venular_width 0.9696  0.9619  0.9758    0.09281  -0.05982   -0.09432 to -0.03142   0.2454      0.2239 to 0.2707
+44.5s	60	 s18    vessel_density 0.9568  0.9469  0.9646    0.00314 -0.000842  -0.0016 to -0.0004393 0.007123   0.006742 to 0.00776
+44.5s	61	 s18 fractal_dimension 0.9714  0.9648  0.9761  -0.008128  -0.01794   -0.01932 to -0.01688 0.001681 0.0006604 to 0.002903
+44.5s	62	 s18        mean_width 0.6185  0.5538  0.6769     0.5012    0.2726       0.2475 to 0.2984   0.7298      0.7095 to 0.7498
+44.5s	63	 s18  arteriolar_width 0.7289  0.6838  0.7675     0.3239    0.1001      0.06654 to 0.1316   0.5476      0.5284 to 0.5716
+44.5s	64	 s18     venular_width 0.7486  0.7042  0.7826     0.3711    0.1542       0.1207 to 0.1794   0.5881      0.5674 to 0.6169
+44.5s	65	
+44.5s	66	H1 (all three widths robust at s50 and S880): False | H2 (VD and FD sensitive with a decrease at S18): False
+44.6s	67	
+44.6s	68	Sensitivity, without the implausible-value rule: {'H1': False, 'H2': False}
+44.6s	69	cond         biomarker   n     change         lo         hi     class    icc    loa_lo   loa_hi
+44.6s	70	 s50    vessel_density 299 -0.0005452 -0.0006446 -0.0004537    robust 0.9965 -0.002319 0.001229
+44.6s	71	 s50 fractal_dimension 299 -0.0003968 -0.0007534 -6.896e-05    robust 0.9971 -0.006778 0.005984
+44.6s	72	 s50        mean_width 299   -0.03337   -0.03677   -0.03001    robust 0.9959  -0.09224   0.0255
+44.6s	73	 s50  arteriolar_width 299    0.01229   0.007631    0.01707    robust 0.9944   -0.0697  0.09428
+44.6s	74	 s50     venular_width 299   0.007888   0.001866    0.01366    robust 0.9945  -0.09247   0.1082
+44.6s	75	s880    vessel_density 300  8.641e-05 -3.229e-05   0.000187    robust 0.9968 -0.001859 0.002032
+44.6s	76	s880 fractal_dimension 300   -0.00135  -0.001748  -0.000969    robust 0.9954 -0.008194 0.005494
+44.6s	77	s880        mean_width 300    0.05108    0.04663    0.05549    robust 0.9915  -0.02393   0.1261
+44.6s	78	s880  arteriolar_width 300    0.07419    0.06769    0.08095 sensitive 0.9736  -0.04137   0.1898
+44.6s	79	s880     venular_width 300    0.06806    0.06131    0.07492 sensitive  0.983  -0.06625   0.2024
+44.6s	80	 s25    vessel_density 299  0.0008145  0.0006849  0.0009355    robust 0.9934 -0.001438 0.003067
+44.6s	81	 s25 fractal_dimension 299  -0.002171  -0.002593   -0.00179    robust 0.9943 -0.009181  0.00484
+44.6s	82	 s25        mean_width 299     0.1328     0.1265     0.1394 sensitive 0.9575   0.02437   0.2412
+44.6s	83	 s25  arteriolar_width 299    0.09725    0.08947     0.1049 sensitive  0.959  -0.03775   0.2322
+44.6s	84	 s25     venular_width 299    0.09281    0.08364     0.1017 sensitive 0.9696  -0.05982   0.2454
+44.6s	85	 s18    vessel_density 299    0.00314   0.002903   0.003376 sensitive 0.9568 -0.000842 0.007123
+44.6s	86	 s18 fractal_dimension 299  -0.008128  -0.008721  -0.007563 sensitive 0.9714  -0.01794 0.001681
+44.6s	87	 s18        mean_width 299     0.5012     0.4871      0.515 sensitive 0.6185    0.2726   0.7298
+44.6s	88	 s18  arteriolar_width 299     0.3239     0.3112     0.3369 sensitive 0.7289    0.1001   0.5476
+44.6s	89	 s18     venular_width 299     0.3711     0.3578     0.3837 sensitive 0.7486    0.1542   0.5881
+44.6s	90	
+44.6s	91	Sensitivity, one image per patient: {'H1': False, 'H2': False}
+44.6s	92	cond         biomarker   n    change         lo         hi     class    icc     loa_lo   loa_hi
+44.6s	93	 s50    vessel_density 282 -0.000557 -0.0006581 -0.0004615    robust 0.9964  -0.002221 0.001107
+44.6s	94	 s50 fractal_dimension 282 -0.000433 -0.0007874 -9.422e-05    robust 0.9972  -0.006178 0.005312
+44.6s	95	 s50        mean_width 282  -0.03308   -0.03671   -0.02954    robust 0.9956   -0.09301  0.02685
+44.6s	96	 s50  arteriolar_width 282   0.01194   0.007085    0.01675    robust 0.9942   -0.07012  0.09401
+44.6s	97	 s50     venular_width 282  0.008476   0.002264    0.01435    robust 0.9943    -0.0921    0.109
+44.6s	98	s880    vessel_density 283 9.125e-05 -2.912e-05  0.0002011    robust 0.9968  -0.001792 0.001974
+44.6s	99	s880 fractal_dimension 283 -0.001395  -0.001807  -0.000995    robust 0.9955  -0.008248 0.005459
+44.6s	100	s880        mean_width 283   0.05181    0.04737    0.05624    robust 0.9909   -0.02306   0.1267
+44.6s	101	s880  arteriolar_width 283   0.07361    0.06686    0.08073 sensitive 0.9727   -0.04381    0.191
+44.6s	102	s880     venular_width 283   0.06822    0.06172    0.07491 sensitive 0.9828   -0.04613   0.1826
+44.6s	103	 s25    vessel_density 282 0.0008089  0.0006756  0.0009382    robust 0.9934  -0.001432  0.00305
+44.6s	104	 s25 fractal_dimension 282  -0.00225  -0.002666  -0.001873    robust 0.9943  -0.009246 0.004745
+44.6s	105	 s25        mean_width 282    0.1333      0.127       0.14 sensitive 0.9548    0.02327   0.2434
+44.6s	106	 s25  arteriolar_width 282   0.09793     0.0901     0.1057 sensitive 0.9571   -0.03798   0.2338
+44.6s	107	 s25     venular_width 282   0.09334    0.08418     0.1023 sensitive 0.9686   -0.05993   0.2466
+44.6s	108	 s18    vessel_density 282  0.003164   0.002928   0.003396 sensitive 0.9569 -0.0007787 0.007106
+44.6s	109	 s18 fractal_dimension 282 -0.008169  -0.008762  -0.007579 sensitive 0.9718   -0.01802 0.001681
+44.6s	110	 s18        mean_width 282     0.503     0.4895     0.5165 sensitive 0.6052      0.276   0.7301
+44.6s	111	 s18  arteriolar_width 282    0.3236      0.311     0.3368 sensitive 0.7225    0.09962   0.5476
+44.6s	112	 s18     venular_width 282    0.3714     0.3582     0.3842 sensitive 0.7433     0.1546   0.5883
+44.7s	113	Geometric mean change (%); calibration by the true pixel ratio:
+44.7s	114	cond        biomarker   n     default AU change % scale part %  segmentation part % calibrated AU change %
+44.7s	115	 s50       mean_width 299 -50.33 [-50.36, -50.29]       -49.99 -0.67 [-0.74, -0.61]   -0.66 [-0.72, -0.59]
+44.7s	116	 s50 arteriolar_width 299 -49.86 [-49.91, -49.80]       -49.99    0.27 [0.16, 0.38]      0.29 [0.18, 0.39]
+44.7s	117	 s50    venular_width 299 -49.91 [-49.97, -49.86]       -49.99    0.16 [0.04, 0.27]      0.17 [0.05, 0.29]
+44.7s	118	s880       mean_width 300 -69.14 [-69.16, -69.10]       -69.46    1.06 [0.97, 1.16]      1.08 [0.99, 1.18]
+44.7s	119	s880 arteriolar_width 300 -68.95 [-68.99, -68.90]       -69.46    1.68 [1.54, 1.84]      1.70 [1.55, 1.87]
+44.7s	120	s880    venular_width 300 -69.04 [-69.08, -68.99]       -69.46    1.38 [1.25, 1.52]      1.40 [1.27, 1.54]
+44.7s	121	 s25       mean_width 299 -74.31 [-74.34, -74.27]       -74.99    2.74 [2.59, 2.88]      2.78 [2.64, 2.92]
+44.7s	122	 s25 arteriolar_width 299 -74.44 [-74.48, -74.39]       -74.99    2.21 [2.03, 2.39]      2.25 [2.06, 2.44]
+44.7s	123	 s25    venular_width 299 -74.52 [-74.57, -74.47]       -74.99    1.89 [1.71, 2.06]      1.93 [1.74, 2.11]
+44.7s	124	 s18       mean_width 299 -80.14 [-80.21, -80.08]       -81.99  10.26 [9.90, 10.61]    10.32 [9.96, 10.67]
+44.7s	125	 s18 arteriolar_width 299 -80.66 [-80.72, -80.60]       -81.99    7.38 [7.06, 7.69]      7.44 [7.10, 7.76]
+44.7s	126	 s18    venular_width 299 -80.64 [-80.69, -80.58]       -81.99    7.52 [7.22, 7.80]      7.58 [7.27, 7.88]
+187.2s	127	cond  n_disc  median_rel_control  median_rel  change_of_median_%  mean_paired_change_%     lo     hi  more_than_5%  disc_factor  true_pixel_factor  factor_error_%
+187.2s	128	 s50     300              0.1769      0.1735              -1.911                -2.159 -2.769 -1.527         False        2.035                  2           1.755
+187.2s	129	s880     300              0.1769      0.1731              -2.144                -2.961 -3.666 -2.201         False        3.333              3.275           1.768
+187.2s	130	 s25     300              0.1769      0.1692              -4.306                -5.177 -6.057 -4.284          True        4.156                  4           3.888
+187.2s	131	 s18     300              0.1769       0.171              -3.312                 -4.99 -5.874 -4.094         False        5.742              5.556           3.361
+187.2s	132	usable discs in the control: 300
+187.8s	133	        biomarker   n  mean_paper1    change         lo        hi  change_pct    m_rep    icc
+187.8s	134	   vessel_density 300      0.07339 2.904e-05 -4.502e-05 0.0001016     0.03957 0.001492 0.9986
+187.8s	135	fractal_dimension 300        1.494 0.0002785  -4.93e-06 0.0005452     0.01864  0.00403  0.998
+187.8s	136	       mean_width 300        4.971 -0.004417  -0.007129 -0.001894    -0.08886  0.05912 0.9988
+187.8s	137	 arteriolar_width 300        4.427  0.001906  -0.001709  0.005497     0.04306  0.05806 0.9971
+187.8s	138	    venular_width 300        5.014 -0.002105  -0.006182  0.001909    -0.04198  0.06473 0.9974
+187.8s	139	written ['r1_control_vs_paper1.csv', 'r1_disc.csv', 'r1_main.csv', 'r1_no_bounds.csv', 'r1_one_image.csv', 'r1_split.csv', 'r1_summary.json']
+191.4s	140	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+191.4s	141	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+191.6s	142	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+191.6s	143	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+192.6s	144	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+192.7s	145	[NbConvertApp] Writing 32309 bytes to __notebook__.ipynb
+196.0s	146	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+196.7s	147	[NbConvertApp] Writing 379390 bytes to __results__.html

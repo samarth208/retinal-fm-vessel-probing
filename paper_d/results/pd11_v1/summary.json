@@ -1,0 +1,16 @@
+{
+ "H4": {
+  "s880_a_default": "fails",
+  "s880_b_disc": "works",
+  "s880_c_size_division": "works",
+  "s880_d_size_adjusted": "works",
+  "s880_e_common": "works",
+  "s18_a_default": "fails",
+  "s18_b_disc": "fails",
+  "s18_c_size_division": "fails",
+  "s18_d_size_adjusted": "works",
+  "s18_e_common": "works"
+ },
+ "H3a": "supported",
+ "H3b": "disagrees"
+}

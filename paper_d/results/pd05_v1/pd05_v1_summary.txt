@@ -1,0 +1,8 @@
+Summary of the pd05-r6-copies-gpu v1 log (Kaggle run time 6,100.8 s, successful). Counts only.
+chunks 17 of 17 | not run [] | inputs 1605 | GPU s per input per GPU 7.41 | session s per input 3.79
+cond   vessel (mean, n)  artery        vein          disc
+s18    0.999 1164        0.999 1164    0.999 1164    1.0 1165
+s880   1.000 440         1.000 440     1.000 440     1.0 440
+median crop diameter (px): s18 518, s880 880
+quality grade 0/1/2 (2 = reject): s18 970/187/8 | s880 376/64/0
+output GB 0.42 | session h 1.69

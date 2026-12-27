@@ -1,0 +1,48 @@
+11.5s	1	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.5s	2	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.5s	3	0.00s - to python to disable frozen modules.
+11.5s	4	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.5s	5	0.00s - Debugger warning: It seems that frozen modules are being used, which may
+12.5s	6	0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+12.5s	7	0.00s - to python to disable frozen modules.
+12.5s	8	0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+18.5s	9	python 3.13.18 | numpy 2.1.3 | cv2 4.14.0
+40.4s	10	input /kaggle/input/notebooks/samarthmishra208/pd02-r1-gpu/pd02_outputs | chunks 15 | this shard ['chunk01', 'chunk03', 'chunk05', 'chunk07', 'chunk09', 'chunk11', 'chunk13']
+40.6s	11	   chunk01 | skeletons 100 | resize_binary 100 | av resized 100
+40.6s	12	   chunk03 | skeletons 100 | resize_binary 100 | av resized 100
+41.0s	13	   chunk05 | skeletons 100 | resize_binary 100 | av resized 100
+41.0s	14	   chunk07 | skeletons 100 | resize_binary 100 | av resized 100
+41.3s	15	   chunk09 | skeletons 97 | resize_binary 100 | av resized 100
+41.3s	16	   chunk11 | skeletons 100 | resize_binary 100 | av resized 100
+41.6s	17	   chunk13 | skeletons 100 | resize_binary 100 | av resized 100
+42.7s	18	AutoMorph commit 9a953e5edfa419b454e9fb7b06235eb413828d05 | CPUs 4
+42.7s	19	loaded AutoMorph functions: ['intersection', 'optic_disc_centre']
+42.7s	20	functions ready
+130.6s	21	[ WARN:0@114.120] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+130.9s	22	[ WARN:0@114.120] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+130.9s	23	
+130.9s	24	[ WARN:0@114.120] global loadsave.cpp:1089 imwrite_ Unsupported depth image for selected encoder is fallbacked to CV_8U.
+528.0s	25	{'chunk': 'chunk01', 'n_skeleton': 100, 'n_macular_process': 100, 'rc': '[0, 0, 0]', 'sec_regen': 13.0, 'sec_disc_centre': 15.6, 'sec_m3': 383.5, 'rows': 100, 'vd_nonmissing': 100, 'sec': 485.3} | total 8.5 min
+1215.0s	26	{'chunk': 'chunk03', 'n_skeleton': 100, 'n_macular_process': 100, 'rc': '[0, 0, 0]', 'sec_regen': 12.6, 'sec_disc_centre': 18.5, 'sec_m3': 582.4, 'rows': 100, 'vd_nonmissing': 100, 'sec': 686.9} | total 19.9 min
+2099.9s	27	{'chunk': 'chunk05', 'n_skeleton': 100, 'n_macular_process': 100, 'rc': '[0, 0, 0]', 'sec_regen': 12.4, 'sec_disc_centre': 23.9, 'sec_m3': 770.9, 'rows': 100, 'vd_nonmissing': 100, 'sec': 884.9} | total 34.7 min
+2439.4s	28	{'chunk': 'chunk07', 'n_skeleton': 100, 'n_macular_process': 100, 'rc': '[0, 0, 0]', 'sec_regen': 12.2, 'sec_disc_centre': 8.8, 'sec_m3': 243.3, 'rows': 100, 'vd_nonmissing': 100, 'sec': 339.5} | total 40.4 min
+3044.1s	29	{'chunk': 'chunk09', 'n_skeleton': 97, 'n_macular_process': 97, 'rc': '[0, 0, 0]', 'sec_regen': 12.2, 'sec_disc_centre': 20.4, 'sec_m3': 487.4, 'rows': 97, 'vd_nonmissing': 97, 'sec': 604.7} | total 50.4 min
+3569.5s	30	{'chunk': 'chunk11', 'n_skeleton': 100, 'n_macular_process': 100, 'rc': '[0, 0, 0]', 'sec_regen': 12.6, 'sec_disc_centre': 15.5, 'sec_m3': 410.4, 'rows': 100, 'vd_nonmissing': 100, 'sec': 525.4} | total 59.2 min
+4336.0s	31	{'chunk': 'chunk13', 'n_skeleton': 100, 'n_macular_process': 100, 'rc': '[0, 0, 0]', 'sec_regen': 14.6, 'sec_disc_centre': 21.4, 'sec_m3': 633.0, 'rows': 100, 'vd_nonmissing': 100, 'sec': 766.5} | total 72.0 min
+4336.1s	32	rows 697 | non-missing by size:
+4336.1s	33	      Vessel_density  Fractal_dimension  Average_width  Artery_Average_width  Vein_Average_width  CRAE_Knudtson_zone_b  rows
+4336.1s	34	Name                                                                                                                        
+4336.1s	35	c100             140                140            140                   140                 140                    18   140
+4336.1s	36	s18              139                139            139                   139                 139                    20   139
+4336.1s	37	s25              139                139            139                   139                 139                    22   139
+4336.1s	38	s50              139                139            139                   139                 139                    19   139
+4336.1s	39	s880             140                140            140                   140                 140                    19   140
+4336.1s	40	M3 done, minutes 72.0
+4340.0s	41	/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+4340.0s	42	  cells[i][c] = re.sub('\\\\\|', '|', cell)
+4340.2s	43	/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+4340.2s	44	  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+4341.3s	45	[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+4341.4s	46	[NbConvertApp] Writing 16352 bytes to __notebook__.ipynb
+4344.8s	47	[NbConvertApp] Converting notebook __notebook__.ipynb to html
+4345.5s	48	[NbConvertApp] Writing 333916 bytes to __results__.html
