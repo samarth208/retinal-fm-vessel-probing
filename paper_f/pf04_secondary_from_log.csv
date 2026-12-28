@@ -1,0 +1,7 @@
+analysis,dataset,estimate,ci_low,ci_high,n
+unaffected eye vs control eyes adjusted (logit),mbrset,0.2286,0.0074,0.4478,75 unaffected eyes; 843 control people
+unaffected eye vs control eyes adjusted (logit),brset,0.7171,0.3107,1.1259,68 unaffected eyes; 745 control people
+eye-level AUROC (mean over folds),brset,0.9167,0.9048,0.9277,14186 eyes
+eye-level AUROC (mean over folds),mbrset,0.7654,0.7377,0.7904,2516 eyes
+person-only model eye-level AUROC,brset,0.5893,,,9791 eyes; C1 = 0.5
+person-only model eye-level AUROC,mbrset,0.7450,,,2479 eyes; C1 = 0.5

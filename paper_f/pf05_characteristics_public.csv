@@ -1,0 +1,39 @@
+dataset,item,value
+brset,people in label file,8524
+brset,people with a graded photograph,8524
+brset,people with two or more graded photographs all under one eye code (left out),108
+brset,people with an adequate-quality graded photograph,8070
+brset,type: no retinopathy and no diabetes recorded,4912
+brset,type: fewer than two graded eyes,1954
+brset,type: control (diabetes and no retinopathy in either eye),745
+brset,type: retinopathy in both eyes,376
+brset,type: clear pair,83
+brset,clear pair: age mean (SD) [recorded n],62.4 (16.8) [68]
+brset,clear pair: female n (%) [recorded n],51 (61%) [83]
+brset,clear pair: diabetes duration years median (IQR) [recorded n],18 (10 to 24) [44]
+brset,clear pair: insulin n (%) [recorded n],21 (51%) [41]
+brset,clear pair: camera Canon / Nikon,68 / 15
+brset,clear pair: worse eye mild / moderate / severe or proliferative,23 / 43 / 17
+brset,control: age mean (SD) [recorded n],57.7 (20.9) [745]
+brset,control: female n (%) [recorded n],475 (64%) [745]
+brset,control: diabetes duration years median (IQR) [recorded n],10 (5 to 15) [541]
+brset,control: insulin n (%) [recorded n],223 (46%) [486]
+brset,control: camera,Canon for almost all; Nikon <10
+mbrset,people in label file,1291
+mbrset,people with a graded photograph,1287
+mbrset,people with two or more graded photographs all under one eye code (left out),43
+mbrset,people with an adequate-quality graded photograph,1285
+mbrset,type: control (diabetes and no retinopathy in either eye),845
+mbrset,type: retinopathy in both eyes,249
+mbrset,type: clear pair,75
+mbrset,type: retinopathy in one eye with disagreeing photographs,62
+mbrset,type: fewer than two graded eyes,54
+mbrset,clear pair: age mean (SD) [recorded n],60.7 (11.0) [75]
+mbrset,clear pair: female n (%) [recorded n],49 (65%) [75]
+mbrset,clear pair: diabetes duration years median (IQR) [recorded n],9 (4 to 14) [75]
+mbrset,clear pair: insulin n (%) [recorded n],19 (25%) [75]
+mbrset,clear pair: worse eye mild / moderate / severe or proliferative,35 / 36 / <10
+mbrset,control: age mean (SD) [recorded n],61.2 (11.9) [843]
+mbrset,control: female n (%) [recorded n],559 (66%) [845]
+mbrset,control: diabetes duration years median (IQR) [recorded n],5 (2 to 10) [833]
+mbrset,control: insulin n (%) [recorded n],101 (12%) [835]
