@@ -1,0 +1,19 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+"BRSET and mBRSET, 10 seeds",brset,main,0.0878,0.0051,0.1715,83,745
+"BRSET and mBRSET, 10 seeds",brset,C3-C2,0.1031,0.0489,0.1557,83,745
+"BRSET and mBRSET, 10 seeds",brset,C2-C1,-0.0153,-0.0704,0.0379,83,745
+"BRSET and mBRSET, 10 seeds",brset,C1,0.6108,0.5241,0.7000,83,745
+"BRSET and mBRSET, 10 seeds",brset,C2,0.5955,0.5359,0.6561,83,745
+"BRSET and mBRSET, 10 seeds",brset,C3,0.6987,0.6364,0.7588,83,745
+"BRSET and mBRSET, 10 seeds",mbrset,main,0.0576,-0.0246,0.1431,75,845
+"BRSET and mBRSET, 10 seeds",mbrset,C3-C2,0.0544,-0.0033,0.1129,75,845
+"BRSET and mBRSET, 10 seeds",mbrset,C2-C1,0.0032,-0.0494,0.0578,75,845
+"BRSET and mBRSET, 10 seeds",mbrset,C1,0.5480,0.4493,0.6453,75,845
+"BRSET and mBRSET, 10 seeds",mbrset,C2,0.5512,0.4851,0.6157,75,845
+"BRSET and mBRSET, 10 seeds",mbrset,C3,0.6056,0.5431,0.6648,75,845
+"BRSET and mBRSET, 10 seeds",combined first study,main,0.0735,0.0125,0.1322,158,1590
+"BRSET and mBRSET, 10 seeds",combined first study,C3-C2,0.0800,0.0405,0.1187,158,1590
+"BRSET and mBRSET, 10 seeds",combined first study,C2-C1,-0.0065,-0.0455,0.0321,158,1590
+"BRSET and mBRSET, 10 seeds",combined first study,C1,0.5810,0.5146,0.6487,158,1590
+"BRSET and mBRSET, 10 seeds",combined first study,C2,0.5745,0.5314,0.6181,158,1590
+"BRSET and mBRSET, 10 seeds",combined first study,C3,0.6545,0.6099,0.6981,158,1590
