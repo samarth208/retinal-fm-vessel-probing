@@ -1,0 +1,7 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+pooled secondary (10 seeds),brset+deepdrid+mbrset+messidor2+odir,main,0.1516,0.1223,0.1808,845,4564
+pooled secondary (10 seeds),brset+deepdrid+mbrset+messidor2+odir,C3-C2,0.1612,0.1425,0.1806,845,4564
+pooled secondary (10 seeds),brset+deepdrid+mbrset+messidor2+odir,C2-C1,-0.0096,-0.0278,0.0081,845,4564
+pooled secondary (10 seeds),brset+deepdrid+mbrset+messidor2+odir,C1,0.5614,0.5327,0.5909,845,4564
+pooled secondary (10 seeds),brset+deepdrid+mbrset+messidor2+odir,C2,0.5518,0.5341,0.5690,845,4564
+pooled secondary (10 seeds),brset+deepdrid+mbrset+messidor2+odir,C3,0.7130,0.6954,0.7302,845,4564

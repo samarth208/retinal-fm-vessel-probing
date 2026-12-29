@@ -1,0 +1,25 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+replication primary (10 seeds),messidor2,main,0.1597,0.0791,0.2372,119,447
+replication primary (10 seeds),messidor2,C3-C2,0.1607,0.1084,0.2132,119,447
+replication primary (10 seeds),messidor2,C2-C1,-0.0010,-0.0522,0.0500,119,447
+replication primary (10 seeds),messidor2,C1,0.5067,0.4370,0.5807,119,447
+replication primary (10 seeds),messidor2,C2,0.5057,0.4760,0.5351,119,447
+replication primary (10 seeds),messidor2,C3,0.6664,0.6145,0.7183,119,447
+replication primary (10 seeds),combined new (three datasets),main,0.1695,0.1370,0.2017,687,2974
+replication primary (10 seeds),combined new (three datasets),C3-C2,0.1799,0.1579,0.2020,687,2974
+replication primary (10 seeds),combined new (three datasets),C2-C1,-0.0103,-0.0302,0.0091,687,2974
+replication primary (10 seeds),combined new (three datasets),C1,0.5569,0.5268,0.5894,687,2974
+replication primary (10 seeds),combined new (three datasets),C2,0.5466,0.5282,0.5652,687,2974
+replication primary (10 seeds),combined new (three datasets),C3,0.7265,0.7078,0.7452,687,2974
+R3 DINOv2,messidor2,main,0.1397,0.0660,0.2154,119,447
+R3 DINOv2,messidor2,C3-C2,0.1363,0.0845,0.1886,119,447
+R3 DINOv2,messidor2,C2-C1,0.0035,-0.0408,0.0472,119,447
+R3 DINOv2,messidor2,C1,0.5319,0.4571,0.6025,119,447
+R3 DINOv2,messidor2,C2,0.5354,0.4916,0.5781,119,447
+R3 DINOv2,messidor2,C3,0.6717,0.6201,0.7214,119,447
+R5 unweighted mean,combined new (three datasets),main,0.2132,0.1748,0.2526,687,2974
+R5 unweighted mean,combined new (three datasets),C3-C2,0.2271,0.2031,0.2503,687,2974
+R5 unweighted mean,combined new (three datasets),C2-C1,-0.0139,-0.0388,0.0117,687,2974
+R5 unweighted mean,combined new (three datasets),C1,0.5502,0.5141,0.5884,687,2974
+R5 unweighted mean,combined new (three datasets),C2,0.5362,0.5187,0.5543,687,2974
+R5 unweighted mean,combined new (three datasets),C3,0.7634,0.7421,0.7845,687,2974

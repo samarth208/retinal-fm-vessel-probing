@@ -1,0 +1,7 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+F1 fine-tuned RETFound (fold seed 2027),deepdrid,main,0.3104,0.2325,0.3948,131,161
+F1 fine-tuned RETFound (fold seed 2027),deepdrid,C3-C2,0.3674,0.3195,0.4134,131,161
+F1 fine-tuned RETFound (fold seed 2027),deepdrid,C2-C1,-0.0571,-0.1194,0.0071,131,161
+F1 fine-tuned RETFound (fold seed 2027),deepdrid,C1,0.6412,0.5573,0.7176,131,161
+F1 fine-tuned RETFound (fold seed 2027),deepdrid,C2,0.5842,0.5402,0.6269,131,161
+F1 fine-tuned RETFound (fold seed 2027),deepdrid,C3,0.9516,0.9240,0.9729,131,161

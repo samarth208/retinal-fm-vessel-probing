@@ -1,0 +1,13 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+F1 fine-tuned RETFound (fold seed 2027),combined new,main,0.1367,0.0973,0.1766,568,2527
+F1 fine-tuned RETFound (fold seed 2027),combined new,C3-C2,0.1787,0.1546,0.2034,568,2527
+F1 fine-tuned RETFound (fold seed 2027),combined new,C2-C1,-0.0420,-0.0714,-0.0126,568,2527
+F1 fine-tuned RETFound (fold seed 2027),combined new,C1,0.6320,0.5933,0.6725,568,2527
+F1 fine-tuned RETFound (fold seed 2027),combined new,C2,0.5901,0.5643,0.6154,568,2527
+F1 fine-tuned RETFound (fold seed 2027),combined new,C3,0.7688,0.7478,0.7879,568,2527
+F1 fine-tuned RETFound (fold seed 2027),combined original,main,0.0518,-0.0053,0.1110,158,1590
+F1 fine-tuned RETFound (fold seed 2027),combined original,C3-C2,0.0818,0.0408,0.1208,158,1590
+F1 fine-tuned RETFound (fold seed 2027),combined original,C2-C1,-0.0300,-0.0820,0.0252,158,1590
+F1 fine-tuned RETFound (fold seed 2027),combined original,C1,0.6899,0.6139,0.7595,158,1590
+F1 fine-tuned RETFound (fold seed 2027),combined original,C2,0.6599,0.6129,0.7091,158,1590
+F1 fine-tuned RETFound (fold seed 2027),combined original,C3,0.7416,0.6979,0.7841,158,1590

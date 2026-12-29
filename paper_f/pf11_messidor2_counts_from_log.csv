@@ -1,0 +1,10 @@
+dataset,quantity,count
+messidor2,photographs,1748
+messidor2,examinations,874
+messidor2,left out (ungradable photograph),4
+messidor2,clear pairs,119
+messidor2,clear pairs worse eye mild,96
+messidor2,clear pairs worse eye moderate,23
+messidor2,clear pairs worse eye severe or proliferative,0
+messidor2,control people,447
+messidor2,retinopathy both eyes,304
