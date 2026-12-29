@@ -137,3 +137,5 @@ No finished reporting guideline for methodological studies was found on 2026-12-
 
 Changes after posting are added below with date, reason, and what had been seen at that time. The text above is not edited.
 
+### Change 1, 2026-12-28: form clarifications before Part B
+Reason: the practice reading of five Part A studies (Section 8) showed ambiguous wording. Seen at that time: the five practice studies; the Part B search results (titles only); no Part B record screened or read. The twelve clarifications are in `form_clarifications_v1.md`. They clarify the definitions in Sections 5, 8 and 9 without changing the questions, outcomes or analysis.
