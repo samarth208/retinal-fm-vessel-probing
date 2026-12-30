@@ -1,0 +1,25 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+"replication primary (10 seeds), rerun",messidor2,main,0.1597,0.0791,0.2372,119,447
+"replication primary (10 seeds), rerun",messidor2,C3-C2,0.1607,0.1084,0.2132,119,447
+"replication primary (10 seeds), rerun",messidor2,C2-C1,-0.0010,-0.0522,0.0500,119,447
+"replication primary (10 seeds), rerun",messidor2,C1,0.5067,0.4370,0.5807,119,447
+"replication primary (10 seeds), rerun",messidor2,C2,0.5057,0.4760,0.5351,119,447
+"replication primary (10 seeds), rerun",messidor2,C3,0.6664,0.6145,0.7183,119,447
+P4 post hoc: Messidor-Extension only,messidor2,main,0.1320,0.0027,0.2647,44,251
+P4 post hoc: Messidor-Extension only,messidor2,C3-C2,0.0809,-0.0092,0.1691,44,251
+P4 post hoc: Messidor-Extension only,messidor2,C2-C1,0.0511,-0.0278,0.1268,44,251
+P4 post hoc: Messidor-Extension only,messidor2,C1,0.4636,0.3500,0.5841,44,251
+P4 post hoc: Messidor-Extension only,messidor2,C2,0.5147,0.4543,0.5789,44,251
+P4 post hoc: Messidor-Extension only,messidor2,C3,0.5956,0.5134,0.6765,44,251
+P5 post hoc: Messidor-Original only,messidor2,main,0.1127,0.0236,0.2082,75,196
+P5 post hoc: Messidor-Original only,messidor2,C3-C2,0.1262,0.0653,0.1896,75,196
+P5 post hoc: Messidor-Original only,messidor2,C2-C1,-0.0135,-0.0688,0.0428,75,196
+P5 post hoc: Messidor-Original only,messidor2,C1,0.5320,0.4360,0.6200,75,196
+P5 post hoc: Messidor-Original only,messidor2,C2,0.5185,0.4675,0.5729,75,196
+P5 post hoc: Messidor-Original only,messidor2,C3,0.6447,0.5803,0.7098,75,196
+P4 minus P5 post hoc: Extension minus Original,messidor2,main,0.0193,-0.1464,0.1776,119,447
+P4 minus P5 post hoc: Extension minus Original,messidor2,C3-C2,-0.0453,-0.1547,0.0598,119,447
+P4 minus P5 post hoc: Extension minus Original,messidor2,C2-C1,0.0646,-0.0330,0.1597,119,447
+P4 minus P5 post hoc: Extension minus Original,messidor2,C1,-0.0684,-0.2104,0.0895,119,447
+P4 minus P5 post hoc: Extension minus Original,messidor2,C2,-0.0037,-0.0861,0.0794,119,447
+P4 minus P5 post hoc: Extension minus Original,messidor2,C3,-0.0491,-0.1498,0.0545,119,447

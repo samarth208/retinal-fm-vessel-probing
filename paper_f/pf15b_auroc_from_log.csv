@@ -1,0 +1,2 @@
+analysis,dataset,estimate,ci_low,ci_high,eyes
+P6 post hoc: eye-level AUROC (mean over folds and 10 fold seeds),messidor2,0.7861,0.7603,0.8114,1744

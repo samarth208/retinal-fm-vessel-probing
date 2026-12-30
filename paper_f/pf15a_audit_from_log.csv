@@ -1,0 +1,18 @@
+item,value
+ODIR-5K rows,3500
+distinct patient IDs,3500
+photographs listed,7000
+rows whose file names are not <ID>_left.jpg and <ID>_right.jpg,0
+listed photographs without an image file,0
+groups of identical image files,0
+groups of identical image files across different patient IDs,0
+left and right identical within one patient,0
+photograph pairs with RETFound feature cosine >= 0.999 across patient IDs,3185
+people in those pairs,974
+photograph pairs with RETFound feature cosine >= 0.999 within one patient,19
+people sharing a photograph with another person (either rule),974
+of whom clear pairs,151
+of whom control people,552
+person pairs sharing a photograph,3137
+person pairs in different folds (seed 2027),2476
+person pairs in different folds (range over 10 seeds),2471 to 2530

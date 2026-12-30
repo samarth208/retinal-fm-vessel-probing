@@ -1,0 +1,19 @@
+analysis,dataset,quantity,estimate,ci_low,ci_high,clear_pairs,control_people
+"replication primary (10 seeds), rerun",odir,main,0.1131,0.0731,0.1538,437,2366
+"replication primary (10 seeds), rerun",odir,C3-C2,0.1185,0.0901,0.1483,437,2366
+"replication primary (10 seeds), rerun",odir,C2-C1,-0.0054,-0.0269,0.0168,437,2366
+"replication primary (10 seeds), rerun",odir,C1,0.5636,0.5259,0.6016,437,2366
+"replication primary (10 seeds), rerun",odir,C2,0.5582,0.5316,0.5842,437,2366
+"replication primary (10 seeds), rerun",odir,C3,0.6767,0.6526,0.7021,437,2366
+P3 post hoc: people sharing a photograph with another person left out,odir,main,0.1098,0.0573,0.1581,286,1814
+P3 post hoc: people sharing a photograph with another person left out,odir,C3-C2,0.1060,0.0696,0.1419,286,1814
+P3 post hoc: people sharing a photograph with another person left out,odir,C2-C1,0.0038,-0.0238,0.0302,286,1814
+P3 post hoc: people sharing a photograph with another person left out,odir,C1,0.5601,0.5112,0.6070,286,1814
+P3 post hoc: people sharing a photograph with another person left out,odir,C2,0.5639,0.5308,0.5956,286,1814
+P3 post hoc: people sharing a photograph with another person left out,odir,C3,0.6699,0.6403,0.6990,286,1814
+"replication primary (10 seeds), rerun",deepdrid,main,0.3668,0.2973,0.4370,131,161
+"replication primary (10 seeds), rerun",deepdrid,C3-C2,0.4022,0.3646,0.4391,131,161
+"replication primary (10 seeds), rerun",deepdrid,C2-C1,-0.0354,-0.0854,0.0161,131,161
+"replication primary (10 seeds), rerun",deepdrid,C1,0.5802,0.5092,0.6519,131,161
+"replication primary (10 seeds), rerun",deepdrid,C2,0.5448,0.5109,0.5789,131,161
+"replication primary (10 seeds), rerun",deepdrid,C3,0.9469,0.9205,0.9681,131,161
